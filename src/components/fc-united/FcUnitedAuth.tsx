@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth, useClerk, useUser } from '@clerk/nextjs';
-import { cn, isAdminRole } from '@/lib/utils';
+import { cn, profileHasAdminRole } from '@/lib/utils';
 
 const authLink =
   'cursor-pointer text-sm font-semibold text-pitch-stone transition-colors duration-200 hover:text-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pitch-lime focus-visible:ring-offset-2 focus-visible:ring-offset-pitch-charcoal';
@@ -80,7 +80,7 @@ export function useFcUnitedAuth() {
           );
           if (byEmail.ok) profile = firstProfile(await byEmail.json());
         }
-        if (!cancelled) setIsAdmin(isAdminRole(profile?.userRole));
+        if (!cancelled) setIsAdmin(profileHasAdminRole(profile));
       } catch {
         if (!cancelled) setIsAdmin(false);
       }

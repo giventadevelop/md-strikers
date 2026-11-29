@@ -1,3 +1,4 @@
+import { clerkEnvironmentField } from '@/lib/clerkEnvironment';
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
@@ -311,6 +312,7 @@ export default async function RootLayout({
                       profileImageUrl: u?.imageUrl || '',
                       userRole: 'MEMBER',
                       userStatus: 'PENDING_APPROVAL',
+                      ...clerkEnvironmentField(),
                       createdAt: now,
                       updatedAt: now,
                     };
