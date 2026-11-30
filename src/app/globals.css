@@ -4492,6 +4492,33 @@ body.md-public .min-h-dvh.flex-col > .min-h-screen:has(> footer) > footer {
 .md-organic .md-strikers-header :is(a, button).text-brand-gold-bright {
   color: var(--md-gold);
 }
+/* Profile popup sits on a light peach card. Header link color is white, which disappears there. */
+.md-organic .md-strikers-header .md-user-menu {
+  background: #fff8ef;
+  color: #10233f;
+}
+.md-organic .md-strikers-header .md-user-menu p {
+  color: #10233f;
+}
+.md-organic .md-strikers-header .md-user-menu p + p {
+  color: #3d4a5c;
+}
+.md-organic .md-strikers-header .md-user-menu :is(a, button) {
+  color: #10233f;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-transform: none;
+  text-shadow: none;
+}
+.md-organic .md-strikers-header .md-user-menu :is(a, button):hover {
+  color: #071b38;
+  background: rgba(16, 35, 63, 0.08);
+}
+.md-organic .md-strikers-header .md-user-menu :is(a, button):disabled {
+  color: #5c6b7a;
+}
 .md-organic .md-strikers-header > div {
   max-width: none;
   padding-left: 1.25rem;

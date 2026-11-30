@@ -175,7 +175,7 @@ function AvatarButton({
         )}
       </button>
       {isOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-[#e3e3e3] bg-pitch-card py-2 text-[#262f3e] shadow-xl">
+        <div className="md-user-menu absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-[#e3e3e3] bg-pitch-card py-2 text-[#10233f] shadow-xl">
           <div className="border-b border-[#e3e3e3] px-4 py-3">
             <p className="truncate text-sm font-semibold">{name}</p>
             {email ? <p className="mt-0.5 truncate text-xs text-[#797e87]">{email}</p> : null}
