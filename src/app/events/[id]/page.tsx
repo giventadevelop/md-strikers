@@ -14,6 +14,8 @@ import { SponsorCard } from '@/components/sponsors/SponsorCard';
 import { isDonationBasedEvent, isTicketedFundraiserEvent } from '@/lib/donation/utils';
 import { resolveBuyTicketsTarget, resolveRegisterTarget } from '@/lib/eventcube/utils';
 import EventCardResultsPanel from '@/components/competitions/EventCardResultsPanel';
+import { ShareButton } from '@/components/ShareButton';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
 
 // Helper function to get initials from a name
 function getInitials(name: string): string {
@@ -805,32 +807,43 @@ export default function EventDetailsPage() {
                     <span className="text-lg font-semibold">
                       {event.location}
                     </span>
-                    {/* Copy and Navigate Icons */}
-                    <div className="flex gap-1 ml-2">
-                      <button
-                        onClick={() => {
-                          navigator.clipboard.writeText(event.location || '');
-                          alert('Address copied to clipboard!');
-                        }}
-                        className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-100 hover:bg-blue-200 flex items-center justify-center transition-colors group-hover:scale-110 transition-transform duration-300"
-                        title="Copy Address"
-                      >
-                        <svg className="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                      </button>
+                    <div className="flex gap-1 ml-2 flex-wrap items-center">
+                      <CopyFieldButton
+                        value={event.location || ''}
+                        label="address"
+                        className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-100 hover:bg-blue-200 flex items-center justify-center text-blue-700 transition-all duration-300 hover:scale-110"
+                      />
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location || '')}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 w-10 h-10 rounded-lg bg-green-100 hover:bg-green-200 flex items-center justify-center transition-colors group-hover:scale-110 transition-transform duration-300"
+                        className="flex-shrink-0 w-10 h-10 rounded-lg bg-green-100 hover:bg-green-200 flex items-center justify-center transition-all duration-300 hover:scale-110"
                         title="Open in Google Maps"
+                        aria-label="Open location in Google Maps"
                       >
                         <svg className="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                         </svg>
                       </a>
+                      {event.id != null && (
+                        <ShareButton
+                          url={`/events/${event.id}`}
+                          title={event.title || 'Event'}
+                          text={event.title || 'Event'}
+                          className="flex-shrink-0 w-10 h-10 rounded-lg bg-violet-100 hover:bg-violet-200 flex items-center justify-center text-violet-700 transition-all duration-300 hover:scale-110"
+                        />
+                      )}
                     </div>
+                  </div>
+                )}
+                {!event.location && event.id != null && (
+                  <div className="flex items-center gap-3 text-gray-700 w-full sm:w-auto sm:min-w-[280px]">
+                    <ShareButton
+                      url={`/events/${event.id}`}
+                      title={event.title || 'Event'}
+                      text={event.title || 'Event'}
+                      className="flex-shrink-0 w-10 h-10 rounded-lg bg-violet-100 hover:bg-violet-200 flex items-center justify-center text-violet-700 transition-all duration-300 hover:scale-110"
+                    />
                   </div>
                 )}
               </div>
@@ -949,11 +962,14 @@ export default function EventDetailsPage() {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 0 1 2-2h1.11a2 2 0 0 1 1.94 1.515l.72 2.878a2 2 0 0 1-.43 1.807l-.97 1.09a16 16 0 0 0 6.069 6.069l1.09-.97a2 2 0 0 1 1.807-.43l2.878.72A2 2 0 0 1 21 18.89V20a2 2 0 0 1-2 2h-.75C11.44 22 5 15.56 5 7.75V7a2 2 0 0 1 2-2h.25" />
                                   </svg>
                                 </div>
-                                <div>
+                                <div className="min-w-0 flex-1">
                                   <p className="text-xs uppercase tracking-wide text-gray-500 font-semibold">Phone</p>
-                                  <a href={`tel:${contact.phone}`} className="text-base font-semibold text-emerald-700 hover:text-emerald-900 transition-colors duration-200">
-                                    {contact.phone}
-                                  </a>
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <a href={`tel:${contact.phone}`} className="text-base font-semibold text-emerald-700 hover:text-emerald-900 transition-colors duration-200">
+                                      {contact.phone}
+                                    </a>
+                                    <CopyFieldButton value={contact.phone} label="phone number" />
+                                  </div>
                                 </div>
                               </div>
                             )}
@@ -964,11 +980,14 @@ export default function EventDetailsPage() {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 4.26a2 2 0 0 0 1.98 0L21 8m-2 8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8" />
                                   </svg>
                                 </div>
-                                <div>
+                                <div className="min-w-0 flex-1">
                                   <p className="text-xs uppercase tracking-wide text-gray-500 font-semibold">Email</p>
-                                  <a href={`mailto:${contact.email}`} className="text-base font-semibold text-sky-700 hover:text-sky-900 transition-colors duration-200">
-                                    {contact.email}
-                                  </a>
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <a href={`mailto:${contact.email}`} className="text-base font-semibold text-sky-700 hover:text-sky-900 transition-colors duration-200 break-all">
+                                      {contact.email}
+                                    </a>
+                                    <CopyFieldButton value={contact.email} label="email address" />
+                                  </div>
                                 </div>
                               </div>
                             )}

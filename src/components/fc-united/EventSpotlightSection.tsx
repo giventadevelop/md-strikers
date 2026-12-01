@@ -1,5 +1,9 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 import { cn } from '@/lib/utils';
 import { fcBrand } from './fcUnitedFonts';
 import { PitchHeading, PitchShell, pitchButton, pitchSection } from './pitchUi';
@@ -144,7 +148,28 @@ export function EventSpotlightSection({ tone, id, eyebrow, heading, lead, badge,
                       <dt className={cn('shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em]', t.muted)}>
                         {row.label}
                       </dt>
-                      <dd className={cn('text-right text-sm font-medium', t.value)}>{row.value}</dd>
+                      <dd
+                        className={cn(
+                          'text-right text-sm font-medium',
+                          t.value,
+                          row.label === 'Venue' && 'inline-flex flex-wrap items-center justify-end gap-2',
+                        )}
+                      >
+                        {row.label === 'Venue' ? (
+                          <>
+                            <span>{row.value}</span>
+                            <CopyFieldButton value={row.value} label="address" className="footer-copy-btn" />
+                            <ShareButton
+                              url={item.primary.href}
+                              title={item.title}
+                              text={item.title}
+                              className="footer-copy-btn"
+                            />
+                          </>
+                        ) : (
+                          row.value
+                        )}
+                      </dd>
                     </div>
                   ))}
                 </dl>

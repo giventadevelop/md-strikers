@@ -6,6 +6,11 @@ import { fcBrand } from './fcUnitedFonts';
 import { SportBackgroundIcons } from './SportBackgroundIcons';
 import GoogleAdSenseRegion from '@/components/ads/GoogleAdSenseRegion';
 import AdSenseConsentBanner from '@/components/ads/AdSenseConsentBanner';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+
+const FOOTER_CONTACT_EMAIL = 'mdstrikersinc@gmail.com';
+const FOOTER_ADDRESS_LINES =
+  'MD Strikers · Germantown Rd, Germantown, MD 20874, United States · Washington D.C., DC, United States, 20874';
 
 const focusRing =
   'focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pitch-lime focus-visible:ring-offset-2 focus-visible:ring-offset-pitch-charcoal';
@@ -131,11 +136,12 @@ export function FcUnitedFooter() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <p className="text-sm leading-relaxed">
+                <p className="text-sm leading-relaxed min-w-0 flex-1">
                   <span className="block font-semibold text-pitch-chalk">MD Strikers</span>
                   <span className="block">Germantown Rd, Germantown, MD 20874, United States</span>
                   <span className="mt-1 block">Washington D.C., DC, United States, 20874</span>
                 </p>
+                <CopyFieldButton value={FOOTER_ADDRESS_LINES} label="address" />
               </div>
               <div className="flex min-w-0 items-center gap-3">
                 <svg
@@ -149,9 +155,10 @@ export function FcUnitedFooter() {
                   <rect x="2" y="4" width="20" height="16" rx="2" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M22 7l-10 6L2 7" />
                 </svg>
-                <a href="mailto:mdstrikersinc@gmail.com" className={cn('break-all text-sm transition-colors duration-300 hover:text-pitch-chalk', focusRing)}>
-                  mdstrikersinc@gmail.com
+                <a href={`mailto:${FOOTER_CONTACT_EMAIL}`} className={cn('break-all text-sm transition-colors duration-300 hover:text-pitch-chalk', focusRing)}>
+                  {FOOTER_CONTACT_EMAIL}
                 </a>
+                <CopyFieldButton value={FOOTER_CONTACT_EMAIL} label="email address" />
               </div>
             </div>
           </div>

@@ -12,6 +12,8 @@ import {
   MAX_FEATURED_EVENTS_HOMEPAGE,
   type FeaturedEventWithMedia,
 } from '@/lib/homepage/featuredEvents';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 
 const MAX_FEATURED_EVENTS = MAX_FEATURED_EVENTS_HOMEPAGE;
 const CACHE_DURATION_MS = 5 * 60 * 1000; // 5 minutes (same as UpcomingEventsSection)
@@ -220,7 +222,18 @@ const FeaturedEventsSection: React.FC<FeaturedEventsSectionProps> = ({
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                           </div>
-                          <span className="text-xs font-medium truncate">{featuredEvent.event.location}</span>
+                          <span className="text-xs font-medium truncate inline-flex items-center gap-1 min-w-0">
+                            {featuredEvent.event.location}
+                            <CopyFieldButton value={featuredEvent.event.location} label="address" />
+                            {featuredEvent.event.id != null && (
+                              <ShareButton
+                                url={`/events/${featuredEvent.event.id}`}
+                                title={featuredEvent.event.title || 'Event'}
+                                text={featuredEvent.event.title || 'Event'}
+                                className="footer-copy-btn"
+                              />
+                            )}
+                          </span>
                         </div>
                       )}
                     </div>

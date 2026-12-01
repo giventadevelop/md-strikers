@@ -7,6 +7,8 @@ import { formatInTimeZone } from 'date-fns-tz';
 import type { EventDetailsDTO, EventMediaDTO } from '@/types';
 import { useFilteredEvents } from '@/hooks/useFilteredEvents';
 import { useDeferredFetch } from '@/hooks/usePageReady';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 
 interface LiveEventWithMedia {
   event: EventDetailsDTO;
@@ -134,7 +136,18 @@ const LiveEventsSection: React.FC = () => {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                           </div>
-                          <span className="text-xs font-medium truncate">{liveEvent.event.location}</span>
+                          <span className="text-xs font-medium truncate inline-flex items-center gap-1 min-w-0">
+                            {liveEvent.event.location}
+                            <CopyFieldButton value={liveEvent.event.location} label="address" />
+                            {liveEvent.event.id != null && (
+                              <ShareButton
+                                url={`/events/${liveEvent.event.id}`}
+                                title={liveEvent.event.title || 'Event'}
+                                text={liveEvent.event.title || 'Event'}
+                                className="footer-copy-btn"
+                              />
+                            )}
+                          </span>
                         </div>
                       )}
                     </div>

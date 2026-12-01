@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type TransitionEvent } from 'react';
 import { cn } from '@/lib/utils';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 import { pitchFocus } from './pitchUi';
 
 export type EventNewsCard = {
@@ -38,7 +40,18 @@ function EventCard({ event }: { event: EventNewsCard }) {
         <span className="md-event-news-card__copy">
           {event.dateTime ? <p className="md-event-news-card__when">{event.dateTime}</p> : null}
           <h3 className="md-event-news-card__title">{event.title}</h3>
-          {event.venue ? <p className="md-event-news-card__venue">{event.venue}</p> : null}
+          {event.venue ? (
+            <p className="md-event-news-card__venue inline-flex flex-wrap items-center gap-2">
+              {event.venue}
+              <CopyFieldButton value={event.venue} label="address" className="footer-copy-btn" />
+              <ShareButton
+                url={event.href}
+                title={event.title}
+                text={event.title}
+                className="footer-copy-btn"
+              />
+            </p>
+          ) : null}
           <span className="md-event-news-card__more">
             <svg viewBox="0 0 24 24" aria-hidden>
               <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2" />

@@ -21,6 +21,8 @@ import { resolveBuyTicketsTarget, resolveRegisterTarget } from '@/lib/eventcube/
 import { resolveEventImageUrlsServer } from './ApiServerActions';
 import { FcCatalogTypeahead, CATALOG_SUGGESTION_LIMIT, type CatalogSuggestion } from './FcCatalogTypeahead';
 import { MdPagination } from './MdPagination';
+import { ShareButton } from '@/components/ShareButton';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
 import { DEFAULT_EVENT_IMAGE, eventHref } from './homeEventDisplay';
 import {
   fetchPublicSearchPage,
@@ -623,8 +625,13 @@ export function FcUnitedEventsCatalogClient({
                                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z" />
                                 <circle cx="12" cy="10" r="3" />
                               </svg>
-                              <span>
+                              <span className="inline-flex flex-wrap items-center gap-2">
                                 {event.location.trim()}
+                                <CopyFieldButton
+                                  value={event.location.trim()}
+                                  label="address"
+                                  className="inline-flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-md border border-blue-400 bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors"
+                                />
                                 <a
                                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location.trim())}`}
                                   target="_blank"
@@ -633,7 +640,24 @@ export function FcUnitedEventsCatalogClient({
                                 >
                                   Map
                                 </a>
+                                {event.id != null ? (
+                                  <ShareButton
+                                    url={`/events/${event.id}`}
+                                    title={event.title || 'Event'}
+                                    text={event.title || 'Event'}
+                                    className="inline-flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-md bg-violet-100 text-violet-700 hover:bg-violet-200 transition-colors"
+                                  />
+                                ) : null}
                               </span>
+                            </span>
+                          ) : event.id != null ? (
+                            <span>
+                              <ShareButton
+                                url={`/events/${event.id}`}
+                                title={event.title || 'Event'}
+                                text={event.title || 'Event'}
+                                className="inline-flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-md bg-violet-100 text-violet-700 hover:bg-violet-200 transition-colors"
+                              />
                             </span>
                           ) : null}
                         </div>

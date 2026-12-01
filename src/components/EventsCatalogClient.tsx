@@ -278,10 +278,14 @@ export default function EventsCatalogClient({ embedded = false }: EventsCatalogC
           processedEvents.push(event);
         });
 
-        // Sort by startDate to show earliest events first
+        // Future: earliest first; Past: newest first (match API sort + kcnj)
         processedEvents.sort((a, b) => {
           if (!a.startDate || !b.startDate) return 0;
-          return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
+          const aKey = a.startDate.split('T')[0];
+          const bKey = b.startDate.split('T')[0];
+          return loadingPastEvents
+            ? bKey.localeCompare(aKey)
+            : aKey.localeCompare(bKey);
         });
 
         // Limit to EVENTS_PAGE_SIZE (20) events for display after filtering

@@ -8,6 +8,7 @@ import { pitchPageInset } from './pitchUi';
 import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
 import { FcUnitedContactForm } from './FcUnitedContactForm';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
 
 function Shell({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn(pitchPageInset, className)}>{children}</div>;
@@ -72,7 +73,10 @@ export default function FcUnitedContactsPage() {
               </span>
               <span>
                 <strong>Email</strong>
-                <span>{DETAIL_CONTACT_EMAIL}</span>
+                <span className="inline-flex items-center gap-2 flex-wrap">
+                  <span>{DETAIL_CONTACT_EMAIL}</span>
+                  <CopyFieldButton value={DETAIL_CONTACT_EMAIL} label="email address" />
+                </span>
               </span>
             </a>
             <article className="md-contact-card">
@@ -84,9 +88,12 @@ export default function FcUnitedContactsPage() {
               <span>
                 <strong>Phone</strong>
                 {detailContacts.map((contact) => (
-                  <a key={contact.tel} href={`tel:${contact.tel}`} title={`Call ${contact.name}`}>
-                    {contact.name} · {contact.displayPhone}
-                  </a>
+                  <span key={contact.tel} className="flex items-center gap-2 flex-wrap">
+                    <a href={`tel:${contact.tel}`} title={`Call ${contact.name}`}>
+                      {contact.name} · {contact.displayPhone}
+                    </a>
+                    <CopyFieldButton value={contact.displayPhone} label="phone number" />
+                  </span>
                 ))}
               </span>
             </article>
@@ -99,7 +106,14 @@ export default function FcUnitedContactsPage() {
               </span>
               <span>
                 <strong>Address</strong>
-                <span>13881 Hopkins Rd<br />Germantown, MD 20874</span>
+                <span className="inline-flex items-start gap-2 flex-wrap">
+                  <span>
+                    13881 Hopkins Rd
+                    <br />
+                    Germantown, MD 20874
+                  </span>
+                  <CopyFieldButton value={CONTACT_MAP_QUERY} label="address" />
+                </span>
               </span>
             </a>
           </div>

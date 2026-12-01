@@ -15,6 +15,8 @@ import { resolveBuyTicketsTarget, resolveRegisterTarget } from '@/lib/eventcube/
 import { getTenantId } from '@/lib/env';
 import { useDeferredFetch } from '@/hooks/usePageReady';
 import { getHomepageCacheKey } from '@/lib/homepageCacheKeys';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 
 // Component to handle event image loading errors and hide container when image fails
 function EventImageWithErrorHandling({
@@ -628,8 +630,17 @@ const UpcomingEventsSection: React.FC = () => {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                               </svg>
                             </div>
-                            <span className="text-lg font-semibold">
+                            <span className="text-lg font-semibold inline-flex flex-wrap items-center gap-2">
                               {event.location}
+                              <CopyFieldButton value={event.location} label="address" className="footer-copy-btn" />
+                              {event.id != null && (
+                                <ShareButton
+                                  url={`/events/${event.id}`}
+                                  title={event.title || 'Event'}
+                                  text={event.title || 'Event'}
+                                  className="footer-copy-btn"
+                                />
+                              )}
                             </span>
                           </div>
                         )}

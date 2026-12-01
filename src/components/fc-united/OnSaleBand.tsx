@@ -1,5 +1,9 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { ShareButton } from '@/components/ShareButton';
 import { cn } from '@/lib/utils';
 import { isUpcomingEventStartDate } from '@/lib/homepage/homepageEventBands';
 import { PitchArrow, pitchButton } from './pitchUi';
@@ -83,7 +87,22 @@ export function OnSaleBand({ events }: { events: BandEvent[] }) {
             </h3>
             <p className="mt-2 text-base font-semibold text-pitch-chalk">{event.title}</p>
             <p className="mt-2 text-sm leading-relaxed text-pitch-stone">
-              {[event.dateTime, event.venue].filter(Boolean).join(' · ')}
+              {event.dateTime}
+              {event.venue ? (
+                <>
+                  {event.dateTime ? ' · ' : ''}
+                  <span className="inline-flex flex-wrap items-center gap-2">
+                    {event.venue}
+                    <CopyFieldButton value={event.venue} label="address" className="footer-copy-btn" />
+                    <ShareButton
+                      url={event.href}
+                      title={event.title}
+                      text={event.title}
+                      className="footer-copy-btn"
+                    />
+                  </span>
+                </>
+              ) : null}
             </p>
           </div>
 
