@@ -13,6 +13,8 @@ frontend:
         - echo "__NEXT_PRIVATE_PREBUNDLED_REACT=next" >> .env.production
         # Inject Amplify environment variables into .env.production for SSR Lambda runtime
         - env | grep -E '^(NEXT_PUBLIC_|AMPLIFY_|STRIPE_|CLERK_|API_JWT|DATABASE_URL|DIRECT_URL|POOLED_URL|SUPABASE_|STRAPI_)' >> .env.production || true
+        # Fail the build if ads.txt would not reach AdSense (missing file, wrong publisher line, or Clerk in front of it).
+        - node scripts/check-ads-txt.mjs
         - npm run build
         # CRITICAL: Do not ship .next/cache in the deploy artifact (webpack/turbopack incremental cache only).
         # It is not used at runtime and often pushes the zip over Amplify's ~220MB build-output limit.

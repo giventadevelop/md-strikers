@@ -25,6 +25,8 @@ Each domain is judged on its own published HTML. Another property's rejection do
 - **ads.txt matches the publisher ID**
   - `public/ads.txt` is served at `https://DOMAIN/ads.txt` and returns HTTP 200 with `Content-Type: text/plain`.
   - In `next.config` `headers()`, set `Content-Type: text/plain; charset=utf-8` for `source: '/ads.txt'`.
+  - Keep `public/ads.txt` plain ASCII, comments included. Amplify can serve it without a charset, so an em dash or curly quote shows up as mojibake.
+  - Add the build guard to every site repo: copy `scripts/check-ads-txt.mjs` (reference copies in the mcefee-temp and md-strikers repos), set its `PUB_ID` to this site's publisher ID, and run `node scripts/check-ads-txt.mjs` in `amplify.yml` before `npm run build`. It fails the build when `public/ads.txt` is missing, the publisher line is wrong, the file is not ASCII, or the middleware matcher does not skip `.txt`. Run it with `--live https://DOMAIN` to check the published file.
   - Fetch the live URL. A file in the repo does not count until that URL returns the line.
   - If the bare host redirects to `www`, follow that one hop and confirm the same path still returns the file. One same-site redirect is allowed.
   - A correct live file can still show **Not found** until Google recrawls. Use **Check for updates** in the sites table. Do not delete the site and add it again.
@@ -63,7 +65,7 @@ Each domain is judged on its own published HTML. Another property's rejection do
 
 - **Public routes**
   - `src/middleware.ts` keeps `/`, `/ads.txt`, `/privacy(.*)`, `/terms(.*)`, `/about(.*)`, and `/contact(.*)` off the sign-in wall.
-  - The middleware matcher does not skip `.txt`, so Clerk runs on `/ads.txt`. The public matcher must include the literal `'/ads.txt'`. Without it, `auth.protect()` can send Google a sign-in page and the sites table stays **Not found**.
+  - The middleware matcher must skip `.txt` (add `txt` to the skipped extensions), so Clerk never runs on `/ads.txt`. Keep the literal `'/ads.txt'` in the public matcher as a second guard. If Clerk runs on it, a Clerk failure or a dropped public-route entry lets `auth.protect()` send Google a sign-in page and the sites table goes back to **Not found**.
   - A signed-out request must not be sent to sign-in. `auth.protect()` must not run for these paths. A crawler that lands on the sign-in page fails ownership and ads.txt.
 
 - **Cookie choice before ad units**
@@ -122,6 +124,6 @@ Checked signed-out HTML on the published host after release `f529df2` (Amplify j
 - **Privacy policy:** pass. https://www.md-strikers.com/privacy names the club, the Germantown address, and the email. It states Google AdSense cookies, links to https://adssettings.google.com and https://policies.google.com/privacy, and says the head script can be present before a choice while ad units load only after Accept. `src/app/privacy/page.tsx`.
 - **Terms:** pass. https://www.md-strikers.com/terms names the club, links to `/privacy`, and says third-party ads are Google AdSense and are not offers from the club. `src/app/terms/page.tsx`.
 - **Footer links:** pass. The signed-out homepage HTML links to `/privacy` and `/terms`. `FcUnitedFooter.tsx`.
-- **Public routes:** pass. `src/middleware.ts` lists `/`, `/ads.txt`, `/privacy(.*)`, `/terms(.*)`, `/about(.*)`, and `/contact(.*)`. The matcher does not skip `.txt`. Signed-out requests to those URLs return the page, not a sign-in page.
+- **Public routes:** pass. `src/middleware.ts` lists `/`, `/ads.txt`, `/privacy(.*)`, `/terms(.*)`, `/about(.*)`, and `/contact(.*)`. Branch `fix/ads-txt-guard` (2026-12-02, not yet released) adds `txt` to the matcher's skipped extensions and runs `scripts/check-ads-txt.mjs` in the Amplify build. Signed-out requests to those URLs return the page, not a sign-in page.
 - **Cookie choice:** pass in code. `AdSenseConsentBanner.tsx` offers Reject and Accept and links to `/privacy` and `/terms`. The footer settings link is the same component with `variant="settings-link"`. Both render only after tenant settings enable ads, so the first homepage HTML does not contain “Cookie settings”. Reject leaves `ins.adsbygoogle` unloaded. The head snippet stays either way.
 - **One organization, visible in the first HTML:** pass after release `f529df2`. Signed-out https://www.md-strikers.com/ contains Arjun Nair, Vinod Joseph, John Paul, and the Strikers Invitational. It does not contain “Player 4-01”, “Squad photos will appear here”, `sdsdsdsds`, “test bio”, or “John Doe”. https://www.md-strikers.com/events contains “Strikers Invitational Tournament” in the first HTML. Player titles that were filename labels now use the stored first and last name. Keyboard-mash committee text was cleared, and test committee rows were set inactive. `publicRosterText.ts` keeps that placeholder copy off the public pages. The events catalog uses `endDate.greaterThanOrEqual`.
