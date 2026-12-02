@@ -1,7 +1,6 @@
 const FC_UNITED_FULL_WIDTH = [
   '/',
   '/about',
-  '/events',
   '/matches',
   '/team',
   '/executive-team',
@@ -16,6 +15,8 @@ const FC_UNITED_FULL_WIDTH = [
 /** Routes that render the MD Strikers shell and must not use the global header/footer. */
 export function isFcUnitedStandaloneRoute(pathname: string): boolean {
   if (FC_UNITED_FULL_WIDTH.includes(pathname)) return true;
+  /** Events catalog + detail + checkout/register child flows */
+  if (pathname === '/events' || pathname.startsWith('/events/')) return true;
   /** Capital Cup year pages — same MD Strikers chrome as home/about; must not nest inside global Header/Footer */
   if (pathname.startsWith('/capital-cup-')) return true;
   if (pathname === '/tournaments' || pathname.startsWith('/tournaments/')) return true;

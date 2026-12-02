@@ -23,6 +23,7 @@ import { FcCatalogTypeahead, CATALOG_SUGGESTION_LIMIT, type CatalogSuggestion } 
 import { MdPagination } from './MdPagination';
 import { ShareButton } from '@/components/ShareButton';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { mdIconBtn } from '@/components/fc-united/pitchUi';
 import { DEFAULT_EVENT_IMAGE, eventHref } from './homeEventDisplay';
 import {
   fetchPublicSearchPage,
@@ -630,22 +631,24 @@ export function FcUnitedEventsCatalogClient({
                                 <CopyFieldButton
                                   value={event.location.trim()}
                                   label="address"
-                                  className="inline-flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-md border border-blue-400 bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors"
                                 />
                                 <a
                                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location.trim())}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
+                                  className={mdIconBtn.maps}
+                                  title="Open in Google Maps"
                                   aria-label="Open location in Google Maps"
                                 >
-                                  Map
+                                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                                  </svg>
                                 </a>
                                 {event.id != null ? (
                                   <ShareButton
                                     url={`/events/${event.id}`}
                                     title={event.title || 'Event'}
                                     text={event.title || 'Event'}
-                                    className="inline-flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-md bg-violet-100 text-violet-700 hover:bg-violet-200 transition-colors"
                                   />
                                 ) : null}
                               </span>
@@ -656,7 +659,6 @@ export function FcUnitedEventsCatalogClient({
                                 url={`/events/${event.id}`}
                                 title={event.title || 'Event'}
                                 text={event.title || 'Event'}
-                                className="inline-flex flex-shrink-0 w-7 h-7 items-center justify-center rounded-md bg-violet-100 text-violet-700 hover:bg-violet-200 transition-colors"
                               />
                             </span>
                           ) : null}

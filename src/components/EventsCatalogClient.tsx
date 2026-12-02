@@ -540,7 +540,7 @@ export default function EventsCatalogClient({ embedded = false }: EventsCatalogC
           paddingTop: '50px',
           paddingBottom: '70px'
         }}>
-          <img src="/images/mcefee_logo_black_border_transparent.png" className="hero-mcafee-logo" alt="MCEFEE Logo" style={{ width: 240, height: 'auto', opacity: 0.6, marginLeft: -200 }} />
+          <img src="/images/md_strikers_media/md_media/md_strikers_logo-withoutBackground.png" className="hero-mcafee-logo" alt="MD Strikers Logo" style={{ width: 180, height: 'auto', opacity: 0.9, marginLeft: -120 }} />
           <h1 className="hero-title" style={{
             fontSize: 26,
             lineHeight: 1.4,
@@ -553,9 +553,9 @@ export default function EventsCatalogClient({ embedded = false }: EventsCatalogC
             flexDirection: 'column',
             gap: '6px'
           }}>
-            <span>Connecting Cultures,</span>
-            <span>Empowering Generations –</span>
-            <span style={{ color: '#ffce59', fontSize: 26 }}>Celebrating Malayali Roots in the USA</span>
+            <span>Maryland Strikers</span>
+            <span>Sports Club —</span>
+            <span style={{ color: '#ffce59', fontSize: 26 }}>Events, match days, and tournaments</span>
           </h1>
         </div>
         {/* Mobile Layout */}
@@ -577,8 +577,8 @@ export default function EventsCatalogClient({ embedded = false }: EventsCatalogC
           outline: 'none'
         }}>
           {/* Mobile Logo */}
-          <img src="/images/mcefee_logo_black_border_transparent.png" alt="MCEFEE Logo" style={{
-            width: '200px',
+          <img src="/images/md_strikers_media/md_media/md_strikers_logo-withoutBackground.png" alt="MD Strikers Logo" style={{
+            width: '160px',
             height: 'auto',
             opacity: 0.9,
             display: 'block',
@@ -615,9 +615,9 @@ export default function EventsCatalogClient({ embedded = false }: EventsCatalogC
               justifyContent: 'center',
               alignItems: 'center'
             }}>
-              <span>Connecting Cultures,</span>
-              <span>Empowering Generations –</span>
-              <span style={{ color: '#ffce59', fontSize: '18px', fontWeight: '600' }}>Celebrating Malayali Roots in the USA</span>
+              <span>Maryland Strikers</span>
+              <span>Sports Club —</span>
+              <span style={{ color: '#ffce59', fontSize: '18px', fontWeight: '600' }}>Events, match days, and tournaments</span>
             </h1>
           </div>
         </div>

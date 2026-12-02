@@ -16,6 +16,8 @@ import { resolveBuyTicketsTarget, resolveRegisterTarget } from '@/lib/eventcube/
 import EventCardResultsPanel from '@/components/competitions/EventCardResultsPanel';
 import { ShareButton } from '@/components/ShareButton';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { cn } from '@/lib/utils';
+import { mdIconBtn, mdIconWell, pitchButton } from '@/components/fc-united/pitchUi';
 
 // Helper function to get initials from a name
 function getInitials(name: string): string {
@@ -423,8 +425,38 @@ export default function EventDetailsPage() {
     fetchMedia();
   }, [eventId, eventFocusGroupIdFilter]);
 
-  if (loading) return <div className="p-8 text-center">Loading event details...</div>;
-  if (!event) return <div className="p-8 text-center text-red-500">Event not found.</div>;
+  if (loading) {
+    return (
+      <main className="md-ev flex flex-1 flex-col">
+        <div className="md-ev-hero" aria-label="Loading event">
+          <div className="md-ev-wrap">
+            <p className="md-ev-kicker"><span />Event</p>
+            <h1>Loading…</h1>
+            <p>Fetching event details.</p>
+          </div>
+        </div>
+        <div className="px-4 py-16 text-center text-[#60738c]">Loading event details…</div>
+      </main>
+    );
+  }
+  if (!event) {
+    return (
+      <main className="md-ev flex flex-1 flex-col">
+        <div className="md-ev-hero" aria-label="Event not found">
+          <div className="md-ev-wrap">
+            <p className="md-ev-kicker"><span />Event</p>
+            <h1>Not found</h1>
+            <p>This event is unavailable or was removed.</p>
+          </div>
+        </div>
+        <div className="px-4 py-12 text-center">
+          <Link href="/events" className={cn(pitchButton.primaryOnLight, 'inline-flex')}>
+            Back to all events
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   // Find hero image - Prioritize isHomePageHeroImage, then fallback to eventFlyer
   const isAgendaItemThumbnail = (m: EventMediaDTO) =>
@@ -540,83 +572,54 @@ export default function EventDetailsPage() {
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}/${end}&details=${details}&location=${location}`;
   })();
 
-  // Get background color for event card (matching events page)
-  const getRandomBackground = (eventId: number) => {
-    const colors = [
-      'bg-gradient-to-br from-blue-50 to-blue-100',
-      'bg-gradient-to-br from-green-50 to-green-100',
-      'bg-gradient-to-br from-purple-50 to-purple-100',
-      'bg-gradient-to-br from-pink-50 to-pink-100',
-      'bg-gradient-to-br from-yellow-50 to-yellow-100',
-      'bg-gradient-to-br from-indigo-50 to-indigo-100',
-      'bg-gradient-to-br from-red-50 to-red-100',
-      'bg-gradient-to-br from-teal-50 to-teal-100',
-      'bg-gradient-to-br from-cyan-50 to-cyan-100',
-      'bg-gradient-to-br from-rose-50 to-rose-100'
-    ];
-    return colors[eventId % colors.length];
-  };
+  const heroSubtitle = [
+    event.startDate
+      ? formatDate(event.startDate, event.timezone || 'America/New_York')
+      : null,
+    event.location || null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
-    <div>
-      {/* Hero Section - Full width, no side image */}
-      <section className="relative w-full bg-transparent" style={{ marginTop: '100px', paddingTop: '20px', paddingBottom: '20px' }}>
-        <div className="w-full relative">
-          {/* Main hero image container - Full image display with max height constraint */}
-          <div className="relative w-full flex items-center justify-center" style={{ maxWidth: '100%', minHeight: '200px' }}>
-            {/* Blurred background image for width fill - positioned behind main image */}
-            <div className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }}>
-              <Image
-                src={heroImageUrl}
-                alt="Hero blurred background"
-                fill
-                className="object-cover w-full h-full blur-lg scale-105"
-                style={{
-                  filter: 'blur(24px) brightness(1.1)',
-                  objectPosition: 'center',
-                }}
-                aria-hidden="true"
-                priority
-              />
-            </div>
+    <main className="md-ev">
+      <div className="md-ev-hero" aria-label={event.title}>
+        <div className="md-ev-wrap">
+          <nav className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#c3d3e8]" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <span className="mx-3 opacity-40" aria-hidden>/</span>
+            <Link href="/events" className="hover:text-white transition-colors">Events</Link>
+            <span className="mx-3 opacity-40" aria-hidden>/</span>
+            <span className="text-[#ffc857]">{event.title}</span>
+          </nav>
+          <p className="md-ev-kicker"><span />Event</p>
+          <h1>{event.title}</h1>
+          {heroSubtitle ? <p>{heroSubtitle}</p> : null}
+        </div>
+      </div>
 
-            {/* Main hero image - Full image display with max height constraint */}
-            <div className="relative w-full flex items-center justify-center" style={{ zIndex: 1, maxWidth: '100%' }}>
-              <Image
-                src={heroImageUrl}
-                alt="Event Hero"
-                width={1920}
-                height={1900}
-                className="w-full h-auto"
-                style={{
-                  maxHeight: '1900px',
-                  maxWidth: '100%',
-                  objectFit: 'contain',
-                  objectPosition: 'center',
-                  display: 'block',
-                }}
-                priority
-              />
-            </div>
-
-            {/* Fade overlays for top and bottom borders */}
-            <div className="pointer-events-none absolute left-0 top-0 w-full h-16" style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%)', zIndex: 20 }} />
-            <div className="pointer-events-none absolute left-0 bottom-0 w-full h-16" style={{ background: 'linear-gradient(to top, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%)', zIndex: 20 }} />
+      {/* Event flyer — full image, contained, no crop */}
+      <section className="relative w-full bg-[#0b2d59]" aria-label="Event flyer">
+        <div className="relative mx-auto flex w-full max-w-[1280px] items-center justify-center px-4 py-6 sm:px-6">
+          <div className="relative w-full overflow-hidden rounded-2xl bg-[#071b38]" style={{ minHeight: '200px' }}>
+            <Image
+              src={heroImageUrl}
+              alt={event.title || 'Event flyer'}
+              width={1920}
+              height={1080}
+              className="mx-auto h-auto w-full object-contain"
+              style={{ maxHeight: '70vh' }}
+              priority
+            />
           </div>
         </div>
       </section>
 
-      {/* Event Details - Styled like events page */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div
-          className={`${getRandomBackground(event.id!)} rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 overflow-hidden`}
-          style={{
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05)'
-          }}
-        >
+      {/* Event details card */}
+      <div className="md-ev-wrap px-4 pb-16 sm:px-6 lg:px-8" style={{ marginTop: '-2rem', position: 'relative', zIndex: 2 }}>
+        <div className="overflow-hidden rounded-2xl border border-[rgba(7,27,56,0.08)] bg-white shadow-[0_2px_4px_rgba(7,27,56,0.06),0_16px_36px_rgba(7,27,56,0.14)]">
           <div className="flex flex-col h-full">
-            {/* Content Section - Styled like events page */}
-            <div className="p-6 border-t border-white/20 relative">
+            <div className="relative border-t border-[rgba(7,27,56,0.06)] p-6 sm:p-8">
               {/* Action Buttons - Register Here and Buy Tickets - Top Right Corner */}
               {(() => {
                 if (!event.startDate) return null;
@@ -655,19 +658,14 @@ export default function EventDetailsPage() {
                     {registerTarget && (
                       <Link
                         href={registerTarget.href}
-                        className="flex-shrink-0 h-14 rounded-xl bg-blue-100 hover:bg-blue-200 flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 px-6"
+                        className={cn(pitchButton.primaryOnLight, 'inline-flex shrink-0 items-center gap-2 px-5')}
                         title="Register Here"
                         aria-label="Register Here"
                         {...(registerTarget.kind === 'external'
                           ? { target: '_blank', rel: 'noopener noreferrer' }
                           : {})}
                       >
-                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center">
-                          <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                          </svg>
-                        </div>
-                        <span className="font-semibold text-blue-700">Register Here</span>
+                        Register Here
                       </Link>
                     )}
 
@@ -703,65 +701,50 @@ export default function EventDetailsPage() {
                     {showDonationButton && (
                       <Link
                         href={`/events/${event.id}/donation`}
-                        className="flex-shrink-0 h-14 rounded-xl bg-teal-100 hover:bg-teal-200 flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 px-6"
+                        className={cn(pitchButton.ghostOnLight, 'inline-flex shrink-0 items-center gap-2 px-5')}
                         title="Make a Donation"
                         aria-label="Make a Donation"
                       >
-                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-teal-200 flex items-center justify-center">
-                          <svg className="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
-                        </div>
-                        <span className="font-semibold text-teal-700">Make a Donation</span>
+                        Make a Donation
                       </Link>
                     )}
 
                     {showCompetitionLinks && (
                       <Link
                         href={`/events/${event.id}/competitions`}
-                        className="flex-shrink-0 h-14 rounded-xl bg-rose-100 hover:bg-rose-200 flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 px-6"
+                        className={cn(pitchButton.ghostOnLight, 'inline-flex shrink-0 items-center gap-2 px-5')}
                         title="Competitions"
                         aria-label="Competitions"
                       >
-                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-rose-200 flex items-center justify-center">
-                          <svg className="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                          </svg>
-                        </div>
-                        <span className="font-semibold text-rose-700">Competitions</span>
+                        Competitions
                       </Link>
                     )}
 
                     {showResultsButton && (
                       <button
                         type="button"
-                        className="flex-shrink-0 h-14 rounded-xl bg-amber-100 hover:bg-amber-200 flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 px-6"
+                        className={cn(pitchButton.ghostOnLight, 'inline-flex shrink-0 items-center gap-2 px-5')}
                         title={resultsOpen ? 'Hide Result' : 'Show Result'}
                         aria-label={resultsOpen ? 'Hide Result' : 'Show Result'}
                         aria-expanded={resultsOpen}
                         aria-controls={`event-results-${event.id}`}
                         onClick={() => setResultsOpen((open) => !open)}
                       >
-                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-amber-200 flex items-center justify-center">
-                          <svg className="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zm-2 4h14" />
-                          </svg>
-                        </div>
-                        <span className="font-semibold text-amber-700">{resultsOpen ? 'Hide Result' : 'Result'}</span>
+                        {resultsOpen ? 'Hide Result' : 'Result'}
                       </button>
                     )}
                   </div>
                 );
               })()}
 
-              {/* Title */}
-              <h1 className="text-2xl font-bold text-gray-800 mb-3 sm:pr-48 lg:pr-56">
+              {/* Title (also in hero; keep for context above actions on small screens) */}
+              <h2 className="mb-3 text-2xl font-extrabold tracking-tight text-[#071b38] sm:pr-48 lg:pr-56">
                 {event.title}
-              </h1>
+              </h2>
 
               {/* Caption */}
               {event.caption && (
-                <p className="text-gray-600 text-lg mb-4 sm:pr-48 lg:pr-56">
+                <p className="mb-4 text-lg text-[#60738c] sm:pr-48 lg:pr-56">
                   {event.caption}
                 </p>
               )}
@@ -773,10 +756,10 @@ export default function EventDetailsPage() {
               )}
 
               {/* Event Details - Centered flexbox layout */}
-              <div className="flex flex-wrap justify-center gap-3 mb-6 lg:max-w-4xl lg:mx-auto">
-                <div className="flex items-center gap-3 text-gray-700 w-full sm:w-auto sm:min-w-[280px]">
-                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <svg className="w-10 h-10 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="mb-6 flex flex-wrap justify-center gap-3 lg:mx-auto lg:max-w-4xl">
+                <div className="flex w-full items-center gap-3 text-[#10233f] sm:w-auto sm:min-w-[280px]">
+                  <div className={mdIconWell} aria-hidden>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                   </div>
@@ -785,9 +768,9 @@ export default function EventDetailsPage() {
                   </span>
                 </div>
                 {event.startTime && event.endTime && (
-                  <div className="flex items-center gap-3 text-gray-700 w-full sm:w-auto sm:min-w-[280px]">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="flex w-full items-center gap-3 text-[#10233f] sm:w-auto sm:min-w-[280px]">
+                    <div className={mdIconWell} aria-hidden>
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                     </div>
@@ -797,9 +780,9 @@ export default function EventDetailsPage() {
                   </div>
                 )}
                 {event.location && (
-                  <div className="flex items-center gap-3 text-gray-700 w-full sm:w-auto sm:min-w-[280px]">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <svg className="w-10 h-10 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="flex w-full items-center gap-3 text-[#10233f] sm:w-auto sm:min-w-[280px]">
+                    <div className={mdIconWell} aria-hidden>
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
@@ -807,21 +790,20 @@ export default function EventDetailsPage() {
                     <span className="text-lg font-semibold">
                       {event.location}
                     </span>
-                    <div className="flex gap-1 ml-2 flex-wrap items-center">
+                    <div className="ml-2 flex flex-wrap items-center gap-2">
                       <CopyFieldButton
                         value={event.location || ''}
                         label="address"
-                        className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-100 hover:bg-blue-200 flex items-center justify-center text-blue-700 transition-all duration-300 hover:scale-110"
                       />
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location || '')}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 w-10 h-10 rounded-lg bg-green-100 hover:bg-green-200 flex items-center justify-center transition-all duration-300 hover:scale-110"
+                        className={mdIconBtn.maps}
                         title="Open in Google Maps"
                         aria-label="Open location in Google Maps"
                       >
-                        <svg className="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                         </svg>
                       </a>
@@ -830,19 +812,17 @@ export default function EventDetailsPage() {
                           url={`/events/${event.id}`}
                           title={event.title || 'Event'}
                           text={event.title || 'Event'}
-                          className="flex-shrink-0 w-10 h-10 rounded-lg bg-violet-100 hover:bg-violet-200 flex items-center justify-center text-violet-700 transition-all duration-300 hover:scale-110"
                         />
                       )}
                     </div>
                   </div>
                 )}
                 {!event.location && event.id != null && (
-                  <div className="flex items-center gap-3 text-gray-700 w-full sm:w-auto sm:min-w-[280px]">
+                  <div className="flex w-full items-center gap-3 text-[#10233f] sm:w-auto sm:min-w-[280px]">
                     <ShareButton
                       url={`/events/${event.id}`}
                       title={event.title || 'Event'}
                       text={event.title || 'Event'}
-                      className="flex-shrink-0 w-10 h-10 rounded-lg bg-violet-100 hover:bg-violet-200 flex items-center justify-center text-violet-700 transition-all duration-300 hover:scale-110"
                     />
                   </div>
                 )}
@@ -850,36 +830,24 @@ export default function EventDetailsPage() {
 
               {/* Description */}
               {event.description && (
-                <div className="mb-10 lg:max-w-4xl lg:mx-auto px-3">
-                  <div className="relative rounded-3xl border border-white/70 bg-gradient-to-br from-sky-100 via-white to-sky-50 shadow-[0_22px_45px_-25px_rgba(15,23,42,0.35)] px-8 sm:px-12 py-10 text-center">
-                    <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{
-                      background: 'linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.1) 40%, rgba(135,206,250,0.15) 100%)'
-                    }}/>
-                    <div className="relative z-10 text-left">
-                      <div className="flex items-center gap-3 mb-5">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500 text-white shadow-md">
-                          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 6.253l1.706 1.025a3.5 3.5 0 001.733.463h2.944a1.5 1.5 0 011.5 1.5V18a2 2 0 01-2 2H6.117a2 2 0 01-2-2V6.75a1.5 1.5 0 011.5-1.5h2.944a3.5 3.5 0 001.733-.463L12 3l1.706 1.788" />
-                          </svg>
-                        </div>
-                        <div>
-                          <h3 className="font-heading text-[1.25rem] sm:text-[1.35rem] text-sky-900 font-semibold">
-                            Event Overview
-                          </h3>
-                          <p className="text-sm text-sky-700/80">
-                            A glimpse into the experience awaiting you at this gathering
-                          </p>
-                        </div>
-                      </div>
-                      {event.description.split(/\n{2,}|\r\n\r\n/).map((paragraph, idx) => (
-                        <p
-                          key={idx}
-                          className="font-heading text-[1.1rem] sm:text-[1.2rem] text-slate-700 leading-relaxed tracking-[0.01em] mb-4 last:mb-0"
-                        >
-                          {paragraph.trim()}
-                        </p>
-                      ))}
+                <div className="mb-10 px-1 lg:mx-auto lg:max-w-4xl">
+                  <div className="rounded-2xl border border-[rgba(16,74,145,0.12)] bg-[#f4f7fb] px-6 py-8 sm:px-10 sm:py-10">
+                    <div className="mb-5">
+                      <h3 className="text-xl font-extrabold uppercase tracking-tight text-[#071b38]">
+                        Event Overview
+                      </h3>
+                      <p className="mt-1 text-sm text-[#60738c]">
+                        What to expect at this Maryland Strikers event
+                      </p>
                     </div>
+                    {event.description.split(/\n{2,}|\r\n\r\n/).map((paragraph, idx) => (
+                      <p
+                        key={idx}
+                        className="mb-4 text-base leading-relaxed text-[#10233f] last:mb-0 sm:text-lg"
+                      >
+                        {paragraph.trim()}
+                      </p>
+                    ))}
                   </div>
                 </div>
               )}
@@ -1344,16 +1312,14 @@ export default function EventDetailsPage() {
                     href={calendarLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-shrink-0 h-14 rounded-xl bg-orange-100 hover:bg-orange-200 flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 px-6"
+                    className={cn(mdIconBtn.calendar, 'h-11 px-5')}
                     title="Add to Calendar"
                     aria-label="Add to Calendar"
                   >
-                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-200 flex items-center justify-center">
-                      <svg className="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                    </div>
-                    <span className="font-semibold text-orange-700">Add to Calendar</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span className="share-btn-label">Add to Calendar</span>
                   </a>
                 )}
 
@@ -1627,22 +1593,17 @@ export default function EventDetailsPage() {
             initialIndex={0}
           />
         )}
-        <div className="mt-8 text-center">
+        <div className="mt-10 text-center">
           <Link
-            href="/browse-events"
-            className="inline-flex flex-shrink-0 h-14 rounded-xl bg-indigo-100 hover:bg-indigo-200 flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 px-6"
+            href="/events"
+            className={cn(pitchButton.primaryOnLight, 'inline-flex items-center gap-2')}
             title="View All Events"
             aria-label="View All Events"
           >
-            <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-indigo-200 flex items-center justify-center">
-              <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-            <span className="font-semibold text-indigo-700">View All Events</span>
+            View All Events
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

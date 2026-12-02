@@ -2,7 +2,9 @@
 
 import React from 'react';
 import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
 import { isFcUnitedStandaloneRoute } from '@/lib/fcUnitedRoutes';
+import { fcPublicShell } from '@/components/fc-united/fcUnitedFonts';
 
 interface ConditionalLayoutProps {
   children: React.ReactNode;
@@ -11,8 +13,8 @@ interface ConditionalLayoutProps {
 }
 
 /**
- * FC United mirror routes supply their own header/footer.
- * Skip global Header/Footer so those pages match the static wget design.
+ * Club standalone routes supply their own header/footer.
+ * All other public pages get the MD Strikers shell (FcUnitedHeader/Footer).
  */
 export default function ConditionalLayout({ children, header, footer }: ConditionalLayoutProps) {
   const pathname = usePathname();
@@ -25,7 +27,7 @@ export default function ConditionalLayout({ children, header, footer }: Conditio
   }
 
   return (
-    <div className={column}>
+    <div className={cn(fcPublicShell, column)}>
       {header}
       <div className="flex min-h-0 flex-1 flex-col">
         {children}

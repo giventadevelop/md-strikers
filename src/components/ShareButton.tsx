@@ -1,12 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import { cn } from '@/lib/utils';
+import { mdIconBtn } from '@/components/fc-united/pitchUi';
+
+const ICON_SVG = 'h-[1.125rem] w-[1.125rem] shrink-0';
 
 export function ShareButton({
   url,
   title,
   text,
-  className = 'mh-event-icon-btn mh-event-icon-btn--share',
+  className = mdIconBtn.share,
   label = 'Share',
   children,
 }: {
@@ -47,7 +51,6 @@ export function ShareButton({
         return;
       }
     } catch (error) {
-      // User cancelled share sheet — fall through only if not AbortError
       if (error instanceof DOMException && error.name === 'AbortError') {
         return;
       }
@@ -65,29 +68,25 @@ export function ShareButton({
   const displayLabel =
     feedback === 'copied' ? 'Copied' : feedback === 'shared' ? 'Shared' : label;
 
-  const mergedClassName = [
-    'share-btn-labeled inline-flex items-center justify-center gap-1.5 whitespace-nowrap !w-auto',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <button
       type="button"
       onClick={handleShare}
-      className={mergedClassName}
+      className={cn(
+        'share-btn-labeled inline-flex items-center justify-center gap-1.5 whitespace-nowrap',
+        className,
+      )}
       title={displayLabel}
       aria-label={displayLabel}
     >
       {children ?? (
         <>
           {feedback === 'copied' || feedback === 'shared' ? (
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className={ICON_SVG} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           ) : (
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className={ICON_SVG} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -96,7 +95,7 @@ export function ShareButton({
               />
             </svg>
           )}
-          <span className="share-btn-label text-xs font-semibold leading-none">{displayLabel}</span>
+          <span className="share-btn-label">{displayLabel}</span>
         </>
       )}
     </button>

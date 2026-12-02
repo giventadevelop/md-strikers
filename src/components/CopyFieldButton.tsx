@@ -1,11 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
+import { cn } from '@/lib/utils';
+import { mdIconBtn } from '@/components/fc-united/pitchUi';
+
+const ICON_SVG = 'h-[1.125rem] w-[1.125rem] shrink-0';
 
 export function CopyFieldButton({
   value,
   label,
-  className = 'footer-copy-btn',
+  className = mdIconBtn.copy,
 }: {
   value: string;
   label: string;
@@ -30,16 +34,16 @@ export function CopyFieldButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={className}
+      className={cn(className)}
       title={copied ? `${label} copied` : `Copy ${label}`}
       aria-label={copied ? `${label} copied` : `Copy ${label}`}
     >
       {copied ? (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className={ICON_SVG} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
         </svg>
       ) : (
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className={ICON_SVG} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

@@ -63,12 +63,11 @@ export function OnSaleBand({ events }: { events: BandEvent[] }) {
                   {event.dateTime ? ' · ' : ''}
                   <span className="inline-flex flex-wrap items-center gap-2">
                     {event.venue}
-                    <CopyFieldButton value={event.venue} label="address" className="footer-copy-btn" />
+                    <CopyFieldButton value={event.venue} label="address" />
                     <ShareButton
                       url={event.href}
                       title={event.title}
                       text={event.title}
-                      className="footer-copy-btn"
                     />
                   </span>
                 </>

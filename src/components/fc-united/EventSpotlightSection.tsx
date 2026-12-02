@@ -158,12 +158,11 @@ export function EventSpotlightSection({ tone, id, eyebrow, heading, lead, badge,
                         {row.label === 'Venue' ? (
                           <>
                             <span>{row.value}</span>
-                            <CopyFieldButton value={row.value} label="address" className="footer-copy-btn" />
+                            <CopyFieldButton value={row.value} label="address" />
                             <ShareButton
                               url={item.primary.href}
                               title={item.title}
                               text={item.title}
-                              className="footer-copy-btn"
                             />
                           </>
                         ) : (

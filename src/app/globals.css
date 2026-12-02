@@ -4456,6 +4456,122 @@ body.md-public .min-h-dvh.flex-col > .min-h-screen:has(> footer) > footer {
   transform: translateY(-2px);
   box-shadow: 0 0 0 4px #eaf3fc;
 }
+
+/* Public organic icon system — wells + action buttons (no admin pastel pills) */
+.md-organic .md-icon-well {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  background: #e8f2fb;
+  color: var(--md-royal);
+}
+.md-organic .md-icon-well svg {
+  width: 2rem;
+  height: 2rem;
+  stroke: currentColor;
+  fill: none;
+}
+.md-organic .md-icon-btn,
+.md-organic .footer-copy-btn,
+.md-organic .mh-event-icon-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--md-royal) 28%, transparent);
+  background: color-mix(in srgb, var(--md-royal) 12%, #ffffff);
+  color: var(--md-navy);
+  font-family: var(--font-md-display), 'Barlow Condensed', Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.md-organic .md-icon-btn svg,
+.md-organic .footer-copy-btn svg,
+.md-organic .mh-event-icon-btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+.md-organic .md-icon-btn:hover,
+.md-organic .footer-copy-btn:hover,
+.md-organic .mh-event-icon-btn:hover {
+  background: color-mix(in srgb, var(--md-royal) 20%, #ffffff);
+  border-color: var(--md-royal);
+  color: var(--md-navy);
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px #eaf3fc;
+}
+.md-organic .md-icon-btn:focus-visible,
+.md-organic .footer-copy-btn:focus-visible,
+.md-organic .mh-event-icon-btn:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 2px;
+}
+.md-organic .md-icon-btn--labeled,
+.md-organic .mh-event-icon-btn--share,
+.md-organic .share-btn-labeled {
+  width: auto;
+  min-width: 2.5rem;
+  padding: 0 0.75rem;
+  white-space: nowrap;
+}
+.md-organic .md-icon-btn--labeled .share-btn-label,
+.md-organic .mh-event-icon-btn--share .share-btn-label,
+.md-organic .share-btn-labeled .share-btn-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.md-organic .md-icon-btn--copy {
+  color: var(--md-royal);
+}
+.md-organic .md-icon-btn--maps {
+  color: #1677d2;
+}
+.md-organic .md-icon-btn--share {
+  color: var(--md-royal);
+}
+.md-organic .md-icon-btn--calendar {
+  color: #b45309;
+}
+.md-organic .md-icon-btn--round {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-organic .md-icon-btn,
+  .md-organic .footer-copy-btn,
+  .md-organic .mh-event-icon-btn,
+  .md-organic .md-icon-btn:hover,
+  .md-organic .footer-copy-btn:hover,
+  .md-organic .mh-event-icon-btn:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 .md-organic .md-strikers-header {
   background: color-mix(in srgb, var(--md-navy) 62%, transparent);
   border-bottom: 1px solid rgba(98, 181, 255, 0.22);

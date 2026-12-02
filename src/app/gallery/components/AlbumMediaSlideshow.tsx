@@ -274,7 +274,7 @@ export function AlbumMediaSlideshow({ album, media, onClose, initialIndex = 0 }:
                   url={(isYoutube ? youtubeUrl : currentMedia.fileUrl) || ''}
                   title={currentMedia.title || album.title || 'Gallery photo'}
                   text={currentMedia.title || album.title || 'Gallery photo'}
-                  className="flex items-center space-x-2 px-3 py-1 bg-white bg-opacity-20 rounded hover:bg-opacity-30 transition-colors text-white"
+                  className="md-icon-btn md-icon-btn--share md-icon-btn--labeled !border-white/25 !bg-white/20 !text-white hover:!bg-white/30"
                   label="Share"
                 >
                   <Share2 className="w-4 h-4" />

@@ -58,9 +58,11 @@ Three visual layers exist in the same app.
 
 `body.md-public` is applied for sports routes (`MD_PUBLIC_BODY_CLASS`). Its unlayered background is `#171717` with text `#a6a6a6` (`globals.css` around the “Sports public routes” comment). The page element `.md-organic` then paints `#f4f7fb` over that, so the visible page background on club pages is cloud, not charcoal. Verified in `.md-organic { background: var(--md-cloud); }`.
 
-Standalone routes (own header and footer, no global Header/Footer):
+Standalone routes (own header and footer, no ConditionalLayout chrome):
 
-`/`, `/about`, `/events`, `/matches`, `/team`, `/team/*`, `/executive-team`, `/sponsors`, `/sponsors/*`, `/gallery`, `/news`, `/news/*`, `/contacts`, `/contact`, `/volunteer`, `/capital-cup-*`, `/tournaments`, `/tournaments/*`, `/leagues`, `/leagues/*`.
+`/`, `/about`, `/events`, `/events/*`, `/matches`, `/team`, `/team/*`, `/executive-team`, `/sponsors`, `/sponsors/*`, `/gallery`, `/news`, `/news/*`, `/contacts`, `/contact`, `/volunteer`, `/capital-cup-*`, `/tournaments`, `/tournaments/*`, `/leagues`, `/leagues/*`.
+
+Non-standalone public pages still receive `FcUnitedHeader` / `FcUnitedFooter` from ConditionalLayout inside `fcPublicShell` (no Malayalees/MCEFEE chrome).
 
 Tailwind is 3.4 (`package.json`: `"tailwindcss": "^3.4.1"`). Animation is CSS keyframes and transitions. `framer-motion`, GSAP, and AOS are not dependencies. Radix is present for alert dialog, label, slot, switch, and tabs. Icons on the public shell are inline SVG (Heroicons-style paths). `lucide-react` is a dependency and is used on older components such as the global `Header.tsx` avatar.
 
@@ -384,7 +386,9 @@ Motion: `md-about-drift`, `md-about-rise` on `.md-about-reveal`.
 
 ### `/events/[id]` and related flows
 
-`src/app/events/[id]/page.tsx` is the event detail. Child routes (register, checkout, donation, competitions, manual checkout, Stripe, Givebutter, Eventcube, offering) are task flows. They are not all standalone. Where they import the club header, they match the shell; where they do not, they use the global layout. Button and form styling there often still uses Tailwind `blue-*` / `red-*` from the shared form rules rather than `.md-btn`.
+`src/app/events/[id]/page.tsx` is the event detail. The route tree is club-standalone (`pathname.startsWith('/events/')`). [`src/app/events/[id]/layout.tsx`](src/app/events/[id]/layout.tsx) wraps detail and child flows in `fcPublicShell` + `FcUnitedHeader` (`active="events"`) + `FcUnitedFooter`.
+
+Detail page pattern: `.md-ev` + `.md-ev-hero` (crumbs Home / Events / title), flyer band, white organic card for meta/CTAs/overview. CTAs use `.md-btn` via `pitchButton`. Child routes (register, checkout, donation, competitions, …) inherit the same chrome; form controls may still use shared Tailwind field styles.
 
 ### `/matches`
 
@@ -506,28 +510,28 @@ Every `page.tsx` under `src/app` is in this table. “Club shell” means the pa
 | `/about` | `src/app/about/page.tsx` | Club shell. |
 | `/events` | `src/app/events/page.tsx` | Club shell. |
 | `/browse-events` | `src/app/browse-events/page.tsx` | Redirect to `/events`. No paint. |
-| `/events/[id]` | `src/app/events/[id]/page.tsx` | Event detail. Not in the standalone list, so global chrome wraps it unless the page file itself returns the club header. |
-| `/events/[id]/register` | `src/app/events/[id]/register/page.tsx` | Registration form. Global chrome. |
-| `/events/[id]/register/success` | `.../register/success/page.tsx` | Success state. Global chrome. |
-| `/events/[id]/checkout` | `.../checkout/page.tsx` | Checkout. Global chrome. |
-| `/events/[id]/manual-checkout` | `.../manual-checkout/page.tsx` | Manual checkout. Global chrome. |
-| `/events/[id]/manual-checkout/success` | `.../manual-checkout/success/page.tsx` | Success. Global chrome. |
-| `/events/[id]/tickets` | `.../tickets/page.tsx` | Ticket flow. Global chrome. |
-| `/events/[id]/tickets-stripe-web-client` | `.../tickets-stripe-web-client/page.tsx` | Stripe web client. Global chrome. |
-| `/events/[id]/givebutter-checkout` | `.../givebutter-checkout/page.tsx` | Givebutter. Global chrome. |
-| `/events/[id]/eventcube-checkout` | `.../eventcube-checkout/page.tsx` | Eventcube. Global chrome. |
-| `/events/[id]/donation` | `.../donation/page.tsx` | Donation form. Global chrome. |
-| `/events/[id]/donation-checkout` | `.../donation-checkout/page.tsx` | Donation checkout. Global chrome. |
-| `/events/[id]/donation/success` | `.../donation/success/page.tsx` | Success. Global chrome. |
-| `/events/[id]/offering` | `.../offering/page.tsx` | Offering. Global chrome. |
-| `/events/[id]/offering/success` | `.../offering/success/page.tsx` | Success. Global chrome. |
-| `/events/[id]/competitions` | `.../competitions/page.tsx` | Competition index. Global chrome. |
-| `/events/[id]/competitions/catalog` | `.../competitions/catalog/page.tsx` | Catalog. Global chrome. |
-| `/events/[id]/competitions/register` | `.../competitions/register/page.tsx` | Register. Global chrome. |
-| `/events/[id]/competitions/rules` | `.../competitions/rules/page.tsx` | Rules. Global chrome. |
-| `/events/[id]/competitions/winners` | `.../competitions/winners/page.tsx` | Winners. Global chrome. |
-| `/events/[id]/competitions/my-registrations` | `.../competitions/my-registrations/page.tsx` | Registrations. Global chrome. |
-| `/events/[id]/competitions/[compId]` | `.../competitions/[compId]/page.tsx` | One competition. Global chrome. |
+| `/events/[id]` | `src/app/events/[id]/page.tsx` | Event detail. Club shell via `[id]/layout.tsx`. |
+| `/events/[id]/register` | `src/app/events/[id]/register/page.tsx` | Registration form. Club shell. |
+| `/events/[id]/register/success` | `.../register/success/page.tsx` | Success state. Club shell. |
+| `/events/[id]/checkout` | `.../checkout/page.tsx` | Checkout. Club shell. |
+| `/events/[id]/manual-checkout` | `.../manual-checkout/page.tsx` | Manual checkout. Club shell. |
+| `/events/[id]/manual-checkout/success` | `.../manual-checkout/success/page.tsx` | Success. Club shell. |
+| `/events/[id]/tickets` | `.../tickets/page.tsx` | Ticket flow. Club shell. |
+| `/events/[id]/tickets-stripe-web-client` | `.../tickets-stripe-web-client/page.tsx` | Stripe web client. Club shell. |
+| `/events/[id]/givebutter-checkout` | `.../givebutter-checkout/page.tsx` | Givebutter. Club shell. |
+| `/events/[id]/eventcube-checkout` | `.../eventcube-checkout/page.tsx` | Eventcube. Club shell. |
+| `/events/[id]/donation` | `.../donation/page.tsx` | Donation form. Club shell. |
+| `/events/[id]/donation-checkout` | `.../donation-checkout/page.tsx` | Donation checkout. Club shell. |
+| `/events/[id]/donation/success` | `.../donation/success/page.tsx` | Success. Club shell. |
+| `/events/[id]/offering` | `.../offering/page.tsx` | Offering. Club shell. |
+| `/events/[id]/offering/success` | `.../offering/success/page.tsx` | Success. Club shell. |
+| `/events/[id]/competitions` | `.../competitions/page.tsx` | Competition index. Club shell. |
+| `/events/[id]/competitions/catalog` | `.../competitions/catalog/page.tsx` | Catalog. Club shell. |
+| `/events/[id]/competitions/register` | `.../competitions/register/page.tsx` | Register. Club shell. |
+| `/events/[id]/competitions/rules` | `.../competitions/rules/page.tsx` | Rules. Club shell. |
+| `/events/[id]/competitions/winners` | `.../competitions/winners/page.tsx` | Winners. Club shell. |
+| `/events/[id]/competitions/my-registrations` | `.../competitions/my-registrations/page.tsx` | Registrations. Club shell. |
+| `/events/[id]/competitions/[compId]` | `.../competitions/[compId]/page.tsx` | One competition. Club shell. |
 | `/matches` | `src/app/matches/page.tsx` | Club shell. |
 | `/team`, `/team?squad=` | `src/app/team/page.tsx` | Club shell. |
 | `/team/[id]` | `src/app/team/[id]/page.tsx` | Club shell, athlete system. |
@@ -752,7 +756,13 @@ Delay is **not explicitly defined** on these keyframes unless a rule sets `anima
 - Hero and catalog photos: `object-cover` for tiles that fill a fixed frame, `object-contain` for logos and the player cutout. Player photo: `object-fit: contain`, `object-position: center bottom`, `height: min(560px, 68vh)`.
 - News covers: `<img>` inside `.md-nw` cover frames (lead vs row).
 - Next/Image is used for logos, roster photos, and sponsor marks. Some news covers are plain `<img>`.
-- Icons: inline SVG, `viewBox="0 0 24 24"`, stroke `currentColor`, width about 2. Footer social icons are 20px (`h-5 w-5`), one filled (Facebook, YouTube) and one stroked (Instagram). Map pin and mail icons in the footer are stroked, `h-5 w-5`, colour utility `text-pitch-lime` (organic footer text rules may flatten link colour; the SVG uses `currentColor`).
+- Icons: inline SVG, `viewBox="0 0 24 24"`, stroke `currentColor` (or fill for brand social marks). Footer social icons are 20px (`h-5 w-5`), one filled (Facebook, YouTube) and one stroked (Instagram). Map pin and mail icons in the footer are stroked, `h-5 w-5`, colour utility `text-pitch-lime` (organic footer text rules may flatten link colour; the SVG uses `currentColor`).
+- **Public organic icon system** (`.md-organic` in `globals.css`; fragments in `pitchUi.tsx` as `mdIconWell` / `mdIconBtn`):
+  - `.md-icon-well` — decorative meta wells (date / time / location): `3.5rem` square, `rounded-xl`, fill `#e8f2fb`, icon royal `#104a91`.
+  - `.md-icon-btn` — action icons (copy / maps / share / calendar): `2.5rem` min hit target, soft royal fill, royal border, navy ink, hover `scale(1.05)` + blue ring. Modifiers `--copy`, `--maps`, `--share`, `--calendar` tint icon colour only — **no admin pastel pills** (`bg-blue-100` / `green-100` / `violet-100` / `orange-100`).
+  - `.md-icon-btn--labeled` — Share and calendar CTAs: auto width, padding, Barlow Condensed uppercase label next to a sized SVG. `ShareButton` always shows **icon + label**.
+  - Aliases: `.footer-copy-btn` and `.mh-event-icon-btn` map to `.md-icon-btn` so legacy class names still paint.
+  - Defaults: `CopyFieldButton` → `md-icon-btn--copy`; `ShareButton` → `md-icon-btn--share md-icon-btn--labeled`.
 - Lucide is for the global header, not the club header.
 - Gallery and event images must stay fully visible when the containment rules apply (`object-contain`, `h-auto`). Catalog thumbnails that are decorative fills use `object-cover`.
 - Lazy loading: Next/Image default. Header logo sets `priority`.

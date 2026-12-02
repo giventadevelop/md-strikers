@@ -4,9 +4,9 @@ import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import TrpcProvider from "@/lib/trpc/Provider";
 import Script from "next/script";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
 import ConditionalLayout from "../components/ConditionalLayout";
+import { FcUnitedHeader } from "../components/fc-united/FcUnitedHeader";
+import { FcUnitedFooter } from "../components/fc-united/FcUnitedFooter";
 import ClerkSyncUrlCleanup from "../components/ClerkSyncUrlCleanup";
 import ClerkSatelliteSyncGate from "../components/ClerkSatelliteSyncGate";
 import PaginationScrollToTop from "../components/fc-united/PaginationScrollToTop";
@@ -20,7 +20,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { getAppUrlFromRequestHeaders, getTenantId, getApiBaseUrl, originFromRequestHost } from "@/lib/env";
 import { fetchWithJwtRetry } from "@/lib/proxyHandler";
 import { logServerFetchFailure } from "@/lib/logServerFetchFailure";
-import { isFcUnitedStandaloneRoute, MD_PUBLIC_BODY_CLASS } from "@/lib/fcUnitedRoutes";
+import { MD_PUBLIC_BODY_CLASS } from "@/lib/fcUnitedRoutes";
 import FcUnitedThemeGuard from "../components/FcUnitedThemeGuard";
 import AdSenseConsentBanner from "../components/ads/AdSenseConsentBanner";
 import { getSharedAdsensePublisherIdForMeta } from "@/lib/adsense/sharedPublisherId";
@@ -364,10 +364,11 @@ export default async function RootLayout({
 
   // Clerk v7 / Core 3: ClerkProvider must be inside <body>, not wrapping <html>.
   // We inline the ClerkProvider wrapping instead of using a separate layoutContent variable.
+  // Public club chrome (standalone pages and ConditionalLayout shell) needs md-public.
   const bodyClassName = [
     inter.className,
     'flex flex-col min-h-screen',
-    isFcUnitedStandaloneRoute(requestPathname) ? MD_PUBLIC_BODY_CLASS : '',
+    MD_PUBLIC_BODY_CLASS,
   ].filter(Boolean).join(' ');
 
   const sharedAdsensePublisherId = getSharedAdsensePublisherIdForMeta();
@@ -402,8 +403,8 @@ export default async function RootLayout({
             <TenantSettingsProvider>
               <FcHeaderLinksProvider links={headerLinks}>
               <ConditionalLayout
-                header={<Header hideMenuItems={false} />}
-                footer={<Footer />}
+                header={<FcUnitedHeader />}
+                footer={<FcUnitedFooter />}
               >
                 {children}
               </ConditionalLayout>
@@ -443,8 +444,8 @@ export default async function RootLayout({
             <TenantSettingsProvider>
               <FcHeaderLinksProvider links={headerLinks}>
               <ConditionalLayout
-                header={<Header hideMenuItems={false} />}
-                footer={<Footer />}
+                header={<FcUnitedHeader />}
+                footer={<FcUnitedFooter />}
               >
                 {children}
               </ConditionalLayout>
