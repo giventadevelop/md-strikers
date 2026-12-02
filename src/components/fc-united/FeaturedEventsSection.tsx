@@ -1,5 +1,5 @@
 import { EventSpotlightSection, type SpotlightItem } from './EventSpotlightSection';
-import type { BandEvent } from './OnSaleBand';
+import type { BandEvent } from './onSaleEvent';
 
 type FeaturedEvent = SpotlightItem & {
   /** YYYY-MM-DD */

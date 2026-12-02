@@ -5,40 +5,10 @@ import Link from 'next/link';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
 import { ShareButton } from '@/components/ShareButton';
 import { cn } from '@/lib/utils';
-import { isUpcomingEventStartDate } from '@/lib/homepage/homepageEventBands';
 import { PitchArrow, pitchButton } from './pitchUi';
+import { pickOnSaleEvent, type BandEvent } from './onSaleEvent';
 
-export type BandEvent = {
-  key: string;
-  title: string;
-  src: string;
-  /** YYYY-MM-DD */
-  startDate: string;
-  dateTime: string;
-  venue: string;
-  isFeatured: boolean;
-  isTicketed: boolean;
-  registrationUrl?: string;
-  href: string;
-};
-
-/**
- * Upcoming only (never past): ticketed featured → any featured →
- * first ticketed → first upcoming (by start date).
- */
-export function pickOnSaleEvent(events: BandEvent[]): BandEvent | null {
-  const upcoming = events
-    .filter((e) => isUpcomingEventStartDate(e.startDate))
-    .sort((a, b) => a.startDate.localeCompare(b.startDate));
-
-  return (
-    upcoming.find((e) => e.isFeatured && e.isTicketed) ??
-    upcoming.find((e) => e.isFeatured) ??
-    upcoming.find((e) => e.isTicketed) ??
-    upcoming[0] ??
-    null
-  );
-}
+export type { BandEvent };
 
 function bandCta(event: BandEvent) {
   if (event.isTicketed) {

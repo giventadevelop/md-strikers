@@ -2,7 +2,7 @@ import type { EventDetailsDTO } from '@/types';
 import { resolveRegisterTarget } from '@/lib/eventcube/utils';
 import { eventAdmissionLabel, isUpcomingEventStartDate } from '@/lib/homepage/homepageEventBands';
 import type { SpotlightItem } from './EventSpotlightSection';
-import type { BandEvent } from './OnSaleBand';
+import type { BandEvent } from './onSaleEvent';
 
 export const DEFAULT_EVENT_IMAGE = '/images/default_placeholder_hero_image.jpeg';
 
