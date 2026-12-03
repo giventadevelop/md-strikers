@@ -4,6 +4,7 @@ import { FcUnitedFooter } from '@/components/fc-united/FcUnitedFooter';
 import { FcUnitedHeader } from '@/components/fc-united/FcUnitedHeader';
 import { FcUnitedLeaguesCatalogClient } from '@/components/fc-united/FcUnitedLeaguesCatalogClient';
 import { fcPublicShell } from '@/components/fc-united/fcUnitedFonts';
+import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
 
 export const metadata: Metadata = {
   title: 'Leagues',
@@ -19,7 +20,8 @@ export default async function LeaguesPage() {
     <div className={fcPublicShell}>
       <FcUnitedHeader active="leagues" />
       <main className="md-lg">
-        <div className="md-lg-hero" aria-label="Leagues">
+        <div className="md-lg-hero md-ribbon-host" aria-label="Leagues">
+          <PublicRibbonMedia />
           <div className="md-lg-wrap">
             <p className="md-lg-kicker"><span />Standings</p>
             <h1>Leagues</h1>

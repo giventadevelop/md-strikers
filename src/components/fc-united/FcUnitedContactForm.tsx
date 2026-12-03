@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from 'lucide-react';
 
 /**
  * Public contact email — POST /api/proxy/contact-form-email.
@@ -179,24 +180,30 @@ export function FcUnitedContactForm() {
         </label>
         <label>
           <span>Email *</span>
-          <input
-            type="email"
-            name="email_address"
-            placeholder="email *"
-            value={formData.email_address}
-            onChange={(e) => setFormData((p) => ({ ...p, email_address: e.target.value }))}
-          />
+          <span className="md-contact-input-icon">
+            <Mail aria-hidden />
+            <input
+              type="email"
+              name="email_address"
+              placeholder="email *"
+              value={formData.email_address}
+              onChange={(e) => setFormData((p) => ({ ...p, email_address: e.target.value }))}
+            />
+          </span>
         </label>
       </div>
       <label>
         <span>Phone</span>
-        <input
-          type="tel"
-          name="phone_number"
-          placeholder="phone (optional)"
-          value={formData.phone_number}
-          onChange={(e) => setFormData((p) => ({ ...p, phone_number: e.target.value }))}
-        />
+        <span className="md-contact-input-icon">
+          <Phone aria-hidden />
+          <input
+            type="tel"
+            name="phone_number"
+            placeholder="phone (optional)"
+            value={formData.phone_number}
+            onChange={(e) => setFormData((p) => ({ ...p, phone_number: e.target.value }))}
+          />
+        </span>
       </label>
       <label>
         <span>Message *</span>
@@ -217,27 +224,21 @@ export function FcUnitedContactForm() {
         <span>I agree that my submitted data is being collected and stored (required).</span>
       </label>
       {submitMessage ? (
-        <p className={submitStatus === 'success' ? 'md-contact-note is-ok' : 'md-contact-note is-err'} role="status">
-          {submitStatus === 'success' ? (
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" d="M8 12.5l2.5 2.5L16 9" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" d="M12 8v5M12 16.5h.01" />
-            </svg>
-          )}
-          <span>{submitMessage}</span>
-        </p>
+        <div
+          className={submitStatus === 'success' ? 'md-contact-note is-ok' : 'md-contact-note is-err'}
+          role={submitStatus === 'success' ? 'status' : 'alert'}
+        >
+          {submitStatus === 'success' ? <CheckCircle2 aria-hidden /> : <AlertCircle aria-hidden />}
+          <div>
+            <strong className="md-contact-note__title">
+              {submitStatus === 'success' ? 'Message sent' : 'Please check the form'}
+            </strong>
+            <p>{submitMessage}</p>
+          </div>
+        </div>
       ) : null}
       <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? <span className="md-contact-spin" aria-hidden /> : (
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M4 12l16-7-7 16-2-7z" />
-          </svg>
-        )}
+        {isSubmitting ? <Loader2 className="md-contact-spin" aria-hidden /> : <Send aria-hidden />}
         {isSubmitting ? 'Sending...' : 'Send Your Message'}
       </button>
     </form>

@@ -18,6 +18,7 @@ import { ShareButton } from '@/components/ShareButton';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
 import { cn } from '@/lib/utils';
 import { mdIconBtn, mdIconWell, pitchButton } from '@/components/fc-united/pitchUi';
+import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
 
 // Helper function to get initials from a name
 function getInitials(name: string): string {
@@ -428,7 +429,8 @@ export default function EventDetailsPage() {
   if (loading) {
     return (
       <main className="md-ev flex flex-1 flex-col">
-        <div className="md-ev-hero" aria-label="Loading event">
+        <div className="md-ev-hero md-ribbon-host" aria-label="Loading event">
+          <PublicRibbonMedia />
           <div className="md-ev-wrap">
             <p className="md-ev-kicker"><span />Event</p>
             <h1>Loading…</h1>
@@ -442,7 +444,8 @@ export default function EventDetailsPage() {
   if (!event) {
     return (
       <main className="md-ev flex flex-1 flex-col">
-        <div className="md-ev-hero" aria-label="Event not found">
+        <div className="md-ev-hero md-ribbon-host" aria-label="Event not found">
+          <PublicRibbonMedia />
           <div className="md-ev-wrap">
             <p className="md-ev-kicker"><span />Event</p>
             <h1>Not found</h1>
@@ -583,7 +586,8 @@ export default function EventDetailsPage() {
 
   return (
     <main className="md-ev">
-      <div className="md-ev-hero" aria-label={event.title}>
+      <div className="md-ev-hero md-ribbon-host" aria-label={event.title}>
+        <PublicRibbonMedia />
         <div className="md-ev-wrap">
           <nav className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#c3d3e8]" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>

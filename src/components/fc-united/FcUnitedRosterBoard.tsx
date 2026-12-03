@@ -10,6 +10,7 @@ import { FcUnitedHeader } from './FcUnitedHeader';
 import { fcPublicShell } from './fcUnitedFonts';
 import { fcSponsors } from './fcUnitedConstants';
 import type { FcNavKey } from './fcUnitedNavLinks';
+import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
 
 const PAGE_SIZE = 20;
 
@@ -199,7 +200,8 @@ export function FcUnitedRosterBoard({
     <div className={`${fcPublicShell} md-tm min-h-screen${largeCards ? ' md-tm--large' : ''}`}>
       <FcUnitedHeader active={active} />
       <main>
-        <div className="md-tm-hero">
+        <div className="md-tm-hero md-ribbon-host">
+          <PublicRibbonMedia />
           <div className="md-tm-wrap">
             <div className="md-tm-kicker">
               <span />

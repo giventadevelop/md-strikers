@@ -8,6 +8,7 @@ import { MdPagination } from './MdPagination';
 import { fcPublicShell } from './fcUnitedFonts';
 import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
+import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
 
 const PAGE_SIZE = 20;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -177,7 +178,8 @@ export default function FcUnitedNewsPage({ data }: { data: ClubNewsPageData }) {
     <div className={fcPublicShell}>
       <FcUnitedHeader active="news" />
       <main className="md-nw">
-        <div className="md-nw-hero">
+        <div className="md-nw-hero md-ribbon-host">
+          <PublicRibbonMedia />
           <div className="md-nw-wrap">
             <p className="md-nw-kicker">
               <span />

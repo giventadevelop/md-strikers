@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Building2, Mail, MapPin, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fcSponsors } from './fcUnitedConstants';
 import { fcPublicShell } from './fcUnitedFonts';
@@ -9,6 +10,7 @@ import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
 import { FcUnitedContactForm } from './FcUnitedContactForm';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { PUBLIC_RIBBON_IMAGE } from '@/lib/publicRibbonImage';
 
 function Shell({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn(pitchPageInset, className)}>{children}</div>;
@@ -22,8 +24,6 @@ const CONTACT_MAP_EMBED_SRC = `https://maps.google.com/maps?t=m&output=embed&iwl
 const CONTACT_MAP_LINK = `https://maps.google.com/maps?q=${encodeURIComponent(CONTACT_MAP_QUERY)}`;
 
 const DETAIL_CONTACT_EMAIL = 'mdstrikersinc@gmail.com';
-
-const HERO_IMAGE = '/images/hero_section/stadium-night.jpg';
 
 const detailContacts = [
   { name: 'Noble Joseph', tel: '+13013468631', displayPhone: '301 346 8631' },
@@ -43,7 +43,7 @@ export default function FcUnitedContactsPage() {
       <FcUnitedHeader active="contacts" />
       <section className="md-contact-hero md-sport-bg" aria-label="Contacts">
         <div className="md-contact-hero__media" aria-hidden>
-          <Image src={HERO_IMAGE} alt="" fill priority className="object-cover object-[center_40%]" sizes="100vw" />
+          <Image src={PUBLIC_RIBBON_IMAGE} alt="" fill priority className="object-cover object-[center_40%]" sizes="100vw" />
         </div>
         <div className="md-contact-hero__shade" aria-hidden />
         <div className={`${pitchPageInset} md-contact-hero__content`}>
@@ -65,11 +65,18 @@ export default function FcUnitedContactsPage() {
           <h2>Club contact</h2>
           <span className="md-contact-rule" aria-hidden />
           <div className="md-contact-cards">
+            <article className="md-contact-card">
+              <span className="md-contact-card__icon" aria-hidden>
+                <Building2 />
+              </span>
+              <span>
+                <strong>Organization</strong>
+                <span>Maryland Strikers</span>
+              </span>
+            </article>
             <a className="md-contact-card" href={`mailto:${DETAIL_CONTACT_EMAIL}`} title="Email Maryland Strikers">
               <span className="md-contact-card__icon" aria-hidden>
-                <svg viewBox="0 0 24 24">
-                  <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M4 7h16v10H4zM4 7l8 6 8-6" />
-                </svg>
+                <Mail />
               </span>
               <span>
                 <strong>Email</strong>
@@ -81,9 +88,7 @@ export default function FcUnitedContactsPage() {
             </a>
             <article className="md-contact-card">
               <span className="md-contact-card__icon" aria-hidden>
-                <svg viewBox="0 0 24 24">
-                  <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M7 4h3l1.5 3.5-2 1.2a12 12 0 006.8 6.8l1.2-2L20 15v3a2 2 0 01-2 2A15 15 0 015 6a2 2 0 012-2z" />
-                </svg>
+                <Phone />
               </span>
               <span>
                 <strong>Phone</strong>
@@ -99,10 +104,7 @@ export default function FcUnitedContactsPage() {
             </article>
             <a className="md-contact-card" href="#find-us" title="Club address">
               <span className="md-contact-card__icon" aria-hidden>
-                <svg viewBox="0 0 24 24">
-                  <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z" />
-                  <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
-                </svg>
+                <MapPin />
               </span>
               <span>
                 <strong>Address</strong>
@@ -128,7 +130,7 @@ export default function FcUnitedContactsPage() {
             <p>For details contact {detailContacts.map((contact) => contact.name).join(' or ')}.</p>
             <a href={`mailto:${DETAIL_CONTACT_EMAIL}`}>{DETAIL_CONTACT_EMAIL}</a>
             <figure>
-              <Image src={HERO_IMAGE} alt="Football stadium" width={720} height={420} />
+              <Image src={PUBLIC_RIBBON_IMAGE} alt="Football stadium" width={720} height={420} />
             </figure>
           </div>
           <FcUnitedContactForm />
@@ -140,10 +142,7 @@ export default function FcUnitedContactsPage() {
             <h2>Find us</h2>
             <span className="md-contact-rule" aria-hidden />
             <p className="md-contact-locate__address">
-              <svg viewBox="0 0 24 24" aria-hidden>
-                <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z" />
-                <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
+              <MapPin aria-hidden />
               <span>
                 13881 Hopkins Rd
                 <br />
@@ -179,7 +178,7 @@ export default function FcUnitedContactsPage() {
 
       <section className="md-contact-cta">
         <div className="md-contact-cta__media" aria-hidden>
-          <Image src={HERO_IMAGE} alt="" fill className="object-cover object-[center_45%]" sizes="100vw" />
+          <Image src={PUBLIC_RIBBON_IMAGE} alt="" fill className="object-cover object-[center_45%]" sizes="100vw" />
         </div>
         <div className="md-contact-cta__shade" aria-hidden />
         <div className={`${pitchPageInset} md-contact-cta__content`}>

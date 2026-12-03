@@ -1,10 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { PUBLIC_RIBBON_IMAGE } from '@/lib/publicRibbonImage';
 import { fcBrand } from './fcUnitedFonts';
 import { PitchShell } from './pitchUi';
-
-const INNER_HERO_IMAGE = '/images/md_strikers_media/gallery/mdstrikers_com/2021-msl.jpg';
 
 const crumbLink =
   'rounded-sm text-pitch-stone transition-colors duration-300 hover:text-pitch-chalk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pitch-lime focus-visible:ring-offset-2 focus-visible:ring-offset-pitch-charcoal';
@@ -33,7 +32,7 @@ export function FcUnitedInnerHero({
       )}
       aria-label={title}
     >
-      <Image src={INNER_HERO_IMAGE} alt="" fill priority className="-z-20 object-cover object-[center_40%]" sizes="100vw" />
+      <Image src={PUBLIC_RIBBON_IMAGE} alt="" fill priority className="-z-20 object-cover object-[center_40%]" sizes="100vw" />
       <div
         className={cn(
           'absolute inset-0 -z-10',

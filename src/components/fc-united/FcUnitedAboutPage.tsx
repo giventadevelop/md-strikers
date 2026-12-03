@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
+import { PUBLIC_RIBBON_IMAGE } from '@/lib/publicRibbonImage';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import {
@@ -32,7 +33,6 @@ import { AboutFoundedYear, AboutPageSubnav } from './AboutPageNav';
 
 const MD_STRIKERS_LOGO_ABOUT =
   '/images/md_strikers_media/md_media/md_strikers_logo-withoutBackground.png';
-const ABOUT_HERO_IMAGE = '/images/hero_section/stadium-night.jpg';
 
 const historyMarks = [
   { year: '2009', label: 'Founded' },
@@ -149,7 +149,7 @@ export default function FcUnitedAboutPage() {
       <main className="flex min-w-0 flex-1 flex-col">
         <section id="overview" className="md-club-about-hero md-sport-bg" aria-label="About">
           <div className="md-about-hero__media" aria-hidden>
-            <Image src={ABOUT_HERO_IMAGE} alt="" fill priority className="object-cover object-[center_42%]" sizes="100vw" />
+            <Image src={PUBLIC_RIBBON_IMAGE} alt="" fill priority className="object-cover object-[center_42%]" sizes="100vw" />
           </div>
           <div className="md-about-hero__shade" aria-hidden />
           <Shell className="md-about-hero__content">

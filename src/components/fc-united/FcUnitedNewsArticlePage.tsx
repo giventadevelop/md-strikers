@@ -4,6 +4,7 @@ import type { ClubNewsArticle } from '@/lib/news/clubNews';
 import { fcPublicShell } from './fcUnitedFonts';
 import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
+import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
 
 function formatNewsDate(value: string | null): string {
   if (!value) return '';
@@ -23,7 +24,8 @@ export default function FcUnitedNewsArticlePage({ article }: { article: ClubNews
     <div className={fcPublicShell}>
       <FcUnitedHeader active="news" />
       <main className="md-nw">
-        <div className="md-nw-hero">
+        <div className="md-nw-hero md-ribbon-host">
+          <PublicRibbonMedia />
           <div className="md-nw-wrap">
             <nav className="md-nw-crumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>

@@ -5,6 +5,7 @@ import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
 import type { PublicTournament } from '@/lib/tournaments/publicTournaments';
 import { menuLabel, tournamentImage } from '@/lib/tournaments/publicTournaments';
+import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -48,7 +49,8 @@ export default function FcUnitedTournamentPage({
     <div className={fcPublicShell}>
       <FcUnitedHeader active="tournaments" />
       <main className="md-tn">
-        <div className="md-tn-hero" aria-label={label}>
+        <div className="md-tn-hero md-ribbon-host" aria-label={label}>
+          <PublicRibbonMedia />
           <div className="md-tn-wrap">
             <nav className="md-tn-crumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>

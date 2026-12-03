@@ -7542,6 +7542,86 @@ body.md-public .md-standings-table .md-live-row img {
   .md-contact-cta__links a:hover { transform: none; }
 }
 
+/* Shared ribbon photo (PUBLIC_RIBBON_IMAGE) under the navy gradient heroes. */
+.md-ribbon-host { position: relative; isolation: isolate; overflow: hidden; }
+.md-ribbon-host > img.md-ribbon-media {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center 40%;
+  opacity: 0.4;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+.md-ribbon-host > :not(.md-ribbon-media) { position: relative; z-index: 1; }
+
+/* Contact page polish: org card, icon inputs, bigger consent box, result banner. */
+.md-contact-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.md-contact-card .md-contact-card__icon { display: flex; color: #f5b82e; }
+.md-contact-card .md-contact-card__icon svg { width: 1.35rem; height: 1.35rem; }
+@media (max-width: 1200px) {
+  .md-contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.md-contact-input-icon { position: relative; display: block; }
+.md-contact-form label > span.md-contact-input-icon { display: block; color: #071b35; font-size: 1rem; font-weight: 400; }
+.md-contact-input-icon > svg {
+  position: absolute;
+  top: 50%;
+  left: 0.85rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: #60738c;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+.md-contact-form .md-contact-input-icon input { padding-left: 2.6rem; }
+.md-contact-input-icon:focus-within > svg { color: #164c83; }
+.md-contact-form label.md-contact-form__consent {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.85rem;
+  color: #071b35;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.md-contact-form label.md-contact-form__consent > span { font-size: 0.95rem; font-weight: 600; }
+.md-contact-form .md-contact-form__consent input {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  accent-color: #164c83;
+}
+.md-contact-form .md-contact-note {
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid currentColor;
+  border-left-width: 6px;
+  border-radius: 12px;
+}
+.md-contact-form .md-contact-note svg { width: 1.6rem; height: 1.6rem; }
+.md-contact-note__title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.md-contact-note p { margin: 0.15rem 0 0; color: #071b35; font-weight: 600; }
+.md-contact-form .md-contact-note.is-ok { background: #dcfce7; color: #15803d; }
+.md-contact-form .md-contact-note.is-err { background: #fde8e6; color: #c0281c; }
+.md-contact-form button svg.md-contact-spin {
+  border: 0;
+  border-radius: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.md-contact-form button svg { width: 1.1rem; height: 1.1rem; }
+
 /* Matches page — Claude fixtures board. Homepage keeps .md-band-scoreboard. */
 .md-mc { background: #eef3fa; color: #071b38; }
 .md-mc-hero {
@@ -9387,4 +9467,77 @@ button.md-lg-row[data-on='true']:hover { background: #dcebfb; box-shadow: inset 
 }
 @media (prefers-reduced-motion: reduce) {
   .md-tm-card-person, .md-tm-card-person:hover, .md-tm-profile svg, .md-tm-partners img, .md-tm-partners span:hover img { transform: none; transition: none; }
+}
+
+.mh-event-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.mh-event-icon-btn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: currentColor;
+}
+
+.mh-event-icon-btn--share,
+.mh-event-icon-btn--play,
+.mh-event-icon-btn--download {
+  width: auto;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 0.85rem;
+  gap: 0.4rem;
+}
+
+.mh-event-icon-btn--share {
+  color: #fff;
+  background: #7c3aed;
+  border-color: #6d28d9;
+}
+
+.mh-event-icon-btn--share:hover {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+}
+
+.mh-event-icon-btn--play {
+  color: #fff;
+  background: #d97706;
+  border-color: #b45309;
+}
+
+.mh-event-icon-btn--play:hover {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+}
+
+.mh-event-icon-btn--download {
+  color: #fff;
+  background: #0f766e;
+  border-color: #115e59;
+}
+
+.mh-event-icon-btn--download:hover {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+}
+
+.mh-event-icon-btn--share .share-btn-label,
+.mh-event-icon-btn--play .share-btn-label,
+.mh-event-icon-btn--download .share-btn-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
 }

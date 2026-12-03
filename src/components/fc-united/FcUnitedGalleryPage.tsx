@@ -2,6 +2,7 @@
 
 import { Suspense } from 'react';
 import Image from 'next/image';
+import { PUBLIC_RIBBON_IMAGE } from '@/lib/publicRibbonImage';
 import Link from 'next/link';
 import { fcPublicShell } from './fcUnitedFonts';
 import { FcUnitedFooter } from './FcUnitedFooter';
@@ -9,7 +10,6 @@ import { FcUnitedHeader } from './FcUnitedHeader';
 import { pitchPageInset } from './pitchUi';
 import { GalleryContent } from '@/app/gallery/GalleryContent';
 
-const GALLERY_HERO_IMAGE = '/images/hero_section/stadium-night.jpg';
 
 export default function FcUnitedGalleryPage() {
   return (
@@ -17,7 +17,7 @@ export default function FcUnitedGalleryPage() {
       <FcUnitedHeader active="gallery" />
       <section className="md-gallery-hero md-sport-bg" aria-label="Gallery">
         <div className="md-gallery-hero__media" aria-hidden>
-          <Image src={GALLERY_HERO_IMAGE} alt="" fill priority className="object-cover object-[center_40%]" sizes="100vw" />
+          <Image src={PUBLIC_RIBBON_IMAGE} alt="" fill priority className="object-cover object-[center_40%]" sizes="100vw" />
         </div>
         <div className="md-gallery-hero__shade" aria-hidden />
         <div className={`${pitchPageInset} md-gallery-hero__content`}>
