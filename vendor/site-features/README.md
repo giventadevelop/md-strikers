@@ -1,0 +1,96 @@
+# @adwiise/site-features
+
+Public-site features built once and shared by every satellite site. A site keeps its own
+routing, layout, tenant ID and look; the package owns the fields, validation and flow.
+
+Features:
+
+- **manual checkout** (`@adwiise/site-features/manual-checkout`): `/events/[id]/manual-checkout` and its success page.
+- **event registration** (`@adwiise/site-features/event-registration`, since 0.2.0): `/events/[id]/register` and its success page, with guests and up to two attachments.
+
+## Using a feature in a satellite
+
+```tsx
+// src/app/events/[id]/manual-checkout/page.tsx
+import { ManualCheckoutPage } from '@adwiise/site-features/manual-checkout';
+import { getTenantId } from '@/lib/env';
+import { manualCheckoutAdapter } from '@/lib/site-features/manualCheckoutAdapter';
+
+export default function Page({ params }: { params: Promise<{ id: string }> }) {
+  return <ManualCheckoutPage params={params} tenantId={getTenantId()} adapter={manualCheckoutAdapter} />;
+}
+```
+
+The adapter connects the feature to the site's backend proxy (`fetchWithJwtRetry`,
+`/api/proxy/*`). Its two actions must be the site's own `'use server'` functions.
+
+Site setup, once:
+
+1. `next.config`: add `'@adwiise/site-features'` to `transpilePackages` (the package ships TypeScript source).
+2. Import `@adwiise/site-features/styles.css` once (for example in the route's `layout.tsx`).
+3. Add a theme file that sets the `--sf-*` tokens (see below).
+
+No Tailwind is needed: the package has its own CSS.
+
+## Theming contract
+
+A site can change the whole look without changing behaviour. Use the lightest level that works.
+
+| Level | How | Example |
+| --- | --- | --- |
+| 1. Tokens | Set `--sf-*` variables on `:root` or a wrapper | `.my-flow { --sf-accent: var(--brand-orange); }` |
+| 2. Hooks | Target the stable `sf-*` classes with one extra class | `.my-flow .sf-ticket-row { border-style: dashed; }` |
+| 3. Classes per part | `SiteFeaturesProvider value={{ classNames: { card: 'my-card' } }}` | add site utility classes |
+| 4. Components | `SiteFeaturesProvider value={{ components: { SubmitButton } }}` | the site's own button |
+
+Rules in `styles.css` use one class each, no `!important`, and the defaults sit on
+`:where(:root)`, so a site value always wins.
+
+### Tokens
+
+`--sf-font`, `--sf-heading-font`, `--sf-heading-weight`, `--sf-text`, `--sf-muted`,
+`--sf-heading`, `--sf-page-bg`, `--sf-surface`, `--sf-surface-2`, `--sf-border`,
+`--sf-row-bg`, `--sf-input-bg`, `--sf-accent`, `--sf-accent-hover`, `--sf-on-accent`, `--sf-accent-2`,
+`--sf-tint`, `--sf-danger`, `--sf-danger-tint`, `--sf-warning`, `--sf-warning-tint`,
+`--sf-success`, `--sf-success-tint`, `--sf-radius-card`, `--sf-radius-control`,
+`--sf-radius-btn`, `--sf-shadow`, `--sf-max-width`.
+
+### Parts (hook classes)
+
+`sf-root`, `sf-flyer`, `sf-card`, `sf-title`, `sf-section`, `sf-section-heading`,
+`sf-ticket-row`, `sf-price`, `sf-qty-button`, `sf-summary-row`, `sf-label`, `sf-input`,
+`sf-method-option`, `sf-alert`, `sf-notice`, `sf-submit-button`, `sf-details-grid`,
+`sf-table`. States use `is-*` classes (`is-invalid`, `is-selected`, `is-sold-out`).
+Sections also carry `data-sf-part` (`tickets`, `summary`, `contact`, `payment-method`,
+`proof`, `buyer-notes`, `acknowledgment`). Renaming any of these is a breaking change.
+
+### Slots (level 4)
+
+`SubmitButton` (`{ busy, children, ...buttonProps }`) and `LocationDisplay` (`{ location }`).
+
+## Options
+
+`ManualCheckoutPage options`: `buyerNotes` (optional notes for the organizer, default `true`;
+set `false` to hide), `soldOutImageSrc`, `eventsBasePath`.
+
+`EventRegistrationPage options`: `registrationStatus` (status saved on a new registration,
+default `"REGISTERED"`; use `"PENDING"` when the organizer reviews sign-ups), `attachments`
+(default `true`), `guests` (default `true`), `eventsBasePath`.
+
+### Event registration adapter
+
+```tsx
+// src/app/events/[id]/register/page.tsx
+import { EventRegistrationPage } from '@adwiise/site-features/event-registration';
+import { eventRegistrationAdapter } from '@/lib/site-features/eventRegistrationAdapter';
+
+export default function Page({ params }: { params: Promise<{ id: string }> }) {
+  return <EventRegistrationPage params={params} adapter={eventRegistrationAdapter} />;
+}
+```
+
+`EventRegistrationAdapter`: `loadEvent`, `loadFlyerUrl?`, `loadPrefill?` (server side), and the
+site's `'use server'` actions `register` (attendee plus guests; the site adds its tenant) and
+`uploadAttachment?` (fields `file`, `attendeeId`, `eventId`). The success page takes
+`EventRegistrationSuccessAdapter` (`loadEvent`, `loadFlyerUrl?`, `loadRegistration`).
+Sites need `serverActions.bodySizeLimit` large enough for the attachments (the satellites use `50mb`).

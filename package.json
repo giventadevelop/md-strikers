@@ -29,6 +29,7 @@
     "split-squad-4": "node scripts/split-squad-collage.mjs 4"
   },
   "dependencies": {
+    "@adwiise/site-features": "file:vendor/site-features",
     "@clerk/nextjs": "^7.0.7",
     "@hookform/resolvers": "^5.2.2",
     "@memberstack/dom": "^1.9.33",
