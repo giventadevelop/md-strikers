@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import FcUnitedTournamentPage from '@/components/fc-united/FcUnitedTournamentPage';
-import { fetchPublishedTournaments, fetchTournamentBySlug } from '@/lib/tournaments/publicTournaments';
+import { fetchPublishedTournaments, fetchTournamentBySlug } from '@/lib/tournaments/publicTournamentsServer';
 
 export async function generateMetadata({
   params,
