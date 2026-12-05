@@ -266,3 +266,6 @@ body .mh-flow-page input[type="file"]::file-selector-button:hover {
   background: var(--flow-accent-hover);
   border-color: var(--flow-accent-hover);
 }
+
+/* Body of shared-feature pages (focus groups, calendar, facility rentals) under the event ribbon. */
+.mh-flow-page .md-sf-body { padding: 2.5rem 1rem 4rem; }

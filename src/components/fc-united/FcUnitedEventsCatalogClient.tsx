@@ -7,6 +7,7 @@
  * auto-switch to past when no upcoming, description expand, Add to Calendar,
  * Buy Tickets / Register / Donate, pagination.
  */
+import { eventListFilters, todayInTimezone } from '@adwiise/site-features/events';
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,6 +35,7 @@ import {
 
 const PAGE_SIZE = 20;
 
+/** Backend filters for the list: shared upcoming/past/date-range rule from @adwiise/site-features/events. */
 function eventDateExtras(options: {
   loadingPast: boolean;
   today: string;
@@ -41,18 +43,13 @@ function eventDateExtras(options: {
   appliedTo?: string;
   sort?: string;
 }): Record<string, string> {
-  const extras: Record<string, string> = {
-    'isActive.equals': 'true',
-  };
+  const extras = eventListFilters({
+    view: options.loadingPast ? 'past' : 'upcoming',
+    today: options.today,
+    dateFrom: options.appliedFrom,
+    dateTo: options.appliedTo,
+  });
   if (options.sort) extras.sort = options.sort;
-  if (options.appliedFrom || options.appliedTo) {
-    if (options.appliedFrom) extras['startDate.greaterThanOrEqual'] = options.appliedFrom;
-    if (options.appliedTo) extras['startDate.lessThanOrEqual'] = options.appliedTo;
-  } else if (options.loadingPast) {
-    extras['endDate.lessThan'] = options.today;
-  } else {
-    extras['endDate.greaterThanOrEqual'] = options.today;
-  }
   return extras;
 }
 
@@ -131,9 +128,9 @@ function toGoogleCalendarDate(date: string, time: string) {
   return `${year}${month}${day}T${String(h).padStart(2, '0')}${min.padStart(2, '0')}00`;
 }
 
+/** Site-local today (YYYY-MM-DD), shared rule from @adwiise/site-features/events. */
 function todayIso(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return todayInTimezone();
 }
 
 function collapseRecurring(list: EventDetailsDTO[], keepFinished: boolean): EventDetailsDTO[] {

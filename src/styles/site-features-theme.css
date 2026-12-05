@@ -1,26 +1,27 @@
 /*
- * Site theme for the shared features from @adwiise/site-features.
- * Level 1 of the theming contract: point the --sf-* tokens at this site's event-flow
- * tokens (src/styles/public-flow.css), which already follow the home page design.
+ * MD Strikers theme for the shared features from @adwiise/site-features.
+ * Level 1 of the theming contract: the --sf-* tokens use the club's navy and royal
+ * blue (the same values as the event-flow tokens in src/styles/public-flow.css), and
+ * they sit on :root so pages outside the event ribbon (event details) match too.
  */
-body .mh-flow-page {
-  --sf-font: var(--flow-font);
-  --sf-heading-font: var(--flow-heading-font);
-  --sf-heading-weight: var(--flow-heading-weight);
-  --sf-text: var(--flow-text);
-  --sf-muted: var(--flow-muted);
-  --sf-heading: var(--flow-heading);
-  --sf-surface: var(--flow-surface);
+:root {
+  --sf-font: var(--font-md-body), Inter, sans-serif;
+  --sf-heading-font: var(--font-md-display), 'Barlow Condensed', sans-serif;
+  --sf-heading-weight: 800;
+  --sf-text: var(--md-ink, #10233f);
+  --sf-muted: var(--md-muted, #60738c);
+  --sf-heading: var(--md-navy, #071b38);
+  --sf-surface: #fff;
   --sf-surface-2: #fff;
   --sf-row-bg: #fff;
-  --sf-border: var(--flow-border);
-  --sf-accent: var(--flow-accent);
-  --sf-accent-hover: var(--flow-accent-hover);
-  --sf-on-accent: var(--flow-on-accent);
-  --sf-accent-2: var(--flow-accent-2);
-  --sf-tint: var(--flow-tint);
-  --sf-radius-card: var(--flow-radius-card);
-  --sf-radius-control: var(--flow-radius-control);
-  --sf-radius-btn: var(--flow-radius-btn);
-  --sf-shadow: var(--flow-shadow);
+  --sf-border: rgba(16, 35, 63, 0.12);
+  --sf-accent: var(--md-royal, #104a91);
+  --sf-accent-hover: var(--md-navy, #071b38);
+  --sf-on-accent: #fff;
+  --sf-accent-2: var(--md-royal, #104a91);
+  --sf-tint: #e8f1fc;
+  --sf-radius-card: 18px;
+  --sf-radius-control: 10px;
+  --sf-radius-btn: 999px;
+  --sf-shadow: 0 10px 30px rgba(7, 27, 56, 0.08);
 }

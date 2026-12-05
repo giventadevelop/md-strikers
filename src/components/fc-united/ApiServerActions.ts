@@ -1,5 +1,6 @@
 'use server';
 
+import { todayInTimezone } from '@adwiise/site-features/events';
 import { getApiBaseUrl, getTenantId } from '@/lib/env';
 import { fetchWithJwtRetry } from '@/lib/proxyHandler';
 import type {
@@ -1142,7 +1143,7 @@ export async function fetchEventsCatalogPageServer(): Promise<EventsCatalogPage>
   try {
     const apiBase = getApiBaseUrl();
     if (!apiBase) return empty;
-    const today = localIsoDate(new Date());
+    const today = todayInTimezone(); // site-local, @adwiise/site-features/events
     const params = new URLSearchParams({
       'tenantId.equals': getTenantId(),
       'isActive.equals': 'true',
@@ -1194,7 +1195,7 @@ export async function fetchHomepageEventListServer(): Promise<HomepageEventList>
     }
 
     const tenantId = getTenantId();
-    const today = localIsoDate(new Date());
+    const today = todayInTimezone(); // site-local, @adwiise/site-features/events
 
     const loadEvents = async (filters: Record<string, string>): Promise<EventDetailsDTO[] | null> => {
       const params = new URLSearchParams({

@@ -7,6 +7,14 @@ Features:
 
 - **manual checkout** (`@adwiise/site-features/manual-checkout`): `/events/[id]/manual-checkout` and its success page.
 - **event registration** (`@adwiise/site-features/event-registration`, since 0.2.0): `/events/[id]/register` and its success page, with guests and up to two attachments.
+- **focus groups** (`@adwiise/site-features/focus-groups`, since 0.3.0): `/focus-groups` body (`FocusGroupsList`) and `/focus-groups/[slug]` (`FocusGroupDetailPage`, `focusGroupMetadata`), with join, leave and guest interest.
+- **calendar** (`@adwiise/site-features/calendar`, since 0.3.0): `CalendarClient` (month, week, day) and `loadCalendarMonth` / `loadCalendarEvents` (events that overlap the range).
+- **executive team** (`@adwiise/site-features/team`, since 0.3.0): `ExecutiveTeam` body for `/team`.
+- **sponsors** (`@adwiise/site-features/sponsors`, since 0.4.0): `/sponsors` body (`SponsorsList`: active sponsors by priorityRanking, search over name, company, tagline, description, type and searchText, 20 per page) and `/sponsors/[id]` (`SponsorDetailPage`, `sponsorMetadata`: banner from SPONSOR_BANNER media, contact and social links, gallery with a viewer; another tenant's or an inactive sponsor shows Not Found).
+- **event agenda** (`@adwiise/site-features/event-agenda`, since 0.5.0): `EventAgenda` for the event details page: the agenda flyer (card with View/Download, or `flyerLayout="banner"`) and the published program grouped by day (`parts` = all, program or flyer). Data: `loadEventAgenda` (event-agenda-items isPublished by sortOrder; event-medias isAgendaFlyer, newest). The site passes a `'use server'` `load` action (`src/lib/site-features/eventAgendaActions.ts`).
+- **events list rules** (`@adwiise/site-features/events`, since 0.6.0): `eventListFilters({ view, today, dateFrom, dateTo })` and `todayInTimezone()`. Upcoming = not ended yet (`endDate >= today`, so events in progress stay listed), past = `endDate < today`, a date search lists events overlapping the range; today is the site's local date (America/New_York by default), not UTC.
+- **gallery data rules** (`@adwiise/site-features/gallery`, since 0.7.0): `loadGalleryAlbums`, `loadGalleryEvents`, `loadGalleryAlbum`, `searchGalleryAlbums`, `searchGalleryEvents`, filter options, and the YouTube helpers. Tenant-only lists; public albums; active events; public media without official documents (50 per card, 100 per album); a direct album link of another tenant returns null. Each site's `src/app/gallery/ApiServerActions.ts` is a thin `'use server'` wrapper.
+- **contact form** (`@adwiise/site-features/contact-form`, since 0.8.0): `validateContactForm` (name at least 2 characters, valid email, message at least 10 characters, consent), `buildContactMessage` (first/last name split, subject and phone folded into the body), `submitContactForm` (posts to `/api/proxy/contact-form-email` or a site's own endpoint, optional `toEmail`, treats `success: false` as a failure) and a ready-made `ContactForm` for sites without one. Each site keeps its own form markup and recipient.
 
 ## Using a feature in a satellite
 
@@ -94,3 +102,15 @@ site's `'use server'` actions `register` (attendee plus guests; the site adds it
 `uploadAttachment?` (fields `file`, `attendeeId`, `eventId`). The success page takes
 `EventRegistrationSuccessAdapter` (`loadEvent`, `loadFlyerUrl?`, `loadRegistration`).
 Sites need `serverActions.bodySizeLimit` large enough for the attachments (the satellites use `50mb`).
+
+## Backend access (since 0.3.0)
+
+Focus groups, calendar, team and sponsors take an `SfBackend` (`@adwiise/site-features/core`) instead of a
+per-feature adapter: `{ tenantId(), request(path, { method, body, contentType }) }`. The site's
+`src/lib/site-features/backend.ts` implements it with `fetchWithJwtRetry` and `getApiBaseUrl`.
+The package builds every URL and filter (and adds `tenantId.equals` to lists), so every site runs
+the same queries. Write actions stay in the site's `'use server'` files, which call the package's
+`joinFocusGroup`, `leaveFocusGroup` and `submitFocusGroupInterest` with the signed-in user id.
+
+The calendar views use Tailwind utility classes, so each site's `tailwind.config` lists
+`./vendor/site-features/src/**/*.{ts,tsx}` in `content`.

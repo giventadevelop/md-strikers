@@ -2,9 +2,15 @@
 
 import { useState } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from 'lucide-react';
+import {
+  CONTACT_FORM_TEXT,
+  firstContactFormError,
+  submitContactForm,
+  validateContactForm,
+} from '@adwiise/site-features/contact-form';
 
 /**
- * Public contact email — POST /api/proxy/contact-form-email.
+ * Public contact email — POST /api/proxy/contact-form-email (rules shared via @adwiise/site-features/contact-form).
  * Backend: POST /api/contact-form-email/send with tenantId injected by proxy.
  * The inbox is sales@giventa.com. emailType CONTACT also sends a copy to the address entered on the form.
  */
@@ -12,29 +18,6 @@ const SALES_INBOX = 'sales@giventa.com';
 
 /** Log prefix / tag — filter CloudWatch or browser console with this string. */
 const CONTACT_FORM_LOG_TAG = '[FcUnitedContactForm]';
-
-/** Shown when the API or network fails; full detail is only in console / monitoring. */
-const FRIENDLY_SEND_FAILED =
-  "We couldn't deliver your message just now. Please try again in a few minutes, or email us using the address on this page.";
-
-/** Backend may return HTTP 200 with `{ success: false, error: "..." }` (e.g. batch job failed). */
-function parseContactApiFailure(data: unknown): { failed: boolean; technicalDetail: string } {
-  if (!data || typeof data !== 'object') return { failed: false, technicalDetail: '' };
-  const d = data as { success?: boolean; error?: string; message?: string };
-  if (d.success === false) {
-    const raw =
-      typeof d.error === 'string' && d.error.trim()
-        ? d.error.trim()
-        : typeof d.message === 'string' && d.message.trim()
-          ? d.message.trim()
-          : '';
-    return { failed: true, technicalDetail: raw || '(success=false, no error string)' };
-  }
-  if (d.success !== true && typeof d.error === 'string' && d.error.trim()) {
-    return { failed: true, technicalDetail: d.error.trim() };
-  }
-  return { failed: false, technicalDetail: '' };
-}
 
 export function FcUnitedContactForm() {
   const [formData, setFormData] = useState({
@@ -50,34 +33,20 @@ export function FcUnitedContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    const name = formData.full_name.trim();
-    const email = formData.email_address.trim();
-    const message = formData.feedback.trim();
-
-    if (!name || name.length < 2) {
+    // Checks, wording and payload: @adwiise/site-features/contact-form
+    const values = {
+      name: formData.full_name,
+      email: formData.email_address,
+      phone: formData.phone_number,
+      message: formData.feedback,
+      consent,
+    };
+    const invalid = firstContactFormError(validateContactForm(values));
+    if (invalid) {
       setSubmitStatus('error');
-      setSubmitMessage('Please enter your name (at least 2 characters).');
-      return;
-    }
-    if (!email) {
-      setSubmitStatus('error');
-      setSubmitMessage('Please enter your email address.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setSubmitStatus('error');
-      setSubmitMessage('Please enter a valid email address.');
-      return;
-    }
-    if (!message || message.length < 10) {
-      setSubmitStatus('error');
-      setSubmitMessage('Please enter a message (at least 10 characters).');
-      return;
-    }
-    if (!consent) {
-      setSubmitStatus('error');
-      setSubmitMessage('Please agree to data collection to submit.');
+      setSubmitMessage(invalid);
       return;
     }
 
@@ -85,43 +54,11 @@ export function FcUnitedContactForm() {
     setSubmitStatus('idle');
     setSubmitMessage('');
 
-    const [firstName, ...restNameParts] = name.split(' ');
-    const lastName = restNameParts.join(' ').trim() || 'N/A';
-    const messageBody = formData.phone_number.trim()
-      ? `${message}\n\nPhone: ${formData.phone_number.trim()}`
-      : message;
-
-    const payload = {
-      firstName,
-      lastName,
-      messageBody,
-      fromEmail: email,
-      senderEmail: email,
-      toEmail: SALES_INBOX,
-      emailType: 'CONTACT',
-    };
-
     try {
-      const response = await fetch('/api/proxy/contact-form-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      const { failed: bodyFailed, technicalDetail: bodyTechnical } = parseContactApiFailure(data);
-      const httpFailed = !response.ok;
-      const extraError =
-        !bodyFailed && httpFailed && typeof (data as { error?: string })?.error === 'string'
-          ? (data as { error: string }).error
-          : !bodyFailed && httpFailed && typeof (data as { message?: string })?.message === 'string'
-            ? (data as { message: string }).message
-            : '';
-
-      if (response.ok && !bodyFailed) {
+      const result = await submitContactForm(values, { toEmail: SALES_INBOX });
+      if (result.ok) {
         setSubmitStatus('success');
-        setSubmitMessage('Thank you for your message! We will get back to you soon.');
+        setSubmitMessage(CONTACT_FORM_TEXT.sent);
         setFormData({ full_name: '', email_address: '', phone_number: '', feedback: '' });
         setConsent(false);
         setTimeout(() => {
@@ -129,37 +66,19 @@ export function FcUnitedContactForm() {
           setSubmitMessage('');
         }, 8000);
       } else {
-        const technicalDetail =
-          [bodyTechnical, extraError, httpFailed ? `HTTP ${response.status}` : '']
-            .filter(Boolean)
-            .join(' | ') || 'unknown failure';
-
         console.error(CONTACT_FORM_LOG_TAG, 'Contact send failed (full detail for support / logs)', {
           tag: 'fc-united-contact-form',
-          technicalDetail,
-          httpStatus: response.status,
-          responseOk: response.ok,
-          responseBody: data,
+          technicalDetail: result.detail,
+          httpStatus: result.status,
+          responseBody: result.body,
         });
-
         setSubmitStatus('error');
-        setSubmitMessage(FRIENDLY_SEND_FAILED);
+        setSubmitMessage(CONTACT_FORM_TEXT.sendFailed);
         setTimeout(() => {
           setSubmitStatus('idle');
           setSubmitMessage('');
         }, 12000);
       }
-    } catch (err) {
-      console.error(CONTACT_FORM_LOG_TAG, 'Contact send exception (network / client)', {
-        tag: 'fc-united-contact-form',
-        error: err,
-      });
-      setSubmitStatus('error');
-      setSubmitMessage(FRIENDLY_SEND_FAILED);
-      setTimeout(() => {
-        setSubmitStatus('idle');
-        setSubmitMessage('');
-      }, 12000);
     } finally {
       setIsSubmitting(false);
     }
