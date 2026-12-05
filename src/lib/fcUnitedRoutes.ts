@@ -3,8 +3,6 @@ const FC_UNITED_FULL_WIDTH = [
   '/about',
   '/matches',
   '/team',
-  '/executive-team',
-  '/sponsors',
   '/gallery',
   '/news',
   '/contacts',
@@ -21,7 +19,6 @@ export function isFcUnitedStandaloneRoute(pathname: string): boolean {
   if (pathname.startsWith('/capital-cup-')) return true;
   if (pathname === '/tournaments' || pathname.startsWith('/tournaments/')) return true;
   if (pathname === '/leagues' || pathname.startsWith('/leagues/')) return true;
-  if (pathname.startsWith('/sponsors/')) return true;
   if (pathname.startsWith('/news/')) return true;
   if (pathname.startsWith('/team/')) return true;
   return false;
