@@ -121,8 +121,9 @@ Signed-out re-check after AdSense **Needs attention / Low value content** (row l
 - **ads.txt:** pass. `google.com, pub-1016198353275904, DIRECT, f08c47fec0942fa0` on www and bare.
 - **Ownership snippet / meta:** pass (unchanged from Nov 27).
 - **One organization in first HTML:** still names Maryland Strikers, Arjun Nair, Strikers Invitational, Fall League, Players, Sponsors, John Paul. No Nov failures (`Player 4-01`, squad “will appear”, `sdsdsdsds`, Event Site Manager).
-- **Low-value signals still on live HTML before corrective release:** fail until deploy. Homepage still had `default_placeholder_hero_image` on event cards and hero “Upcoming match” for **October 24, 2026** (past as of Dec 6). Little editorial/Club News in first HTML; Dec 1–3 commits were mostly chrome/shell.
-- **Corrective work (repo + prod data, pending this release):** date-aware `effectiveMatchKind` / `isUpcomingMatch` so past `match_date_label` values are not shown as Upcoming; prod + local `last_matches` ids 4/5/6/10 set to `PAST`; public homepage/events cards no longer fall back to `DEFAULT_EVENT_IMAGE`. Request review only after signed-out `/` and `/events` show no placeholder path and no past fixture labeled Upcoming.
+- **Low-value signals before corrective release:** Homepage had `default_placeholder_hero_image` on event cards and hero “Upcoming match” for **October 24, 2026** (past as of Dec 6). Little editorial/Club News in first HTML; Dec 1–3 commits were mostly chrome/shell.
+- **Corrective release:** Amplify job **101 SUCCEED** (`8b337b09`) on `release/v1.0.0` (from last green `5fc4e034` + this fix; failed tip jobs 99/100 were not live). Date-aware `effectiveMatchKind` / `isUpcomingMatch`; prod + local `last_matches` ids 4/5/6/10 set to `PAST`; public homepage/events cards no longer fall back to `DEFAULT_EVENT_IMAGE`.
+- **Post-deploy signed-out check (2026-12-06):** `/` and `/events` have **no** `default_placeholder_hero_image`. October 24 appears only as `matchKind":"PAST"`. Hero “Upcoming match” is Capital United / MD Strikers (future fixtures), not Baltimore Rovers Oct 24. Ready for a **manual** AdSense Request review click (agent does not click).
 
 ## md-strikers.com result (2026-11-27)
 
