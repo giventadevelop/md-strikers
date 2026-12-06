@@ -49,10 +49,27 @@ export function publishableText(value?: string | null): string {
 type ExecutiveIdentity = {
   firstName?: string | null;
   lastName?: string | null;
+  title?: string | null;
+  designation?: string | null;
   bio?: string | null;
+  expertise?: string | null;
 };
 
-/** Drop seed rows (Test person, John Doe, Member 001, ddddddd) from the public committee. */
+function hasPublishableExpertise(expertise?: string | null): boolean {
+  const raw = (expertise || '').trim();
+  if (!raw) return false;
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed.some((item) => Boolean(publishableText(String(item))));
+    }
+  } catch {
+    // comma-separated or plain text
+  }
+  return Boolean(publishableText(raw));
+}
+
+/** Drop seed rows and name-only cards (no role/bio) from the public committee. */
 export function isPublishableExecutive(member: ExecutiveIdentity): boolean {
   const first = (member.firstName || '').trim();
   const last = (member.lastName || '').trim();
@@ -61,5 +78,11 @@ export function isPublishableExecutive(member: ExecutiveIdentity): boolean {
   if (/^(john|mary)$/i.test(first) && /^doe$/i.test(last)) return false;
   if (isPlaceholderCopy(first) || isPlaceholderCopy(last)) return false;
   if (/pagination test/i.test(member.bio || '')) return false;
-  return true;
+  // Do not invent titles; hide thin name/photo-only rows until real copy exists.
+  return Boolean(
+    publishableText(member.title) ||
+      publishableText(member.designation) ||
+      publishableText(member.bio) ||
+      hasPublishableExpertise(member.expertise),
+  );
 }
