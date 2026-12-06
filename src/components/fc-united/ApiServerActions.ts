@@ -51,7 +51,7 @@ import {
 } from '@/lib/publicTypeaheadSearch';
 import type { FcSquadPlayer } from './FcSquadCarousel';
 import { HOMEPAGE_SPONSOR_LIMIT } from './homepageLimits';
-import { isPublishableExecutive } from './publicRosterText';
+import { isPublicContactEmail, isPublishableExecutive, publishableText } from './publicRosterText';
 
 function asList<T>(data: unknown): T[] {
   if (Array.isArray(data)) return data as T[];
@@ -728,7 +728,15 @@ export async function fetchExecutiveTeamServer(size = 6): Promise<ExecutiveCommi
       const batch = parseExecutiveCommitteeTeamMembersResponse(await res.json());
       seen += batch.length;
       for (const row of batch) {
-        if (isPublishableExecutive(row)) kept.push(row);
+        if (!isPublishableExecutive(row)) continue;
+        // Keep honorifics / fake inboxes out of the signed-out homepage HTML.
+        kept.push({
+          ...row,
+          title: publishableText(row.title) || '',
+          designation: publishableText(row.designation) || '',
+          bio: publishableText(row.bio) || '',
+          email: isPublicContactEmail(row.email) ? row.email : undefined,
+        });
       }
       if (batch.length < pageSize) break;
       page += 1;

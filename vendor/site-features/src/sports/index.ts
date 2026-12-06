@@ -1,6 +1,12 @@
 export * from './data';
 export * from './rules';
-export { isFilenamePlayerLabel, isPlaceholderCopy, publishableText, isPublishableExecutive } from './names';
+export {
+  isFilenamePlayerLabel,
+  isPlaceholderCopy,
+  isPublicContactEmail,
+  publishableText,
+  isPublishableExecutive,
+} from './names';
 export { PUBLIC_SPORTS, rosterSportRoles, buildSportProfiles } from './sportProfiles';
 export type { SportId, SportMatchView, SportProfileView, FootballSportInput, RosterSportRole } from './sportProfiles';
 export { default as StandingsTable } from './StandingsTable';

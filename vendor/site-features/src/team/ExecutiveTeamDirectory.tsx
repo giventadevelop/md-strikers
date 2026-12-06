@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSiteFeaturesUI } from '../ui/SiteFeaturesProvider';
+import { isPublicContactEmail, publishableText } from '../sports/names';
 import { memberName, memberRole, parseExpertise } from './data';
 import type { SfTeamMember } from './types';
 
@@ -93,14 +94,13 @@ export default function ExecutiveTeamDirectory({ members, heading = 'Executive c
               <div>
                 <h3 className={cn('title')}>{memberName(open)}</h3>
                 {memberRole(open) && <p className="sf-team-role">{memberRole(open)}</p>}
-                {open.title && open.designation && <p className="sf-small sf-muted">{open.title}</p>}
               </div>
               <button type="button" className="sf-team-close" onClick={() => setOpen(null)} aria-label="Close">×</button>
             </div>
-            {open.bio && (
+            {publishableText(open.bio) && (
               <section>
                 <h4 className="sf-subheading">About</h4>
-                <p className="sf-pre">{open.bio}</p>
+                <p className="sf-pre">{publishableText(open.bio)}</p>
               </section>
             )}
             {parseExpertise(open.expertise).length > 0 && (
@@ -111,11 +111,13 @@ export default function ExecutiveTeamDirectory({ members, heading = 'Executive c
                 </ul>
               </section>
             )}
-            {(open.email || open.linkedinUrl || open.twitterUrl || open.websiteUrl) && (
+            {((open.email && isPublicContactEmail(open.email)) || open.linkedinUrl || open.twitterUrl || open.websiteUrl) && (
               <section>
                 <h4 className="sf-subheading">Contact</h4>
                 <ul className="sf-team-links" role="list">
-                  {open.email && <li><a href={`mailto:${open.email}`}>{open.email}</a></li>}
+                  {open.email && isPublicContactEmail(open.email) && (
+                    <li><a href={`mailto:${open.email}`}>{open.email}</a></li>
+                  )}
                   {open.linkedinUrl && <li><a href={open.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
                   {open.twitterUrl && <li><a href={open.twitterUrl} target="_blank" rel="noopener noreferrer">X / Twitter</a></li>}
                   {open.websiteUrl && <li><a href={open.websiteUrl} target="_blank" rel="noopener noreferrer">Website</a></li>}

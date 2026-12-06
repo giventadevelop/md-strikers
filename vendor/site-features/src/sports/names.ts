@@ -18,14 +18,27 @@ export function publicPlayerName(member: {
   return titled || joined || 'Player';
 }
 
-/** Keyboard-mash, "test bio", and pagination-test sentences are not public copy. */
+/** Bare honorifics are not public role titles (e.g. committee title "Mr"). */
+const HONORIFIC_ONLY = /^(mr|mrs|ms|miss|dr|sir|madam|mister)\.?$/i;
+
+/** Keyboard-mash, "test bio", honorifics, and pagination-test sentences are not public copy. */
 export function isPlaceholderCopy(value?: string | null): boolean {
   const text = (value || '').trim();
   if (!text) return false;
   if (/pagination test/i.test(text) || /^test bio$/i.test(text)) return true;
+  if (HONORIFIC_ONLY.test(text)) return true;
   if (/\s/.test(text) || text.length < 6) return false;
   if (/^(.)\1+$/.test(text)) return true;
   return new Set(text.toLowerCase()).size <= 3;
+}
+
+/** Shared inbox / example addresses must not appear on public pages. */
+export function isPublicContactEmail(value?: string | null): boolean {
+  const email = (value || '').trim().toLowerCase();
+  if (!email || !email.includes('@')) return false;
+  if (/@(example\.com|example\.org|test\.com|localhost)$/i.test(email)) return false;
+  if (/^(test|noreply|no-reply|giventauser)@/i.test(email)) return false;
+  return true;
 }
 
 export function publishableText(value?: string | null): string {

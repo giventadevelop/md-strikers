@@ -1,5 +1,16 @@
 import { getList, type SfBackend } from '../core/backend';
+import { isPublicContactEmail, isPublishableExecutive, publishableText } from '../sports/names';
 import type { SfTeamMember } from './types';
+
+function sanitizePublicExecutive(member: SfTeamMember): SfTeamMember {
+  return {
+    ...member,
+    title: publishableText(member.title) || null,
+    designation: publishableText(member.designation) || null,
+    bio: publishableText(member.bio) || null,
+    email: isPublicContactEmail(member.email) ? member.email : null,
+  };
+}
 
 /** Active executive committee members in priority order (GET /api/executive-committee-team-members). */
 export async function loadExecutiveTeam(backend: SfBackend): Promise<SfTeamMember[]> {
@@ -8,7 +19,7 @@ export async function loadExecutiveTeam(backend: SfBackend): Promise<SfTeamMembe
     sort: 'priorityOrder,asc',
     size: 200,
   });
-  return items;
+  return items.filter(isPublishableExecutive).map(sanitizePublicExecutive);
 }
 
 /** Expertise is stored as a JSON array or a comma-separated string. */
@@ -24,4 +35,5 @@ export function parseExpertise(expertise?: string | null): string[] {
 }
 
 export const memberName = (m: SfTeamMember) => `${m.firstName ?? ''} ${m.lastName ?? ''}`.trim();
-export const memberRole = (m: SfTeamMember) => m.designation?.trim() || m.title?.trim() || '';
+export const memberRole = (m: SfTeamMember) =>
+  publishableText(m.designation) || publishableText(m.title) || '';

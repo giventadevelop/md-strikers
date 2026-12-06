@@ -3,6 +3,7 @@ export {
   isFilenamePlayerLabel,
   publicPlayerName,
   isPlaceholderCopy,
+  isPublicContactEmail,
   publishableText,
   isPublishableExecutive,
 } from '@adwiise/site-features/sports';
