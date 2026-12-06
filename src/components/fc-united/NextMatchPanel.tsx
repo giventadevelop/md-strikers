@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import type { LastMatchCard } from './ApiServerActions';
+import { effectiveMatchKind, isUpcomingMatch } from './matchSchedule';
 import { PitchArrow, PitchShell, pitchFocus } from './pitchUi';
 
 function Crest({ logo, name }: { logo: string; name: string }) {
@@ -22,10 +23,10 @@ function Crest({ logo, name }: { logo: string; name: string }) {
  * or the most recent result when nothing is scheduled.
  */
 export function NextMatchPanel({ matches }: { matches: LastMatchCard[] }) {
-  const upcoming = matches.find((m) => m.matchKind === 'UPCOMING');
-  const match = upcoming ?? matches.find((m) => m.matchKind === 'PAST');
+  const upcoming = matches.find((m) => isUpcomingMatch(m));
+  const match = upcoming ?? matches.find((m) => effectiveMatchKind(m) === 'PAST');
   if (!match) return null;
-  const isUpcoming = match.matchKind === 'UPCOMING';
+  const isUpcoming = isUpcomingMatch(match);
 
   return (
     <section aria-labelledby="next-match-heading" className="relative z-10 -mt-20 md:-mt-28">

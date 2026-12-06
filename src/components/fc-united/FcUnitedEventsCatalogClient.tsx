@@ -25,7 +25,7 @@ import { MdPagination } from './MdPagination';
 import { ShareButton } from '@/components/ShareButton';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
 import { mdIconBtn } from '@/components/fc-united/pitchUi';
-import { DEFAULT_EVENT_IMAGE, eventHref } from './homeEventDisplay';
+import { eventHref, isUsableEventImage } from './homeEventDisplay';
 import {
   fetchPublicSearchPage,
   parseProxyList,
@@ -552,7 +552,7 @@ export function FcUnitedEventsCatalogClient({
           ) : (
             <div className="md-ev-cards">
               {events.map((event, index) => {
-                const imgSrc = event.thumbnailUrl || DEFAULT_EVENT_IMAGE;
+                const imgSrc = isUsableEventImage(event.thumbnailUrl) ? event.thumbnailUrl : null;
                 const href = eventHref(event);
                 const startDay = event.startDate?.split('T')[0];
                 const endDay = (event.endDate || event.startDate)?.split('T')[0];
@@ -591,7 +591,9 @@ export function FcUnitedEventsCatalogClient({
                 return (
                   <article key={event.id ?? event.title} className={`md-ev-card ${tone}`}>
                     <Link href={href} className="md-ev-media" aria-label={`View ${event.title}`}>
-                      <Image src={imgSrc} alt="" fill sizes="(max-width: 1280px) 100vw, 1232px" />
+                      {imgSrc ? (
+                        <Image src={imgSrc} alt="" fill sizes="(max-width: 1280px) 100vw, 1232px" />
+                      ) : null}
                       <span className="md-ev-badge">{badge}</span>
                     </Link>
                     <div className="md-ev-card__body">

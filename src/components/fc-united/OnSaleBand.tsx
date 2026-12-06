@@ -39,9 +39,11 @@ export function OnSaleBand({ events }: { events: BandEvent[] }) {
       className="md-live-card md-live-card--soft group/band mb-12 overflow-hidden rounded-3xl border border-pitch-chalk/10 bg-pitch-forest md:mb-16"
     >
       <div className="flex flex-col md:flex-row md:items-stretch">
-        <div className="md-onsale-media relative aspect-[1920/700] w-full shrink-0 overflow-hidden bg-pitch-charcoal">
-          <Image src={event.src} alt={event.title} fill className="object-contain object-center" sizes="(max-width: 767px) 100vw, 50vw" />
-        </div>
+        {event.src ? (
+          <div className="md-onsale-media relative aspect-[1920/700] w-full shrink-0 overflow-hidden bg-pitch-charcoal">
+            <Image src={event.src} alt={event.title} fill className="object-contain object-center" sizes="(max-width: 767px) 100vw, 50vw" />
+          </div>
+        ) : null}
 
         <div className="flex flex-1 flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-8 lg:px-12">
           <div className="min-w-0">

@@ -26,7 +26,8 @@ import { FeaturedEventsSection } from './FeaturedEventsSection';
 import { EventNewsCarousel } from './EventNewsCarousel';
 import { OnSaleBand } from './OnSaleBand';
 import { pickOnSaleEvent, type BandEvent } from './onSaleEvent';
-import { eventToBandEvent, eventToSpotlightItem } from './homeEventDisplay';
+import { eventToBandEvent, eventToSpotlightItem, isUsableEventImage } from './homeEventDisplay';
+import { isUpcomingMatch } from './matchSchedule';
 import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
 import { ViewAllSponsorsButton } from './ViewAllSponsorsButton';
@@ -127,7 +128,7 @@ export default async function FcUnitedHomePage() {
     ...(eventList.isUpcoming ? eventList.items : []),
   ]
     .flatMap(({ event, imageUrl }) =>
-      imageUrl
+      isUsableEventImage(imageUrl)
         ? [{ kind: 'image' as const, key: `event-${event.id ?? event.title}`, src: imageUrl, alt: event.title }]
         : [],
     )
@@ -135,7 +136,7 @@ export default async function FcUnitedHomePage() {
   const heroSlides: HeroSlide[] = [
     ...heroEventSlides,
     ...lastMatches
-      .filter((m) => m.matchKind === 'UPCOMING')
+      .filter((m) => isUpcomingMatch(m))
       .map((m) => ({
         kind: 'match' as const,
         key: `match-${m.id}`,

@@ -4,9 +4,17 @@ import { eventAdmissionLabel, isUpcomingEventStartDate } from '@/lib/homepage/ho
 import type { SpotlightItem } from './EventSpotlightSection';
 import type { BandEvent } from './onSaleEvent';
 
+/** Legacy stock hero used only when no real event media exists — do not publish on public cards. */
 export const DEFAULT_EVENT_IMAGE = '/images/default_placeholder_hero_image.jpeg';
 
 export type EventWithImage = { event: EventDetailsDTO; imageUrl?: string | null };
+
+export function isUsableEventImage(url: string | null | undefined): url is string {
+  if (!url || !url.trim()) return false;
+  const path = url.split('?')[0].toLowerCase();
+  return !path.endsWith('/images/default_placeholder_hero_image.jpeg')
+    && !path.endsWith('default_placeholder_hero_image.jpeg');
+}
 
 export function formatEventDate(dateString?: string, timezone?: string): string {
   if (!dateString) return '';
@@ -62,7 +70,7 @@ export function eventToSpotlightItem({ event, imageUrl }: EventWithImage, label:
     label,
     title: event.title,
     description: plainText(event.description, 220),
-    image: imageUrl || DEFAULT_EVENT_IMAGE,
+    image: isUsableEventImage(imageUrl) ? imageUrl : null,
     details,
     primary: primaryAction(event),
     secondary: { label: 'All events', href: '/events' },
@@ -74,7 +82,7 @@ export function eventToBandEvent({ event, imageUrl }: EventWithImage, isFeatured
   return {
     key: `event-${event.id ?? event.title}`,
     title: event.title,
-    src: imageUrl || DEFAULT_EVENT_IMAGE,
+    src: isUsableEventImage(imageUrl) ? imageUrl : null,
     startDate: event.startDate,
     dateTime: [formatEventDate(event.startDate, event.timezone), formatEventTime(event.startTime, event.endTime)]
       .filter(Boolean)

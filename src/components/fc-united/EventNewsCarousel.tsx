@@ -11,7 +11,8 @@ import { pitchFocus } from './pitchUi';
 export type EventNewsCard = {
   key: string;
   title: string;
-  src: string;
+  /** Real event media only; null when none (never a stock placeholder). */
+  src: string | null;
   dateTime: string;
   venue: string;
   href: string;
@@ -28,15 +29,17 @@ function EventCard({ event }: { event: EventNewsCard }) {
   return (
     <article className="md-event-news-card">
       <Link href={event.href} className={cn('md-event-news-card__main', pitchFocus)}>
-        <span className="md-event-news-card__media">
-          <Image
-            src={event.src}
-            alt=""
-            fill
-            className="object-cover"
-            sizes="(max-width:767px) 100vw, (max-width:1023px) 46vw, 34vw"
-          />
-        </span>
+        {event.src ? (
+          <span className="md-event-news-card__media">
+            <Image
+              src={event.src}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(max-width:767px) 100vw, (max-width:1023px) 46vw, 34vw"
+            />
+          </span>
+        ) : null}
         <span className="md-event-news-card__copy">
           {event.dateTime ? <p className="md-event-news-card__when">{event.dateTime}</p> : null}
           <h3 className="md-event-news-card__title">{event.title}</h3>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { LastMatchCard } from './ApiServerActions';
 import { CATALOG_SUGGESTION_LIMIT, FcCatalogTypeahead } from './FcCatalogTypeahead';
+import { effectiveMatchKind, isUpcomingMatch } from './matchSchedule';
 import { MdPagination } from './MdPagination';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -50,7 +51,7 @@ function monthKey(match: LastMatchCard): string {
 }
 
 function clubMark(match: LastMatchCard): 'W' | 'L' | 'D' | null {
-  if (match.matchKind !== 'PAST') return null;
+  if (effectiveMatchKind(match) !== 'PAST') return null;
   const home = Number(match.score[0]);
   const away = Number(match.score[1]);
   if (!Number.isFinite(home) || !Number.isFinite(away)) return null;
@@ -101,7 +102,7 @@ function Crest({ src, name, large = false }: { src: string; name: string; large?
 }
 
 function MatchCard({ match }: { match: LastMatchCard }) {
-  const upcoming = match.matchKind === 'UPCOMING';
+  const upcoming = isUpcomingMatch(match);
   const date = parseMatchDate(match.date);
   const home = Number(match.score[0]);
   const away = Number(match.score[1]);
@@ -170,12 +171,8 @@ export function MatchCentreView({ matches }: { matches: LastMatchCard[] }) {
   );
 
   const next = useMemo(() => {
-    const upcoming = matches.filter((match) => match.matchKind === 'UPCOMING').sort(byDate('asc'));
-    const future = upcoming.find((match) => {
-      const time = parseMatchDate(match.date)?.getTime();
-      return time != null && time > Date.now();
-    });
-    return future ?? upcoming[0] ?? null;
+    const upcoming = matches.filter((match) => isUpcomingMatch(match)).sort(byDate('asc'));
+    return upcoming[0] ?? null;
   }, [matches]);
   const kickoff = next ? parseMatchDate(next.date)?.getTime() ?? null : null;
   const showCountdown = kickoff != null && kickoff > Date.now();
@@ -208,15 +205,15 @@ export function MatchCentreView({ matches }: { matches: LastMatchCard[] }) {
     return `${match.homeName} ${match.awayName} ${match.league}`.toLowerCase().includes(searched);
   });
   const shown = base.filter((match) => {
-    if (status === 'upcoming') return match.matchKind === 'UPCOMING';
-    if (status === 'done') return match.matchKind === 'PAST';
+    if (status === 'upcoming') return isUpcomingMatch(match);
+    if (status === 'done') return effectiveMatchKind(match) === 'PAST';
     if (status === 'live') return false;
     return true;
   });
 
   const ordered = [
-    ...shown.filter((match) => match.matchKind === 'UPCOMING').sort(byDate('asc')),
-    ...shown.filter((match) => match.matchKind === 'PAST').sort(byDate('desc')),
+    ...shown.filter((match) => isUpcomingMatch(match)).sort(byDate('asc')),
+    ...shown.filter((match) => effectiveMatchKind(match) === 'PAST').sort(byDate('desc')),
   ];
   const totalCount = ordered.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
@@ -224,7 +221,7 @@ export function MatchCentreView({ matches }: { matches: LastMatchCard[] }) {
   const pageMatches = ordered.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
   const groups: { label: string; matches: LastMatchCard[] }[] = [];
   for (const match of pageMatches) {
-    const label = match.matchKind === 'PAST' ? 'Results' : monthKey(match);
+    const label = effectiveMatchKind(match) === 'PAST' ? 'Results' : monthKey(match);
     const current = groups[groups.length - 1];
     if (current?.label === label) current.matches.push(match);
     else groups.push({ label, matches: [match] });
@@ -237,9 +234,9 @@ export function MatchCentreView({ matches }: { matches: LastMatchCard[] }) {
 
   const tabs: { id: Status; label: string; count: number }[] = [
     { id: 'all', label: 'All', count: base.length },
-    { id: 'upcoming', label: 'Upcoming', count: base.filter((match) => match.matchKind === 'UPCOMING').length },
+    { id: 'upcoming', label: 'Upcoming', count: base.filter((match) => isUpcomingMatch(match)).length },
     { id: 'live', label: 'Live', count: 0 },
-    { id: 'done', label: 'Results', count: base.filter((match) => match.matchKind === 'PAST').length },
+    { id: 'done', label: 'Results', count: base.filter((match) => effectiveMatchKind(match) === 'PAST').length },
   ];
 
   return (

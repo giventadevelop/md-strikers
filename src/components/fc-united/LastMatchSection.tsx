@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import type { LastMatchCard } from './ApiServerActions';
 import { fcBrand } from './fcUnitedFonts';
+import { effectiveMatchKind, isUpcomingMatch } from './matchSchedule';
 import { PitchArrow, PitchShell, pitchButton, pitchSection } from './pitchUi';
 import { SportBackgroundIcons } from './SportBackgroundIcons';
 import { MdPagination } from './MdPagination';
@@ -58,8 +59,8 @@ function resetCard(event: PointerEvent<HTMLElement>) {
 }
 
 function initialMatchView(matches: LastMatchCard[]): MatchView {
-  if (matches.some((m) => m.matchKind === 'UPCOMING')) return 'UPCOMING';
-  if (matches.some((m) => m.matchKind === 'PAST')) return 'PAST';
+  if (matches.some((m) => isUpcomingMatch(m))) return 'UPCOMING';
+  if (matches.some((m) => effectiveMatchKind(m) === 'PAST')) return 'PAST';
   return 'UPCOMING';
 }
 
@@ -77,7 +78,7 @@ export function LastMatchSection({
   const [view, setView] = useState<MatchView>(() => initialMatchView(matches));
   const [page, setPage] = useState(0);
 
-  const filtered = matches.filter((m) => m.matchKind === view);
+  const filtered = matches.filter((m) => effectiveMatchKind(m) === view);
   const paginate = !(typeof limitPerView === 'number' && limitPerView > 0);
   const totalCount = filtered.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / MATCHES_PAGE_SIZE));

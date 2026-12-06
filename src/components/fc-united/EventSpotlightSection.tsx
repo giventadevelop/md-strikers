@@ -14,7 +14,8 @@ export type SpotlightItem = {
   label: string;
   title: string;
   description: string;
-  image: string;
+  /** Real event media only; omit stock placeholders. */
+  image: string | null;
   details: { label: string; value: string }[];
   score?: { home: string; away: string; homeGoals: number; awayGoals: number; minute: string };
   primary: { label: string; href: string; external?: boolean };
@@ -87,13 +88,15 @@ export function EventSpotlightSection({ tone, id, eyebrow, heading, lead, badge,
               )}
             >
               <div className={cn('relative aspect-[16/10] w-full lg:aspect-auto lg:min-h-[420px]', t.media)}>
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-contain object-center"
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                />
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    className="object-contain object-center"
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                  />
+                ) : null}
                 <span
                   className={cn(
                     'absolute left-4 top-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-pitch-chalk backdrop-blur',
