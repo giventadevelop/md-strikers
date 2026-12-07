@@ -1,4 +1,5 @@
 import { clerkEnvironmentField } from '@/lib/clerkEnvironment';
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "@/styles/public-flow.css";
@@ -25,6 +26,34 @@ import { MD_PUBLIC_BODY_CLASS } from "@/lib/fcUnitedRoutes";
 import FcUnitedThemeGuard from "../components/FcUnitedThemeGuard";
 import AdSenseConsentBanner from "../components/ads/AdSenseConsentBanner";
 import { getSharedAdsensePublisherIdForMeta } from "@/lib/adsense/sharedPublisherId";
+
+const MD_STRIKERS_DESC =
+  'Maryland Strikers — football club news, fixtures, players, and events.';
+const MD_STRIKERS_OG_IMAGE =
+  '/images/md_strikers_media/md_media/md_strikers_logo-withoutBackground.png';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://www.md-strikers.com'),
+  title: {
+    default: 'Home | Maryland Strikers',
+    template: '%s | Maryland Strikers',
+  },
+  description: MD_STRIKERS_DESC,
+  applicationName: 'Maryland Strikers',
+  openGraph: {
+    type: 'website',
+    siteName: 'Maryland Strikers',
+    title: 'Home | Maryland Strikers',
+    description: MD_STRIKERS_DESC,
+    images: [{ url: MD_STRIKERS_OG_IMAGE, alt: 'Maryland Strikers logo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Home | Maryland Strikers',
+    description: MD_STRIKERS_DESC,
+    images: [MD_STRIKERS_OG_IMAGE],
+  },
+};
 
 const DEBUG_LAYOUT = process.env.NEXT_PUBLIC_DEBUG_LAYOUT === 'true';
 const debugLog = (...args: unknown[]) => { if (DEBUG_LAYOUT) console.log(...args); };
