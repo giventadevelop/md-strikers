@@ -4,6 +4,10 @@ frontend:
     preBuild:
       commands:
         - nvm use 20
+        # Fail fast with a clear message if the lockfile is missing/unreadable.
+        # A broken file: vendor link in package-lock used to make npm ci throw a
+        # misleading "no package-lock.json" EUSAGE (arborist loadVirtual crash).
+        - test -f package-lock.json && test -s package-lock.json
         - npm ci
     build:
       commands:
