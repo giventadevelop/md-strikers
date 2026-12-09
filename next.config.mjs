@@ -149,6 +149,7 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: '50mb', // Increase from default 1mb to 50mb for file uploads
     },
+    agentUpgrade: 'security',
   },
 
   // Keep large / native deps out of the webpack server bundle; load from node_modules at runtime.
