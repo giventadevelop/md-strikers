@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PlatformCredit } from '@adwiise/site-features/platform-credit';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -203,28 +204,10 @@ export function FcUnitedFooter() {
           <div className="flex items-center justify-between gap-6 text-left">
             <div className="shrink-0 space-y-1 text-xs leading-relaxed md:text-sm">
               <p className="whitespace-nowrap">© {new Date().getFullYear()} MD Strikers Maryland Strikers Sports Club</p>
-              <p>
-                Powered by{' '}
-                <a
-                  href="https://www.giventa.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn('underline-offset-2 transition-colors duration-200 hover:text-pitch-chalk hover:underline', focusRing)}
-                >
-                  Giventa Inc., USA
-                </a>
-                .
-              </p>
-              <p>
-                <a
-                  href="https://www.giventa.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn('underline-offset-2 transition-colors duration-200 hover:text-pitch-chalk hover:underline', focusRing)}
-                >
-                  www.giventa.com
-                </a>
-              </p>
+              <PlatformCredit
+              variant="onDark"
+              align="start"
+            />
             </div>
             <nav className="flex shrink-0 items-center gap-4 text-[11px] md:text-xs" aria-label="Legal">
               <Link href="/privacy" className={cn('underline-offset-2 hover:text-pitch-chalk hover:underline', focusRing)}>Privacy Policy</Link>

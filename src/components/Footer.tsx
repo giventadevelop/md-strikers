@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { PlatformCredit } from '@adwiise/site-features/platform-credit';
 import Link from "next/link";
 import { Facebook, Linkedin, Youtube, ArrowUp, Mail, Phone, MapPin } from "lucide-react";
 import React, { useEffect, useState } from "react";
@@ -311,28 +312,10 @@ const Footer = () => {
               </Link>
               .<span className="block md:inline"> All rights reserved.</span>
             </p>
-            <p className="text-gray-500 font-inter text-[11px] md:text-xs text-center md:text-left">
-              Powered by{' '}
-              <a
-                href="https://www.giventa.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-gray-200 underline-offset-2 hover:underline"
-              >
-                Giventa Inc., USA
-              </a>
-              .
-            </p>
-            <p className="text-gray-500 font-inter text-[11px] md:text-xs text-center md:text-left">
-              <a
-                href="https://www.giventa.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-gray-200 underline-offset-2 hover:underline"
-              >
-                www.giventa.com
-              </a>
-            </p>
+            <PlatformCredit
+              variant="onDark"
+              align="start"
+            />
             </div>
 
             <nav className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6">
