@@ -2,12 +2,17 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
+/** Text shown in the band under the slide (kept off the flyer so it never covers the artwork). */
+export type HeroSlideCaption = { kicker: string; title: string; meta?: string; href?: string; cta?: string };
+
 export type HeroSlide =
-  | { kind: 'image'; key: string; src: string; alt: string }
+  | { kind: 'image'; key: string; src: string; alt: string; caption?: HeroSlideCaption }
   | {
       kind: 'match';
+      caption?: HeroSlideCaption;
       key: string;
       home: string;
       away: string;
@@ -56,9 +61,12 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
     return () => window.clearTimeout(id);
   }, [count, index]);
 
+  const caption = slides[index]?.caption;
+
   return (
+    <div className="flex min-h-0 flex-1 flex-col">
     <div
-      className="relative min-h-0 flex-1 overflow-hidden"
+      className="relative aspect-[4/3] grow overflow-hidden sm:aspect-[16/10]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Upcoming events and matches"
@@ -140,7 +148,28 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
             </svg>
           </button>
 
-          <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center px-16">
+        </>
+      )}
+    </div>
+
+      {/* Caption band: what the current slide is, with a link; dots live here so they never cover a flyer. */}
+      <div className="md-hero-band flex flex-col gap-3 px-5 py-4 md:px-7 xl:flex-row xl:items-center xl:justify-between xl:gap-6" aria-live="polite">
+        <div className="min-w-0 xl:flex-1">
+          <p className="md-hero-band__kicker">{caption?.kicker ?? 'Maryland Strikers Sports Club'}</p>
+          <p className="md-hero-band__title truncate">{caption?.title ?? 'Community football in Germantown, Maryland'}</p>
+          {caption?.meta ? <p className="md-hero-band__meta truncate">{caption.meta}</p> : null}
+        </div>
+        <div className="flex shrink-0 items-center justify-between gap-5 xl:justify-end">
+          {caption?.href ? (
+            <Link href={caption.href} className="md-hero-band__cta group">
+              {caption.cta ?? 'Details'}
+              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          ) : null}
+          {count > 1 ? (
+          <div className="md-hero-band__dots shrink-0">
             {count <= MAX_DOTS ? (
               <div className="md-hero-dots flex items-center gap-2">
                 {slides.map((slide, i) => (
@@ -165,8 +194,9 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
               </p>
             )}
           </div>
-        </>
-      )}
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }

@@ -28,6 +28,7 @@ import { OnSaleBand } from './OnSaleBand';
 import { pickOnSaleEvent, type BandEvent } from './onSaleEvent';
 import { eventToBandEvent, eventToSpotlightItem, isUsableEventImage } from './homeEventDisplay';
 import { isUpcomingMatch, parseMatchDateLabel } from './matchSchedule';
+import { formatTimeRange } from '@/lib/events/formatClockTime';
 import { interleaveSlides, resolveTenantHeroImageUrls, type TenantHeroSettings } from '@/lib/hero/tenantHeroSlides';
 import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
@@ -52,6 +53,16 @@ type SponsorCard = {
   detailsHref?: string;
   websiteHref?: string | null;
 };
+
+const HERO_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const HERO_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/** "Fri, Dec 25" from a stored YYYY-MM-DD (no timezone shift). */
+function heroDateLabel(iso?: string | null): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+  if (!m) return '';
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return `${HERO_DAYS[d.getUTCDay()]}, ${HERO_MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
 
 /** Hero slider rule (Gain, 2026-12-15): at most 3 upcoming matches, only those in the next 6 months. */
 const HERO_MAX_MATCHES = 3;
@@ -139,7 +150,21 @@ export default async function FcUnitedHomePage() {
         isUsableEventImage(imageUrl)
           ? [{
               date: event.startDate || '',
-              slide: { kind: 'image' as const, key: `event-${event.id ?? event.title}`, src: imageUrl, alt: event.title },
+              slide: {
+                kind: 'image' as const,
+                key: `event-${event.id ?? event.title}`,
+                src: imageUrl,
+                alt: event.title,
+                caption: {
+                  kicker: `Upcoming event · ${heroDateLabel(event.startDate)}`,
+                  title: event.title,
+                  meta: [formatTimeRange(event.startTime, event.endTime, event.timezone, event.startDate), event.location]
+                    .filter(Boolean)
+                    .join(' · '),
+                  href: event.id != null ? `/events/${event.id}` : '/events',
+                  cta: 'Event details',
+                },
+              },
             }]
           : [],
       )
@@ -167,6 +192,13 @@ export default async function FcUnitedHomePage() {
         awayName: m.awayName,
         date: m.date,
         league: m.league,
+        caption: {
+          kicker: m.league ? `Upcoming match · ${m.league}` : 'Upcoming match',
+          title: `${m.homeName} vs ${m.awayName}`,
+          meta: m.date,
+          href: '/matches',
+          cta: 'All fixtures',
+        },
       },
     }));
   const datedSlides = [...datedEventSlides, ...datedMatchSlides]
@@ -178,7 +210,18 @@ export default async function FcUnitedHomePage() {
   const tenantHeroSlides: HeroSlide[] = includeTenantImages
     ? tenantHeroUrls
         .filter((src) => !datedSlides.some((s) => s.kind === 'image' && s.src === src))
-        .map((src, i) => ({ kind: 'image' as const, key: `tenant-hero-${i}`, src, alt: 'Maryland Strikers Sports Club' }))
+        .map((src, i) => ({
+          kind: 'image' as const,
+          key: `tenant-hero-${i}`,
+          src,
+          alt: 'Maryland Strikers Sports Club',
+          caption: {
+            kicker: 'Maryland Strikers Sports Club',
+            title: 'Community football in Germantown, Maryland',
+            href: '/about',
+            cta: 'About the club',
+          },
+        }))
     : [];
   const heroSlides: HeroSlide[] = interleaveSlides(datedSlides, tenantHeroSlides);
 
@@ -228,12 +271,13 @@ export default async function FcUnitedHomePage() {
                   </h1>
                   <div className="mt-4 flex w-full max-w-[240px] items-center gap-3">
                     <span className="h-px flex-1 bg-pitch-chalk/15" aria-hidden />
-                    <span className="text-xs font-medium tracking-[0.12em] text-pitch-stone">mdstrikers.com</span>
+                    <span className="md-hero-logo__est text-xs font-semibold uppercase tracking-[0.2em]">Est. 2009</span>
                     <span className="h-px flex-1 bg-pitch-chalk/15" aria-hidden />
                   </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-pitch-lime">
+                  <p className="md-hero-logo__tag mt-4 text-xs font-semibold uppercase tracking-[0.24em]">
                     Maryland Strikers Sports Club
                   </p>
+                  <p className="md-hero-logo__place mt-2 text-sm">Germantown, Maryland</p>
                 </div>
 
                 <Link href="/events" className={cn(pitchButton.primary, 'md-hero-cta group w-full py-4')}>
@@ -244,15 +288,7 @@ export default async function FcUnitedHomePage() {
 
               {/* Right: upcoming event slider + caption band */}
               <div className="md-hero-slider flex min-h-0 flex-col overflow-hidden rounded-3xl">
-                <div className="relative flex aspect-[4/3] flex-col sm:aspect-[16/10]">
-                  <HeroSlider slides={heroSlides} />
-                </div>
-                <div className="border-t border-pitch-chalk/10 px-6 py-4 md:px-8">
-                  <p className="text-sm font-medium text-pitch-stone">www.mdstrikers.com</p>
-                  <p className="mt-1 text-base font-extrabold uppercase tracking-[0.08em] text-pitch-chalk md:text-lg">
-                    Maryland Strikers Sports Club
-                  </p>
-                </div>
+                <HeroSlider slides={heroSlides} />
               </div>
             </div>
           </PitchShell>
