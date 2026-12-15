@@ -563,7 +563,7 @@ export function FcUnitedEventsCatalogClient({
                 const inProgress =
                   isEventInProgress(event) && !!startDay && !!endDay && endDay !== startDay;
                 const parts = dateParts(inProgress ? event.endDate || event.startDate : event.startDate);
-                const timeLabel = formatTimeRange(event.startTime, event.endTime);
+                const timeLabel = formatTimeRange(event.startTime, event.endTime, event.timezone, event.startDate);
                 const dateWhen = parts?.when
                   ? inProgress
                     ? `Through ${parts.when}`
