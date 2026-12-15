@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import type { LastMatchCard } from './ApiServerActions';
 import { effectiveMatchKind, isUpcomingMatch, localIsoToday, parseMatchDateLabel } from './matchSchedule';
 import { PitchShell, pitchFocus } from './pitchUi';
+import { formatKickoff } from '@/lib/events/formatClockTime';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -85,6 +86,7 @@ export function NextMatchPanel({ matches }: { matches: LastMatchCard[] }) {
   const isUpcoming = isUpcomingMatch(match);
   const parts = dateParts(match.date);
   const countdown = isUpcoming ? countdownLabel(match.date) : null;
+  const kickoff = isUpcoming ? formatKickoff(match.kickoffTime, match.timeZone, parseMatchDateLabel(match.date)) : '';
   const sideList = isUpcoming ? upcomingAll.slice(1, 3) : pastAll.slice(1, 3);
   const sideTitle = isUpcoming ? 'Also coming up' : 'Earlier results';
   const latestResult = isUpcoming ? pastAll[0] : undefined;
@@ -117,6 +119,11 @@ export function NextMatchPanel({ matches }: { matches: LastMatchCard[] }) {
               ) : (
                 <p className="md-fx-month">{match.date}</p>
               )}
+              {kickoff ? (
+                <p className="md-fx-kickoff">
+                  Kickoff <span>{kickoff}</span>
+                </p>
+              ) : null}
               <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
                 {countdown ? <span className="md-fx-chip md-fx-chip--gold">{countdown}</span> : null}
                 {!isUpcoming ? <span className="md-fx-chip">Full time</span> : null}

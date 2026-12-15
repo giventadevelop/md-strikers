@@ -49,3 +49,19 @@ export function formatTimeRange(
   const zone = timeZoneAbbreviation(timeZone, isoDate);
   return zone ? `${range} ${zone}` : range;
 }
+
+/**
+ * Match kickoff, e.g. "7:30 PM EST": the stored time (local to the match's IANA zone)
+ * plus the zone's short name on the match date, so EST/EDT is right. Empty when no time.
+ */
+export function formatKickoff(
+  time?: string | null,
+  timeZone?: string | null,
+  isoDate?: string | null,
+  fallbackZone = 'America/New_York',
+): string {
+  const clock = formatClockTime(time);
+  if (!clock) return '';
+  const zone = timeZoneAbbreviation(timeZone || fallbackZone, isoDate);
+  return zone ? `${clock} ${zone}` : clock;
+}

@@ -242,6 +242,8 @@ export function toLastMatchCard(m: SfLastMatch): SfLastMatchCard | null {
     homeName,
     awayName,
     matchKind: (m.matchKind || 'PAST').toUpperCase() === 'UPCOMING' ? 'UPCOMING' : 'PAST',
+    kickoffTime: m.kickoffTime?.trim() || null,
+    timeZone: m.timeZone?.trim() || null,
   };
 }
 

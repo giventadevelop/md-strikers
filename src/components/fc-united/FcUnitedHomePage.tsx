@@ -28,7 +28,7 @@ import { OnSaleBand } from './OnSaleBand';
 import { pickOnSaleEvent, type BandEvent } from './onSaleEvent';
 import { eventToBandEvent, eventToSpotlightItem, isUsableEventImage } from './homeEventDisplay';
 import { isUpcomingMatch, parseMatchDateLabel } from './matchSchedule';
-import { formatClockTime, formatTimeRange, timeZoneAbbreviation } from '@/lib/events/formatClockTime';
+import { formatKickoff, formatTimeRange } from '@/lib/events/formatClockTime';
 import { interleaveSlides, resolveTenantHeroImageUrls, type TenantHeroSettings } from '@/lib/hero/tenantHeroSlides';
 import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
@@ -75,18 +75,6 @@ function heroCountdown(iso: string): string {
   if (days === 0) return 'Today';
   if (days === 1) return 'Tomorrow';
   return `In ${days} days`;
-}
-
-/**
- * "7:30 PM EST" when a match card carries a kickoff time. Match cards have no time
- * fields yet; this lights up once the backend sends kickoffTime + timeZone (IANA).
- */
-function heroKickoff(match: object, iso: string): string {
-  const m = match as { kickoffTime?: string | null; timeZone?: string | null };
-  const time = formatClockTime(m.kickoffTime);
-  if (!time) return '';
-  const zone = timeZoneAbbreviation(m.timeZone || 'America/New_York', iso);
-  return zone ? `${time} ${zone}` : time;
 }
 
 /** Hero slider rule (Gain, 2026-12-15): at most 3 upcoming matches, only those in the next 6 months. */
@@ -218,12 +206,12 @@ export default async function FcUnitedHomePage() {
         date: m.date,
         league: m.league,
         dayLabel: heroDateLabel(iso as string).replace(', ', ' · '),
-        kickoff: heroKickoff(m, iso as string) || undefined,
+        kickoff: formatKickoff(m.kickoffTime, m.timeZone, iso as string) || undefined,
         countdown: heroCountdown(iso as string) || undefined,
         caption: {
           kicker: m.league ? `Upcoming match · ${m.league}` : 'Upcoming match',
           title: `${m.homeName} vs ${m.awayName}`,
-          meta: [m.date, heroKickoff(m, iso as string)].filter(Boolean).join(' · '),
+          meta: [m.date, formatKickoff(m.kickoffTime, m.timeZone, iso as string)].filter(Boolean).join(' · '),
           href: '/matches',
           cta: 'All fixtures',
         },
