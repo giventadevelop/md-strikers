@@ -9,6 +9,7 @@
  */
 import { eventListFilters, todayInTimezone } from '@adwiise/site-features/events';
 import React, { useEffect, useRef, useState } from 'react';
+import { formatTimeRange } from '@/lib/events/formatClockTime';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { EventDetailsDTO } from '@/types';
@@ -562,7 +563,7 @@ export function FcUnitedEventsCatalogClient({
                 const inProgress =
                   isEventInProgress(event) && !!startDay && !!endDay && endDay !== startDay;
                 const parts = dateParts(inProgress ? event.endDate || event.startDate : event.startDate);
-                const timeLabel = [event.startTime, event.endTime].filter(Boolean).join(' — ');
+                const timeLabel = formatTimeRange(event.startTime, event.endTime);
                 const dateWhen = parts?.when
                   ? inProgress
                     ? `Through ${parts.when}`

@@ -3,6 +3,7 @@ import { resolveRegisterTarget } from '@/lib/eventcube/utils';
 import { eventAdmissionLabel, isUpcomingEventStartDate } from '@/lib/homepage/homepageEventBands';
 import type { SpotlightItem } from './EventSpotlightSection';
 import type { BandEvent } from './onSaleEvent';
+import { formatTimeRange } from '@/lib/events/formatClockTime';
 
 /** Legacy stock hero used only when no real event media exists — do not publish on public cards. */
 export const DEFAULT_EVENT_IMAGE = '/images/default_placeholder_hero_image.jpeg';
@@ -32,8 +33,7 @@ export function formatEventDate(dateString?: string, timezone?: string): string 
 }
 
 function formatEventTime(startTime?: string, endTime?: string): string {
-  if (startTime && endTime) return `${startTime} — ${endTime}`;
-  return startTime || endTime || '';
+  return formatTimeRange(startTime, endTime);
 }
 
 export function eventHref(event: EventDetailsDTO): string {
