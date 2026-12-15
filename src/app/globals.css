@@ -10030,3 +10030,9 @@ button.md-lg-row[data-on='true']:hover { background: #dcebfb; box-shadow: inset 
   letter-spacing: 0.1em;
   color: #ffffff;
 }
+
+/* Fewer events than a full row (1-2 cards): centre them instead of hugging the left edge. */
+.md-organic .md-event-news:not(.is-featured) {
+  margin-inline: auto;
+  justify-content: center;
+}

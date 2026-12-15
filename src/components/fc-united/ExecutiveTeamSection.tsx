@@ -92,7 +92,10 @@ export function ExecutiveTeamSection({
   const [page, setPage] = useState(0);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
-  const loop = !paginate && members.length >= 2;
+  const holdUntilRef = useRef(0);
+  // Loop only when there are more members than fit in one view (3 on desktop); a small team
+  // sits centred and grows outwards instead of repeating the same faces.
+  const loop = !paginate && members.length > 3;
 
   const slides =
     members.length === 0
@@ -104,16 +107,18 @@ export function ExecutiveTeamSection({
   const scrollStep = useCallback((dir: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
+    // A manual step holds autoplay for a moment so the two never collide mid-glide.
+    holdUntilRef.current = Date.now() + 5000;
     stepLoop(el, dir, members.length);
   }, [members.length]);
 
   useEffect(() => {
     if (!loop) return;
     const timer = window.setInterval(() => {
-      if (pausedRef.current) return;
+      if (pausedRef.current || Date.now() < holdUntilRef.current) return;
       const el = scrollerRef.current;
       if (!el) return;
-      stepLoop(el, 1, members.length);
+      stepLoop(el, 1, members.length, { auto: true });
     }, 3000);
     return () => window.clearInterval(timer);
   }, [loop, members.length]);
@@ -139,14 +144,14 @@ export function ExecutiveTeamSection({
         />
 
         {paginate ? (
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-wrap justify-center gap-8">
           {visible.map((m) => {
             const name = memberName(m);
             const { role, blurb } = memberCopy(m);
             return (
               <article
                 key={m.id ?? name}
-                className="md-live-card group rounded-2xl bg-pitch-card/60 p-3"
+                className="md-live-card group w-full rounded-2xl bg-pitch-card/60 p-3 sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-pitch-charcoal/[0.06]">
                   {m.profileImageUrl ? (
@@ -202,7 +207,10 @@ export function ExecutiveTeamSection({
             ) : null}
             <div
               ref={scrollerRef}
-              className="md-players-track pointer-events-auto flex gap-4 overflow-x-hidden pb-6"
+              className={cn(
+                'md-players-track pointer-events-auto flex gap-4 pb-6',
+                loop ? 'overflow-x-hidden' : 'flex-wrap justify-center',
+              )}
               onPointerEnter={() => {
                 pausedRef.current = true;
               }}
