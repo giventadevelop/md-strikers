@@ -22,6 +22,8 @@ export type HeroSlide =
       league: string;
       /** "Sat · Dec 19". */
       dayLabel?: string;
+      /** Big matchday block: "Sat" / "19" / "Dec". */
+      dateParts?: { weekday: string; day: string; month: string };
       /** "7:30 PM EST" when the match has a kickoff time. */
       kickoff?: string;
       /** "In 4 days". */
@@ -126,12 +128,18 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
               <div className="md-hm-grid">
                 <MatchSide logo={slide.home} name={slide.homeName} side="Home" />
                 <div className="md-hm-centre">
-                  <span className="md-hm-vs">VS</span>
-                  {slide.dayLabel ? (
-                    <div className="md-hm-when">
-                      <span className="md-hm-when__day">{slide.dayLabel}</span>
-                      {slide.kickoff ? <span className="md-hm-when__time">{slide.kickoff}</span> : null}
+                  {slide.dateParts ? (
+                    <div className="md-hm-date" aria-label={slide.dayLabel}>
+                      <span className="md-hm-date__wk">{slide.dateParts.weekday}</span>
+                      <span className="md-hm-date__day">{slide.dateParts.day}</span>
+                      <span className="md-hm-date__mon">{slide.dateParts.month}</span>
                     </div>
+                  ) : null}
+                  <span className="md-hm-vs">VS</span>
+                  {slide.kickoff ? (
+                    <span className="md-hm-kick">
+                      Kickoff <strong>{slide.kickoff}</strong>
+                    </span>
                   ) : null}
                 </div>
                 <MatchSide logo={slide.away} name={slide.awayName} side="Away" />

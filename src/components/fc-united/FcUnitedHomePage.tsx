@@ -77,6 +77,14 @@ function heroCountdown(iso: string): string {
   return `In ${days} days`;
 }
 
+/** { weekday: "Sat", day: "19", month: "Dec" } from YYYY-MM-DD (no timezone shift). */
+function heroDateParts(iso: string): { weekday: string; day: string; month: string } | undefined {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return undefined;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return { weekday: HERO_DAYS[d.getUTCDay()], day: String(d.getUTCDate()), month: HERO_MONTHS[d.getUTCMonth()] };
+}
+
 /** Hero slider rule (Gain, 2026-12-15): at most 3 upcoming matches, only those in the next 6 months. */
 const HERO_MAX_MATCHES = 3;
 const HERO_MATCH_WINDOW_MONTHS = 6;
@@ -136,9 +144,9 @@ export default async function FcUnitedHomePage() {
   ];
   const onSaleEvent = pickOnSaleEvent(bandEvents);
   const hasOnSaleBand = onSaleEvent !== null;
-  const eventsAfterFirst = hasOnSaleBand
-    ? listEvents.filter((event) => event.key !== onSaleEvent.key)
-    : listEvents.slice(1);
+  // Gain (2026-12-15): every upcoming event is a card in the carousel, including the one
+  // featured in the "On sale now" band above it (it used to be left out).
+  const carouselEvents = listEvents;
 
   const sponsorCards: SponsorCard[] = sponsorsFromDb.slice(0, HOMEPAGE_SPONSOR_LIMIT).map((sp) => ({
     key: `sponsor-${sp.id ?? sp.name}`,
@@ -206,6 +214,7 @@ export default async function FcUnitedHomePage() {
         date: m.date,
         league: m.league,
         dayLabel: heroDateLabel(iso as string).replace(', ', ' · '),
+        dateParts: heroDateParts(iso as string),
         kickoff: formatKickoff(m.kickoffTime, m.timeZone, iso as string) || undefined,
         countdown: heroCountdown(iso as string) || undefined,
         caption: {
@@ -332,7 +341,7 @@ export default async function FcUnitedHomePage() {
 
               {showEventsSection && listEvents.length > 0 && (
                 <EventNewsCarousel
-                  events={eventsAfterFirst.map((event) => ({
+                  events={carouselEvents.map((event) => ({
                     key: event.key,
                     title: event.title,
                     src: event.src,

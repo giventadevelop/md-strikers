@@ -9805,10 +9805,11 @@ button.md-lg-row[data-on='true']:hover { background: #dcebfb; box-shadow: inset 
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.72rem;
+  font-family: var(--font-md-display), 'Barlow Condensed', Arial, sans-serif;
+  font-size: clamp(0.85rem, 1.9cqi, 1.15rem);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.32em;
   color: var(--md-gold, #ffc857);
 }
 .md-organic .md-hm-league {
@@ -9816,7 +9817,7 @@ button.md-lg-row[data-on='true']:hover { background: #dcebfb; box-shadow: inset 
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(7, 27, 56, 0.55);
   padding: 0.28rem 0.8rem;
-  font-size: 0.72rem;
+  font-size: clamp(0.72rem, 1.5cqi, 0.9rem);
   font-weight: 700;
   color: #e8eef8;
   backdrop-filter: blur(6px);
@@ -9834,7 +9835,7 @@ button.md-lg-row[data-on='true']:hover { background: #dcebfb; box-shadow: inset 
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(4.75rem, 22cqi, 14.5rem);
+  width: clamp(4.75rem, 21cqi, 14rem);
   aspect-ratio: 1;
   border-radius: 999px;
   background:
@@ -9858,7 +9859,7 @@ button.md-lg-row[data-on='true']:hover { background: #dcebfb; box-shadow: inset 
   margin-top: 0.6rem;
   max-width: 100%;
   font-family: var(--font-md-display), 'Barlow Condensed', Arial, sans-serif;
-  font-size: clamp(0.95rem, 3.4cqi, 2.1rem);
+  font-size: clamp(1.05rem, 4.4cqi, 2.9rem);
   font-weight: 800;
   line-height: 1.05;
   text-transform: uppercase;
@@ -9937,3 +9938,42 @@ button.md-lg-row[data-on='true']:hover { background: #dcebfb; box-shadow: inset 
   color: rgba(232, 238, 248, 0.65);
 }
 .md-organic .md-fx-kickoff span { margin-left: 0.35rem; letter-spacing: 0.06em; color: var(--md-gold, #ffc857); font-size: 0.95rem; }
+
+/* Matchday date block (big day number) + kickoff line in the centre column. */
+.md-organic .md-hm-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.9;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 200, 87, 0.45);
+  background: linear-gradient(180deg, rgba(12, 42, 85, 0.85), rgba(5, 20, 43, 0.92));
+  padding: clamp(0.4rem, 1.2cqi, 0.75rem) clamp(0.8rem, 2.4cqi, 1.4rem);
+  box-shadow: 0 0 30px rgba(255, 200, 87, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  font-family: var(--font-md-display), 'Barlow Condensed', Arial, sans-serif;
+  text-transform: uppercase;
+}
+.md-organic .md-hm-date__wk { font-size: clamp(0.7rem, 1.6cqi, 1rem); font-weight: 800; letter-spacing: 0.28em; color: var(--md-gold, #ffc857); }
+.md-organic .md-hm-date__day { font-size: clamp(2.2rem, 7.5cqi, 4.75rem); font-weight: 900; color: #ffffff; text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55); }
+.md-organic .md-hm-date__mon { font-size: clamp(0.85rem, 2.2cqi, 1.4rem); font-weight: 800; letter-spacing: 0.22em; color: #e8eef8; }
+.md-organic .md-hm-kick {
+  white-space: nowrap;
+  font-size: clamp(0.62rem, 1.3cqi, 0.8rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(232, 238, 248, 0.7);
+}
+.md-organic .md-hm-kick strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-md-display), 'Barlow Condensed', Arial, sans-serif;
+  font-size: clamp(0.95rem, 2.4cqi, 1.5rem);
+  letter-spacing: 0.06em;
+  color: var(--md-gold, #ffc857);
+}
+@media (max-width: 639px) {
+  .md-organic .md-hm-date__wk, .md-organic .md-hm-kick { display: none; }
+  .md-organic .md-hm-date { padding: 0.3rem 0.6rem; }
+  .md-organic .md-hm-centre { gap: 0.4rem; }
+}
