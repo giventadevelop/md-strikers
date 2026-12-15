@@ -92,6 +92,7 @@ export function ExecutiveTeamSection({
   const [page, setPage] = useState(0);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
+  const holdUntilRef = useRef(0);
   const loop = !paginate && members.length >= 2;
 
   const slides =
@@ -104,16 +105,18 @@ export function ExecutiveTeamSection({
   const scrollStep = useCallback((dir: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
+    // A manual step holds autoplay for a moment so the two never collide mid-glide.
+    holdUntilRef.current = Date.now() + 5000;
     stepLoop(el, dir, members.length);
   }, [members.length]);
 
   useEffect(() => {
     if (!loop) return;
     const timer = window.setInterval(() => {
-      if (pausedRef.current) return;
+      if (pausedRef.current || Date.now() < holdUntilRef.current) return;
       const el = scrollerRef.current;
       if (!el) return;
-      stepLoop(el, 1, members.length);
+      stepLoop(el, 1, members.length, { auto: true });
     }, 3000);
     return () => window.clearInterval(timer);
   }, [loop, members.length]);

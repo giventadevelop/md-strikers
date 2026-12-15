@@ -58,26 +58,31 @@ function MatchSide({ logo, name, side }: { logo: string; name: string; side: 'Ho
 const controlClass =
   'md-hero-control flex h-11 w-11 items-center justify-center rounded-full border border-pitch-chalk/20 text-pitch-chalk backdrop-blur transition-colors duration-300 hover:border-pitch-lime hover:text-pitch-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pitch-lime motion-reduce:transition-none';
 
+/** Controls show on hover or keyboard focus; always visible on touch screens (no hover there). */
+const hoverReveal =
+  'opacity-0 transition-opacity duration-300 group-hover/hero:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100';
+
 export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) {
   const slides = upcomingSlides.length > 0 ? upcomingSlides : [FALLBACK_SLIDE];
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const count = slides.length;
 
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
 
   // Timeout keyed on index so a manual arrow/dot click also gets a full interval; wraps to loop.
   useEffect(() => {
-    if (count < 2) return;
+    if (count < 2 || paused) return;
     const id = window.setTimeout(() => setIndex((i) => (i + 1) % count), AUTOPLAY_MS);
     return () => window.clearTimeout(id);
-  }, [count, index]);
+  }, [count, index, paused]);
 
   const caption = slides[index]?.caption;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
     <div
-      className="relative aspect-[4/3] grow overflow-hidden sm:aspect-[16/10]"
+      className="group/hero relative aspect-[4/3] grow overflow-hidden sm:aspect-[16/10]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Upcoming events and matches"
@@ -156,7 +161,7 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
           <button
             type="button"
             onClick={() => go(index - 1)}
-            className={cn(controlClass, 'absolute left-4 top-1/2 z-10 -translate-y-1/2')}
+            className={cn(controlClass, hoverReveal, 'absolute left-4 top-1/2 z-10 -translate-y-1/2')}
             aria-label="Previous slide"
             title="Previous slide"
           >
@@ -167,13 +172,32 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
           <button
             type="button"
             onClick={() => go(index + 1)}
-            className={cn(controlClass, 'absolute right-4 top-1/2 z-10 -translate-y-1/2')}
+            className={cn(controlClass, hoverReveal, 'absolute right-4 top-1/2 z-10 -translate-y-1/2')}
             aria-label="Next slide"
             title="Next slide"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className={cn(controlClass, hoverReveal, 'absolute right-4 top-4 z-10', paused && 'opacity-100')}
+            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+            aria-pressed={paused}
+            title={paused ? 'Play slideshow' : 'Pause slideshow'}
+          >
+            {paused ? (
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M8 5.5v13a1 1 0 001.5.86l10.4-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z" />
+              </svg>
+            ) : (
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
+                <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
+              </svg>
+            )}
           </button>
 
         </>

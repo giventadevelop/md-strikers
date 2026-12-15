@@ -26,6 +26,7 @@ function statColumns(m: TeamMemberImageTitle): StatCol[] {
 export function TeamMembersDbSection({ members }: Props) {
   const scrollerRef = useRef<ElementRef<'div'>>(null);
   const pausedRef = useRef(false);
+  const holdUntilRef = useRef(0);
 
   const slides =
     members.length === 0
@@ -37,16 +38,18 @@ export function TeamMembersDbSection({ members }: Props) {
   const scrollStep = useCallback((dir: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
+    // A manual step holds autoplay for a moment so the two never collide mid-glide.
+    holdUntilRef.current = Date.now() + 5000;
     stepLoop(el, dir, members.length);
   }, [members.length]);
 
   useEffect(() => {
     if (members.length < 2) return;
     const timer = window.setInterval(() => {
-      if (pausedRef.current) return;
+      if (pausedRef.current || Date.now() < holdUntilRef.current) return;
       const el = scrollerRef.current;
       if (!el) return;
-      stepLoop(el, 1, members.length);
+      stepLoop(el, 1, members.length, { auto: true });
     }, 3000);
     return () => window.clearInterval(timer);
   }, [members.length]);
