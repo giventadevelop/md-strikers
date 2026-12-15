@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { GalleryEventCard } from './components/GalleryEventCard';
 import { GalleryAlbumCard } from './components/GalleryAlbumCard';
 import { GalleryTabs } from './components/GalleryTabs';
@@ -13,19 +13,27 @@ const ITEMS_PER_PAGE = 20;
 
 type TabType = 'albums' | 'events';
 
-export function GalleryContent() {
+type AlbumsPage = {
+  albumsWithMedia: GalleryAlbumWithMedia[];
+  totalAlbums: number;
+  currentPage: number;
+  totalPages: number;
+};
+
+/**
+ * `initialAlbums` is the first albums page loaded on the server, so the first HTML
+ * already lists the albums (crawlers do not wait for the browser fetch).
+ */
+export function GalleryContent({ initialAlbums = null }: { initialAlbums?: AlbumsPage | null } = {}) {
+  const seeded = initialAlbums && initialAlbums.totalAlbums > 0 ? initialAlbums : null;
+  const skipFirstAlbumsFetch = useRef(Boolean(seeded));
   const [activeTab, setActiveTab] = useState<TabType>('albums');
   const [galleryData, setGalleryData] = useState<GalleryPageData | null>(null);
-  const [albumsData, setAlbumsData] = useState<{
-    albumsWithMedia: GalleryAlbumWithMedia[];
-    totalAlbums: number;
-    currentPage: number;
-    totalPages: number;
-  } | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [initialLoad, setInitialLoad] = useState(true);
+  const [albumsData, setAlbumsData] = useState<AlbumsPage | null>(seeded);
+  const [loading, setLoading] = useState(!seeded);
+  const [initialLoad, setInitialLoad] = useState(!seeded);
   const [currentPage, setCurrentPage] = useState(0);
-  const [albumsCount, setAlbumsCount] = useState(0);
+  const [albumsCount, setAlbumsCount] = useState(seeded?.totalAlbums ?? 0);
   const [eventsCount, setEventsCount] = useState(0);
   const [searchFilters, setSearchFilters] = useState({
     searchTerm: '',
@@ -38,6 +46,13 @@ export function GalleryContent() {
 
   // Initial load: Fetch counts to determine default tab and load initial data
   useEffect(() => {
+    if (seeded) {
+      // Albums came from the server; only the events tab count is still needed.
+      fetchEventsForGallery(0, 1, '', undefined, undefined)
+        .then((result) => setEventsCount(result.totalEvents))
+        .catch(() => {});
+      return;
+    }
     const determineDefaultTabAndLoad = async () => {
       setLoading(true);
       try {
@@ -101,6 +116,10 @@ export function GalleryContent() {
   // Load albums data when tab changes or filters change
   useEffect(() => {
     if (activeTab === 'albums' && !initialLoad) {
+      if (skipFirstAlbumsFetch.current) {
+        skipFirstAlbumsFetch.current = false;
+        return;
+      }
       const loadAlbumsData = async () => {
         setLoading(true);
         try {

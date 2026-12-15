@@ -9,6 +9,8 @@ import '@/styles/site-features-theme.css';
 export const metadata: Metadata = {
   title: 'Focus Groups',
   description: 'Maryland Strikers focus groups and their upcoming activities.',
+  // Not in the club menu; keep it out of search until the club publishes groups.
+  robots: { index: false, follow: true },
 };
 
 export const dynamic = 'force-dynamic';

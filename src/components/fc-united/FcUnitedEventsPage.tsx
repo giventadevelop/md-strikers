@@ -8,7 +8,12 @@ import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
 export default function FcUnitedEventsPage({
   initialEvents,
   initialTotal,
-}: EventsCatalogPage) {
+  initialShowPast = false,
+}: {
+  initialEvents: EventsCatalogPage['events'];
+  initialTotal: number;
+  initialShowPast?: boolean;
+}) {
   return (
     <div className={fcPublicShell}>
       <FcUnitedHeader active="events" />
@@ -21,7 +26,7 @@ export default function FcUnitedEventsPage({
             <p>Tickets, registration and the whole schedule in one place.</p>
           </div>
         </div>
-        <FcUnitedEventsCatalogClient initialEvents={initialEvents} initialTotal={initialTotal} />
+        <FcUnitedEventsCatalogClient initialEvents={initialEvents} initialTotal={initialTotal} initialShowPast={initialShowPast} />
       </main>
       <FcUnitedFooter />
     </div>

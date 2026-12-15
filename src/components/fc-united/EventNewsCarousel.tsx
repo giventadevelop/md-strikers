@@ -31,11 +31,20 @@ function EventCard({ event }: { event: EventNewsCard }) {
       <Link href={event.href} className={cn('md-event-news-card__main', pitchFocus)}>
         {event.src ? (
           <span className="md-event-news-card__media">
+            {/* Blurred copy fills the frame; the flyer itself is shown whole (never cropped). */}
+            <Image
+              src={event.src}
+              alt=""
+              aria-hidden
+              fill
+              className="md-event-news-card__backdrop"
+              sizes="10vw"
+            />
             <Image
               src={event.src}
               alt=""
               fill
-              className="object-cover"
+              className="md-event-news-card__img"
               sizes="(max-width:767px) 100vw, (max-width:1023px) 46vw, 34vw"
             />
           </span>

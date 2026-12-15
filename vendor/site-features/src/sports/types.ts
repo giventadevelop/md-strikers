@@ -166,6 +166,10 @@ export interface SfLastMatch {
   matchKind?: 'PAST' | 'UPCOMING' | string;
   priorityOrder?: number;
   isActive?: boolean;
+  /** Kickoff "19:30:00", local to timeZone. Null when only the date is known. */
+  kickoffTime?: string | null;
+  /** IANA zone of the kickoff, e.g. America/New_York. */
+  timeZone?: string | null;
 }
 
 /** tenant_tournaments row. */
@@ -340,6 +344,10 @@ export interface SfLastMatchCard {
   homeName: string;
   awayName: string;
   matchKind: 'PAST' | 'UPCOMING';
+  /** Kickoff "19:30:00" (local to timeZone), or null. */
+  kickoffTime: string | null;
+  /** IANA zone of the kickoff, or null. */
+  timeZone: string | null;
 }
 
 export interface SfLeagueTable {

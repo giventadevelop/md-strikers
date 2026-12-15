@@ -3,6 +3,7 @@ import { resolveRegisterTarget } from '@/lib/eventcube/utils';
 import { eventAdmissionLabel, isUpcomingEventStartDate } from '@/lib/homepage/homepageEventBands';
 import type { SpotlightItem } from './EventSpotlightSection';
 import type { BandEvent } from './onSaleEvent';
+import { formatTimeRange } from '@/lib/events/formatClockTime';
 
 /** Legacy stock hero used only when no real event media exists — do not publish on public cards. */
 export const DEFAULT_EVENT_IMAGE = '/images/default_placeholder_hero_image.jpeg';
@@ -31,9 +32,8 @@ export function formatEventDate(dateString?: string, timezone?: string): string 
   }
 }
 
-function formatEventTime(startTime?: string, endTime?: string): string {
-  if (startTime && endTime) return `${startTime} — ${endTime}`;
-  return startTime || endTime || '';
+function formatEventTime(startTime?: string, endTime?: string, timezone?: string, startDate?: string): string {
+  return formatTimeRange(startTime, endTime, timezone, startDate);
 }
 
 export function eventHref(event: EventDetailsDTO): string {
@@ -57,7 +57,7 @@ function primaryAction(event: EventDetailsDTO): SpotlightItem['primary'] {
 export function eventToSpotlightItem({ event, imageUrl }: EventWithImage, label: string): SpotlightItem {
   const details = [
     { label: 'Date', value: formatEventDate(event.startDate, event.timezone) },
-    { label: 'Time', value: formatEventTime(event.startTime, event.endTime) },
+    { label: 'Time', value: formatEventTime(event.startTime, event.endTime, event.timezone, event.startDate) },
     { label: 'Venue', value: event.location?.trim() || '' },
     {
       label: 'Admission',
@@ -84,7 +84,7 @@ export function eventToBandEvent({ event, imageUrl }: EventWithImage, isFeatured
     title: event.title,
     src: isUsableEventImage(imageUrl) ? imageUrl : null,
     startDate: event.startDate,
-    dateTime: [formatEventDate(event.startDate, event.timezone), formatEventTime(event.startTime, event.endTime)]
+    dateTime: [formatEventDate(event.startDate, event.timezone), formatEventTime(event.startTime, event.endTime, event.timezone, event.startDate)]
       .filter(Boolean)
       .join(' · '),
     venue: event.location?.trim() || '',

@@ -8,10 +8,10 @@ import { SportBackgroundIcons } from './SportBackgroundIcons';
 import GoogleAdSenseRegion from '@/components/ads/GoogleAdSenseRegion';
 import AdSenseConsentBanner from '@/components/ads/AdSenseConsentBanner';
 import { CopyFieldButton } from '@/components/CopyFieldButton';
+import { FcFooterQuickLinks } from './FcFooterQuickLinks';
 
 const FOOTER_CONTACT_EMAIL = 'mdstrikersinc@gmail.com';
-const FOOTER_ADDRESS_LINES =
-  'MD Strikers · Germantown Rd, Germantown, MD 20874, United States · Washington D.C., DC, United States, 20874';
+const FOOTER_ADDRESS_LINES = 'MD Strikers · 13881 Hopkins Rd, Germantown, MD 20874, United States';
 
 const focusRing =
   'focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pitch-lime focus-visible:ring-offset-2 focus-visible:ring-offset-pitch-charcoal';
@@ -34,10 +34,10 @@ const quickLinks = [
   { href: '/contacts', label: 'Contact' },
 ];
 
+// Only pages that exist on this site (Membership and Volunteer pages were never built).
 const waysToHelp = [
   { href: '/sponsors', label: 'Corporate Sponsorship' },
-  { href: '/membership', label: 'Membership' },
-  { href: '/volunteer', label: 'Volunteer' },
+  { href: '/contacts', label: 'Get Involved' },
 ];
 
 const socialLinks: { href: string; label: string; icon: ReactNode }[] = [
@@ -139,8 +139,8 @@ export function FcUnitedFooter() {
                 </svg>
                 <p className="text-sm leading-relaxed min-w-0 flex-1">
                   <span className="block font-semibold text-pitch-chalk">MD Strikers</span>
-                  <span className="block">Germantown Rd, Germantown, MD 20874, United States</span>
-                  <span className="mt-1 block">Washington D.C., DC, United States, 20874</span>
+                  <span className="block">13881 Hopkins Rd</span>
+                  <span className="block">Germantown, MD 20874, United States</span>
                 </p>
                 <CopyFieldButton value={FOOTER_ADDRESS_LINES} label="address" />
               </div>
@@ -168,15 +168,7 @@ export function FcUnitedFooter() {
             <div className="min-w-0">
               <FooterHeading>Quick Links</FooterHeading>
               <nav aria-label="Footer quick links">
-                <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-                  {quickLinks.map((l) => (
-                    <li key={l.href} className="min-w-0">
-                      <Link href={l.href} className={linkClass}>
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <FcFooterQuickLinks links={quickLinks} className={linkClass} />
               </nav>
             </div>
             <div className="min-w-0">

@@ -3,9 +3,11 @@ import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
 import { FcUnitedTournamentsCatalogClient } from './FcUnitedTournamentsCatalogClient';
 import { PublicRibbonMedia } from '@/components/fc-united/PublicRibbonMedia';
+import { fetchPublishedTournaments } from '@/lib/tournaments/publicTournamentsServer';
 
 /** Sports-tenant tournament catalog in the Claude calendar layout. */
-export default function FcUnitedTournamentsPage() {
+export default async function FcUnitedTournamentsPage() {
+  const tournaments = await fetchPublishedTournaments().catch(() => undefined);
   return (
     <div className={fcPublicShell}>
       <FcUnitedHeader active="tournaments" />
@@ -18,7 +20,7 @@ export default function FcUnitedTournamentsPage() {
             <p>Every published tournament for this club, then the full tournament page.</p>
           </div>
         </div>
-        <FcUnitedTournamentsCatalogClient />
+        <FcUnitedTournamentsCatalogClient initialTournaments={tournaments} />
       </main>
       <FcUnitedFooter />
     </div>

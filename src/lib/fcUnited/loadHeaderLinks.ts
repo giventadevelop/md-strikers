@@ -62,16 +62,30 @@ export async function loadFcUnitedHeaderLinks(): Promise<FcNavItem[]> {
     const showLeagues = settings?.showHeaderLeagues === true;
     const showSportsTeam = settings?.showTeamMembersSectionInHomePage !== false;
 
-    const [featured, leagues, teams] = await Promise.all([
+    const [featured, leagues, teams, hasMatches] = await Promise.all([
       showTournaments ? loadFeatured(tenant) : Promise.resolve([] as FeaturedTournamentLink[]),
       showLeagues ? loadLeagues(tenant) : Promise.resolve([] as LeagueNavLink[]),
       showSportsTeam ? loadTeams(tenant) : Promise.resolve([] as TeamNavLink[]),
+      hasActiveMatches(tenant),
     ]);
+    // Matches has no Header Menu switch: show it only when the club has published fixtures or results.
+    visibility.matches = hasMatches;
 
     return buildFcUnitedNavLinks(featured, visibility, showTournaments, leagues, teams);
   } catch (error) {
     console.error('[loadFcUnitedHeaderLinks]', error);
     return buildFcUnitedNavLinks();
+  }
+}
+
+async function hasActiveMatches(tenant: string): Promise<boolean> {
+  try {
+    const data = await getJson(`/api/last-matches?tenantId.equals=${tenant}&isActive.equals=true&size=1`);
+    // Unknown response: keep the menu item rather than hide real fixtures.
+    if (data == null) return true;
+    return asListRows(data).length > 0;
+  } catch {
+    return true;
   }
 }
 

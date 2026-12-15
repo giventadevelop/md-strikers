@@ -5,6 +5,11 @@ import { fetchEventsCatalogPageServer } from '@/components/fc-united/ApiServerAc
 export const dynamic = 'force-dynamic';
 
 export default async function EventsPage() {
-  const { events, totalCount } = await fetchEventsCatalogPageServer();
-  return <FcUnitedEventsPage initialEvents={events} initialTotal={totalCount} />;
+  const upcoming = await fetchEventsCatalogPageServer();
+  if (upcoming.events.length > 0) {
+    return <FcUnitedEventsPage initialEvents={upcoming.events} initialTotal={upcoming.totalCount} />;
+  }
+  // Nothing upcoming: open on Past events so the first HTML still lists the club's events.
+  const past = await fetchEventsCatalogPageServer(true);
+  return <FcUnitedEventsPage initialEvents={past.events} initialTotal={past.totalCount} initialShowPast={past.events.length > 0} />;
 }
