@@ -119,11 +119,12 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
               <div className="md-hm-beam md-hm-beam--home" aria-hidden />
               <div className="md-hm-beam md-hm-beam--away" aria-hidden />
               <div className="md-hm-top">
-                <span className="md-hm-kicker">
-                  <span className="md-hero-kicker-mark" aria-hidden />
-                  Matchday
-                </span>
-                {slide.league ? <span className="md-hm-league">{slide.league}</span> : null}
+                <span className="md-hm-kicker">Matchday</span>
+                {slide.league ? (
+                  <span className="md-hm-league">
+                    <span>{slide.league}</span>
+                  </span>
+                ) : null}
               </div>
               <div className="md-hm-grid">
                 <MatchSide logo={slide.home} name={slide.homeName} side="Home" />
