@@ -27,7 +27,8 @@ import { EventNewsCarousel } from './EventNewsCarousel';
 import { OnSaleBand } from './OnSaleBand';
 import { pickOnSaleEvent, type BandEvent } from './onSaleEvent';
 import { eventToBandEvent, eventToSpotlightItem, isUsableEventImage } from './homeEventDisplay';
-import { isUpcomingMatch } from './matchSchedule';
+import { isUpcomingMatch, parseMatchDateLabel } from './matchSchedule';
+import { interleaveSlides, resolveTenantHeroImageUrls, type TenantHeroSettings } from '@/lib/hero/tenantHeroSlides';
 import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
 import { ViewAllSponsorsButton } from './ViewAllSponsorsButton';
@@ -77,6 +78,7 @@ export default async function FcUnitedHomePage() {
     fetchHomepageLeagueTablesServer(),
   ]);
 
+  const heroSettings = (tenantSettings ?? {}) as TenantHeroSettings;
   const showEventsSection = tenantSettings?.showEventsSectionInHomePage !== false;
   const showSportsTeamSection = tenantSettings?.showTeamMembersSectionInHomePage !== false;
   const showExecutiveTeamSection = tenantSettings?.showExecutiveCommitteeSectionInHomePage !== false;
@@ -120,24 +122,29 @@ export default async function FcUnitedHomePage() {
     websiteHref: sp.websiteHref,
   }));
 
-  // Hero slider: images of current events (featured first, one slide per distinct image), then current matches.
-  const heroEventSlides: HeroSlide[] = [
-    ...featuredFromDb
-      .filter((item) => !isPastHomepageEvent(item.event))
-      .map((item) => ({ event: item.event, imageUrl: getFeaturedEventImageUrl(item) })),
-    ...(eventList.isUpcoming ? eventList.items : []),
-  ]
-    .flatMap(({ event, imageUrl }) =>
-      isUsableEventImage(imageUrl)
-        ? [{ kind: 'image' as const, key: `event-${event.id ?? event.title}`, src: imageUrl, alt: event.title }]
-        : [],
-    )
-    .filter((slide, i, all) => all.findIndex((s) => s.src === slide.src) === i);
-  const heroSlides: HeroSlide[] = [
-    ...heroEventSlides,
-    ...lastMatches
-      .filter((m) => isUpcomingMatch(m))
-      .map((m) => ({
+  // Hero slider: upcoming events (featured + next events) and upcoming matches in date order,
+  // with the tenant's Homepage hero images (Tenant settings) spread between them.
+  const showEventHeroImages = heroSettings.displayEventHeroImages !== false;
+  const datedEventSlides: { date: string; slide: HeroSlide }[] = showEventHeroImages
+    ? [
+        ...featuredFromDb
+          .filter((item) => !isPastHomepageEvent(item.event))
+          .map((item) => ({ event: item.event, imageUrl: getFeaturedEventImageUrl(item) })),
+        ...(eventList.isUpcoming ? eventList.items : []),
+      ].flatMap(({ event, imageUrl }) =>
+        isUsableEventImage(imageUrl)
+          ? [{
+              date: event.startDate || '',
+              slide: { kind: 'image' as const, key: `event-${event.id ?? event.title}`, src: imageUrl, alt: event.title },
+            }]
+          : [],
+      )
+    : [];
+  const datedMatchSlides: { date: string; slide: HeroSlide }[] = lastMatches
+    .filter((m) => isUpcomingMatch(m))
+    .map((m) => ({
+      date: parseMatchDateLabel(m.date) || '9999-12-31',
+      slide: {
         kind: 'match' as const,
         key: `match-${m.id}`,
         home: m.home,
@@ -146,8 +153,20 @@ export default async function FcUnitedHomePage() {
         awayName: m.awayName,
         date: m.date,
         league: m.league,
-      })),
-  ];
+      },
+    }));
+  const datedSlides = [...datedEventSlides, ...datedMatchSlides]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((row) => row.slide)
+    .filter((slide, i, all) => slide.kind !== 'image' || all.findIndex((s) => s.kind === 'image' && s.src === slide.src) === i);
+  const tenantHeroUrls = resolveTenantHeroImageUrls(heroSettings);
+  const includeTenantImages = heroSettings.defaultHeroIncludeWithEvents !== false || datedSlides.length === 0;
+  const tenantHeroSlides: HeroSlide[] = includeTenantImages
+    ? tenantHeroUrls
+        .filter((src) => !datedSlides.some((s) => s.kind === 'image' && s.src === src))
+        .map((src, i) => ({ kind: 'image' as const, key: `tenant-hero-${i}`, src, alt: 'Maryland Strikers Sports Club' }))
+    : [];
+  const heroSlides: HeroSlide[] = interleaveSlides(datedSlides, tenantHeroSlides);
 
   const standings = buildStandings(lastMatches).slice(0, 8);
   const hasMatchPanel = lastMatches.length > 0;
