@@ -53,6 +53,10 @@ type SponsorCard = {
   websiteHref?: string | null;
 };
 
+/** Hero slider rule (Gain, 2026-12-15): at most 3 upcoming matches, only those in the next 6 months. */
+const HERO_MAX_MATCHES = 3;
+const HERO_MATCH_WINDOW_MONTHS = 6;
+
 export default async function FcUnitedHomePage() {
   const [
     teamMembersFromDb,
@@ -140,10 +144,20 @@ export default async function FcUnitedHomePage() {
           : [],
       )
     : [];
+  // At most HERO_MAX_MATCHES upcoming matches, soonest first, within the next HERO_MATCH_WINDOW_MONTHS.
+  const matchWindowEnd = (() => {
+    const d = new Date();
+    d.setMonth(d.getMonth() + HERO_MATCH_WINDOW_MONTHS);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  })();
   const datedMatchSlides: { date: string; slide: HeroSlide }[] = lastMatches
     .filter((m) => isUpcomingMatch(m))
-    .map((m) => ({
-      date: parseMatchDateLabel(m.date) || '9999-12-31',
+    .map((m) => ({ match: m, iso: parseMatchDateLabel(m.date) }))
+    .filter(({ iso }) => iso !== null && iso <= matchWindowEnd)
+    .sort((a, b) => (a.iso as string).localeCompare(b.iso as string))
+    .slice(0, HERO_MAX_MATCHES)
+    .map(({ match: m, iso }) => ({
+      date: iso as string,
       slide: {
         kind: 'match' as const,
         key: `match-${m.id}`,
