@@ -20,6 +20,12 @@ export type HeroSlide =
       awayName: string;
       date: string;
       league: string;
+      /** "Sat · Dec 19". */
+      dayLabel?: string;
+      /** "7:30 PM EST" when the match has a kickoff time. */
+      kickoff?: string;
+      /** "In 4 days". */
+      countdown?: string;
     };
 
 const AUTOPLAY_MS = 5000;
@@ -33,13 +39,16 @@ const FALLBACK_SLIDE: HeroSlide = {
   alt: 'Capital Cup 2026 — Maryland Strikers',
 };
 
-function MatchCrest({ logo, name }: { logo: string; name: string }) {
+function MatchSide({ logo, name, side }: { logo: string; name: string; side: 'Home' | 'Away' }) {
   return (
-    <div className="flex min-w-0 flex-col items-center gap-2 text-center sm:gap-3">
-      <div className="relative h-12 w-12 sm:h-24 sm:w-24 lg:h-32 lg:w-32">
-        <Image src={logo} alt={name ? `${name} crest` : ''} fill className="object-contain" sizes="128px" loading="eager" />
+    <div className={cn('md-hm-side', side === 'Home' ? 'md-hm-side--home' : 'md-hm-side--away')}>
+      <div className="md-hm-plate">
+        <div className="md-hm-crest">
+          <Image src={logo} alt={name ? `${name} crest` : ''} fill className="object-contain" sizes="(max-width: 640px) 96px, 220px" loading="eager" />
+        </div>
       </div>
-      {name && <p className="text-xs font-bold leading-snug text-pitch-chalk sm:text-base lg:text-lg">{name}</p>}
+      {name ? <p className="md-hm-name">{name}</p> : null}
+      <p className="md-hm-sidelabel">{side}</p>
     </div>
   );
 }
@@ -104,20 +113,30 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
               />
             </>
           ) : (
-            <div className="md-hero-match flex h-full w-full flex-col items-center justify-center px-14 pb-14 pt-4 text-center sm:px-16 sm:pb-16 sm:pt-8">
-              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-pitch-lime">
-                <span className="md-hero-kicker-mark" aria-hidden />
-                Upcoming match
-              </p>
-              <div className="mt-3 grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center gap-3 sm:mt-6 sm:gap-6">
-                <MatchCrest logo={slide.home} name={slide.homeName} />
-                <span className="md-hero-vs text-xl font-extrabold tracking-[-0.02em] text-pitch-chalk sm:text-3xl">VS</span>
-                <MatchCrest logo={slide.away} name={slide.awayName} />
+            <div className="md-hero-match md-hm">
+              <div className="md-hm-beam md-hm-beam--home" aria-hidden />
+              <div className="md-hm-beam md-hm-beam--away" aria-hidden />
+              <div className="md-hm-top">
+                <span className="md-hm-kicker">
+                  <span className="md-hero-kicker-mark" aria-hidden />
+                  Matchday
+                </span>
+                {slide.league ? <span className="md-hm-league">{slide.league}</span> : null}
               </div>
-              <p className="md-hero-kickoff mt-3 text-xs font-medium text-pitch-stone sm:mt-6 sm:text-sm">
-                <span className="font-semibold text-pitch-chalk">{slide.date}</span>
-                {slide.league ? ` · ${slide.league}` : ''}
-              </p>
+              <div className="md-hm-grid">
+                <MatchSide logo={slide.home} name={slide.homeName} side="Home" />
+                <div className="md-hm-centre">
+                  <span className="md-hm-vs">VS</span>
+                  {slide.dayLabel ? (
+                    <div className="md-hm-when">
+                      <span className="md-hm-when__day">{slide.dayLabel}</span>
+                      {slide.kickoff ? <span className="md-hm-when__time">{slide.kickoff}</span> : null}
+                    </div>
+                  ) : null}
+                </div>
+                <MatchSide logo={slide.away} name={slide.awayName} side="Away" />
+              </div>
+              {slide.countdown ? <p className="md-hm-countdown">{slide.countdown}</p> : null}
             </div>
           )}
         </div>
