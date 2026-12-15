@@ -1,7 +1,14 @@
+import type { Metadata } from 'next';
 import { auth } from '@clerk/nextjs/server';
 import { headers } from 'next/headers';
 import { PollList } from '@/components/polls/PollList';
 import { fetchUserProfileServer } from '@/app/profile/ApiServerActions';
+
+export const metadata: Metadata = {
+  title: 'Polls',
+  // Not in the club menu; keep it out of search until the club publishes polls.
+  robots: { index: false, follow: true },
+};
 
 export default async function PollsPage() {
   // CRITICAL: Next.js 15+ requires headers() to be awaited before calling auth()

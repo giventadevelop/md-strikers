@@ -112,7 +112,6 @@ export default async function RootLayout({
     /^\/about/,
     /^\/contact/,
     /^\/polls/,
-    /^\/charity-theme/,
     /^\/calendar/,
     /^\/focus-groups/,
     /^\/pricing/,

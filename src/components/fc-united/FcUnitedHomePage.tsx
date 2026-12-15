@@ -396,7 +396,10 @@ export default async function FcUnitedHomePage() {
           </section>
         )}
 
-        <LastMatchSection matches={lastMatches} limitPerView={HOMEPAGE_MATCHES_LIMIT} showSeeAll />
+        {/* Omit the fixtures band until the club has published matches (AdSense: no empty sections). */}
+        {lastMatches.length > 0 && (
+          <LastMatchSection matches={lastMatches} limitPerView={HOMEPAGE_MATCHES_LIMIT} showSeeAll />
+        )}
 
         {/* Our Story — club photo under a forest overlay */}
         <section id="about" className="relative isolate overflow-hidden py-24 md:py-32" aria-labelledby="home-story-heading">

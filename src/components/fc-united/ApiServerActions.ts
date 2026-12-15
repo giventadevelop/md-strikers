@@ -286,7 +286,8 @@ export type EventsCatalogPage = {
 };
 
 /** First page of /events: active events whose end date is today or later. */
-export async function fetchEventsCatalogPageServer(): Promise<EventsCatalogPage> {
+/** `past`: events that already ended, newest first (used when nothing is upcoming). */
+export async function fetchEventsCatalogPageServer(past = false): Promise<EventsCatalogPage> {
   const empty: EventsCatalogPage = { events: [], totalCount: 0 };
   try {
     const apiBase = getApiBaseUrl();
@@ -295,8 +296,8 @@ export async function fetchEventsCatalogPageServer(): Promise<EventsCatalogPage>
     const params = new URLSearchParams({
       'tenantId.equals': getTenantId(),
       'isActive.equals': 'true',
-      'endDate.greaterThanOrEqual': today,
-      sort: 'startDate,asc',
+      ...(past ? { 'endDate.lessThan': today } : { 'endDate.greaterThanOrEqual': today }),
+      sort: past ? 'startDate,desc' : 'startDate,asc',
       page: '0',
       size: '20',
     });
@@ -310,8 +311,8 @@ export async function fetchEventsCatalogPageServer(): Promise<EventsCatalogPage>
       return empty;
     }
     const reported = Number.parseInt(res.headers.get('x-total-count') || '', 10);
-    const list = collapseRecurringEvents(normalizeEventDetailsList(await res.json()), false).sort((a, b) =>
-      (a.startDate || '').localeCompare(b.startDate || ''),
+    const list = collapseRecurringEvents(normalizeEventDetailsList(await res.json()), past).sort((a, b) =>
+      past ? (b.startDate || '').localeCompare(a.startDate || '') : (a.startDate || '').localeCompare(b.startDate || ''),
     );
     const imageMap = await resolveEventImageUrlsServer(
       list.map((event) => event.id).filter((id): id is number => id != null),
