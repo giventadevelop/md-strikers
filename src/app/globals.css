@@ -5897,12 +5897,20 @@ body.md-public .md-standings-table .md-live-row img {
 .md-organic .md-event-news-card__media {
   position: relative;
   display: block;
-  height: 8.5rem;
+  /* 16:9 frame (admin-recommended flyer size 1920x1080); the image is contained, not cropped. */
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0c1830;
 }
-.md-organic .md-event-news-card__media img {
+.md-organic .md-event-news-card__media img.md-event-news-card__img {
+  object-fit: contain;
+  object-position: center;
+}
+.md-organic .md-event-news-card__media img.md-event-news-card__backdrop {
   object-fit: cover;
+  opacity: 0.45;
+  filter: blur(18px);
+  transform: scale(1.12);
 }
 .md-organic .md-event-news-card__copy {
   display: flex;
@@ -5980,12 +5988,7 @@ body.md-public .md-standings-table .md-live-row img {
     box-shadow: 0 10px 28px rgba(16, 35, 63, 0.1);
   }
   .md-organic .md-event-news-card__media {
-    height: auto;
-    aspect-ratio: 1920 / 700;
-  }
-  .md-organic .md-event-news-card__media img {
-    object-fit: contain;
-    object-position: center;
+    aspect-ratio: 16 / 9;
   }
   .md-organic .md-players-track > [data-carousel-card] {
     width: 100%;
