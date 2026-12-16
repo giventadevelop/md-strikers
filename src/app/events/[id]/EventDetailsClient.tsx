@@ -1,4 +1,5 @@
 "use client";
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
@@ -142,6 +143,22 @@ export default function EventDetailsClient({ initialEvent = null }: { initialEve
   const [loading, setLoading] = useState(!initialEvent);
   const [showSlideshow, setShowSlideshow] = useState(false);
   const [slideshowInitialIndex, setSlideshowInitialIndex] = useState(0);
+  // "View Full Gallery" is a real link (?gallery=1) so right-click "Open link in new tab" works;
+  // a page opened with that param starts with the slideshow open.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('gallery') === '1') {
+      setSlideshowInitialIndex(0);
+      setShowSlideshow(true);
+    }
+  }, []);
+  const closeSlideshow = () => {
+    setShowSlideshow(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('gallery')) {
+      url.searchParams.delete('gallery');
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    }
+  };
   // Track failed images for placeholder fallback
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
   // Focus group filter and options for gallery
@@ -486,7 +503,7 @@ export default function EventDetailsClient({ initialEvent = null }: { initialEve
                     media.find((m) => m.eventFlyer && m.fileUrl && !m.isAgendaFlyer) ||
                     media.find((m) => m.fileUrl && !m.isAgendaFlyer && !isAgendaItemThumbnail(m));
   // Use default hero image if no hero image found (same as events page)
-  const heroImageUrl = heroImage?.fileUrl || "/images/default_placeholder_hero_image.jpeg";
+  const heroImageUrl = heroImage?.fileUrl || BUNDLED_EMERGENCY_HERO_IMAGE;
 
   // Bottom gallery: include hero / cover / agenda flyer and other current event images.
   // Exclude per-row agenda thumbnails and stale S3 paths from a different event-id.
@@ -1449,8 +1466,13 @@ export default function EventDetailsClient({ initialEvent = null }: { initialEve
                         </select>
                       </div>
                     )}
-                    <button
-                      onClick={() => {
+                    <a
+                      href={`/events/${eventId}?gallery=1`}
+                      onClick={(e) => {
+                        // Plain left click opens the slideshow in place; Ctrl/Cmd/Shift/middle click
+                        // and the right-click menu fall through to the browser and open the link.
+                        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                        e.preventDefault();
                         setSlideshowInitialIndex(0);
                         setShowSlideshow(true);
                       }}
@@ -1458,7 +1480,7 @@ export default function EventDetailsClient({ initialEvent = null }: { initialEve
                     >
                       <Eye className="w-5 h-5" />
                       View Full Gallery
-                    </button>
+                    </a>
                   </div>
                 </div>
 
@@ -1528,7 +1550,7 @@ export default function EventDetailsClient({ initialEvent = null }: { initialEve
           <EventMediaSlideshow
             event={event}
             media={gallery}
-            onClose={() => setShowSlideshow(false)}
+            onClose={closeSlideshow}
             initialIndex={slideshowInitialIndex}
           />
         )}

@@ -1,5 +1,6 @@
 'use client';
 
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import Image from 'next/image';
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -13,7 +14,7 @@ import LocationDisplay from '@/components/LocationDisplay';
 
 export default function TicketingPage() {
   // Define default hero image URL before using it in state
-  const defaultHeroImageUrl = '/images/default_placeholder_hero_image.jpeg';
+  const defaultHeroImageUrl = BUNDLED_EMERGENCY_HERO_IMAGE;
 
   const params = useParams();
   const router = useRouter();
@@ -1210,7 +1211,7 @@ export default function TicketingPage() {
           {/* Loading content - flex-grow to push footer down */}
           <div className="flex-grow flex flex-col items-center justify-center min-h-[200px] p-6 animate-pulse" style={{ marginTop: '150px', paddingTop: '60px' }}>
             <Image
-              src="/images/selling-tickets-vector-loading-image.jpg"
+              src={BUNDLED_EMERGENCY_HERO_IMAGE}
               alt="Ticket Loading"
               width={180}
               height={180}

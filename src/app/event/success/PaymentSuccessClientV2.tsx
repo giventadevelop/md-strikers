@@ -1,5 +1,6 @@
 'use client';
 
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -418,7 +419,7 @@ export default function PaymentSuccessClientV2({ transactionId, eventId: eventId
     };
   }, [transactionId, eventIdParam]);
 
-  const defaultHeroImageUrl = '/images/default_placeholder_hero_image.jpeg';
+  const defaultHeroImageUrl = BUNDLED_EMERGENCY_HERO_IMAGE;
 
   if (loading || polling) {
     return (
@@ -461,7 +462,7 @@ export default function PaymentSuccessClientV2({ transactionId, eventId: eventId
           zIndex: 10
         }}>
           <Image
-            src="/images/selling-tickets-vector-loading-image.jpg"
+            src={BUNDLED_EMERGENCY_HERO_IMAGE}
             alt="Payment Processing"
             width={180}
             height={180}

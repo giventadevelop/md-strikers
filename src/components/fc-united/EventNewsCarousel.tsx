@@ -60,6 +60,7 @@ function EventCard({ event }: { event: EventNewsCard }) {
                 url={event.href}
                 title={event.title}
                 text={event.title}
+                insideLink
               />
             </p>
           ) : null}

@@ -1,20 +1,21 @@
 import type { EventDetailsDTO } from '@/types';
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { resolveRegisterTarget } from '@/lib/eventcube/utils';
 import { eventAdmissionLabel, isUpcomingEventStartDate } from '@/lib/homepage/homepageEventBands';
 import type { SpotlightItem } from './EventSpotlightSection';
 import type { BandEvent } from './onSaleEvent';
 import { formatTimeRange } from '@/lib/events/formatClockTime';
 
-/** Legacy stock hero used only when no real event media exists — do not publish on public cards. */
-export const DEFAULT_EVENT_IMAGE = '/images/default_placeholder_hero_image.jpeg';
+/** Stock hero used only when no real event media exists (same as the homepage hero fallback). */
+export const DEFAULT_EVENT_IMAGE = BUNDLED_EMERGENCY_HERO_IMAGE;
 
 export type EventWithImage = { event: EventDetailsDTO; imageUrl?: string | null };
 
 export function isUsableEventImage(url: string | null | undefined): url is string {
   if (!url || !url.trim()) return false;
   const path = url.split('?')[0].toLowerCase();
-  return !path.endsWith('/images/default_placeholder_hero_image.jpeg')
-    && !path.endsWith('default_placeholder_hero_image.jpeg');
+  return !path.endsWith('default_placeholder_hero_image.jpeg')
+    && !path.endsWith(BUNDLED_EMERGENCY_HERO_IMAGE.toLowerCase());
 }
 
 export function formatEventDate(dateString?: string, timezone?: string): string {

@@ -1,3 +1,4 @@
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { cache } from 'react';
 import { getTenantId, getApiBaseUrl } from '@/lib/env';
 import { fetchWithJwtRetry } from '@/lib/proxyHandler';
@@ -13,7 +14,7 @@ export interface DonationCheckoutData {
   heroImageUrl: string;
 }
 
-const DEFAULT_HERO_IMAGE = '/images/default_placeholder_hero_image.jpeg';
+const DEFAULT_HERO_IMAGE = BUNDLED_EMERGENCY_HERO_IMAGE;
 
 /**
  * Cached server-side data fetcher for donation checkout

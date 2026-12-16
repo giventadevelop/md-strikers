@@ -1,5 +1,6 @@
 'use client';
 
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -694,7 +695,7 @@ export default function CheckoutClient({ initialData, eventId }: CheckoutClientP
     );
   }, [mounted, eventId, availableDiscounts, discountCode, appliedDiscount, totalAmount, hasTicketsSelected, hasUnavailableTickets, email, emailIsValid, emailError, firstName, lastName, phone, paymentCart, paymentProps, handleInvalidClick, handlePaymentSuccess, handlePaymentError, handleLoadingChange, discountError, discountSuccessMessage, handleApplyDiscount]);
 
-  const defaultHeroImageUrl = '/images/default_placeholder_hero_image.jpeg';
+  const defaultHeroImageUrl = BUNDLED_EMERGENCY_HERO_IMAGE;
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col" style={{ overflowX: 'hidden' }}>

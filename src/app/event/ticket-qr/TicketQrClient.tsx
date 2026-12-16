@@ -1,4 +1,5 @@
 "use client";
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { useEffect, useState, useLayoutEffect } from "react";
 import { useRouter, useSearchParams } from 'next/navigation';
 import LoadingTicket from "../success/LoadingTicket";
@@ -809,7 +810,7 @@ export default function TicketQrClient({ initialPi, initialSessionId }: TicketQr
         padding: '80px 0 0 0'
       }}>
         <img
-          src={fetchedHeroImageUrl || "/images/default_placeholder_hero_image.jpeg"}
+          src={fetchedHeroImageUrl || BUNDLED_EMERGENCY_HERO_IMAGE}
           alt="Event Hero"
           className="hero-image"
           style={{

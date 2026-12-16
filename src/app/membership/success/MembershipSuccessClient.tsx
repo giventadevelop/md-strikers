@@ -1,4 +1,5 @@
 "use client";
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -43,7 +44,7 @@ export function MembershipSuccessClient({ session_id, payment_intent }: Membersh
   };
 
   // Default hero image URL - same as event success page
-  const defaultHeroImageUrl = '/images/default_placeholder_hero_image.jpeg';
+  const defaultHeroImageUrl = BUNDLED_EMERGENCY_HERO_IMAGE;
 
   // Combined mobile detection and data fetching in a single useEffect
   useEffect(() => {
