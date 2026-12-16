@@ -1,4 +1,5 @@
 "use client";
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { useEffect, useState } from "react";
 import LoadingTicket from "./LoadingTicket";
 import Image from "next/image";
@@ -621,7 +622,7 @@ export default function SuccessClient({ session_id, payment_intent }: SuccessCli
         padding: '80px 0 0 0'
       }}>
         <img
-          src={fetchedHeroImageUrl || "/images/default_placeholder_hero_image.jpeg"}
+          src={fetchedHeroImageUrl || BUNDLED_EMERGENCY_HERO_IMAGE}
           alt="Event Hero"
           className="hero-image"
           style={{

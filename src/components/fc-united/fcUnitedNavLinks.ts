@@ -62,7 +62,7 @@ const BASE_LINKS: FcNavLink[] = [
 /**
  * Header Menu flags plus homepage section flags for the club roster,
  * the organization committee, and sponsors. Unset flags stay visible.
- * Matches has no tenant flag, so it always stays.
+ * Matches has no tenant flag; it hides only when the server found no published matches.
  */
 export type FcHeaderMenuVisibility = {
   home?: boolean | null;
@@ -74,10 +74,12 @@ export type FcHeaderMenuVisibility = {
   team?: boolean | null;
   executive?: boolean | null;
   sponsors?: boolean | null;
+  /** Set on the server from published last-matches rows; unset keeps the item. */
+  matches?: boolean | null;
 };
 
 function isHeaderItemVisible(key: string, visibility?: FcHeaderMenuVisibility): boolean {
-  if (key === 'matches') return true;
+  if (key === 'matches') return visibility?.matches !== false;
   // News follows the admin Header Menu switch: hidden until showHeaderNews is turned on.
   if (key === 'news') return visibility?.news === true;
   if (!visibility || !(key in visibility)) return true;

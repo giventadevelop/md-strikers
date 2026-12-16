@@ -54,18 +54,24 @@ function plainText(value?: string | null, max = 180): string {
   return text.length > max ? `${text.slice(0, max)}…` : text;
 }
 
-export function FcUnitedTournamentsCatalogClient() {
-  const [tournaments, setTournaments] = useState<PublicTournament[]>([]);
-  const [loading, setLoading] = useState(true);
+export function FcUnitedTournamentsCatalogClient({ initialTournaments }: { initialTournaments?: PublicTournament[] } = {}) {
+  // Server-loaded list, so the first HTML already shows the tournaments.
+  const seeded = initialTournaments?.filter((row) => row.slug && row.isPublished !== false);
+  const [tournaments, setTournaments] = useState<PublicTournament[]>(seeded ?? []);
+  const [loading, setLoading] = useState(!seeded);
   const [fetchError, setFetchError] = useState(false);
   const [page, setPage] = useState(0);
-  const [showPast, setShowPast] = useState(false);
+  // With a seeded list that has only past tournaments, open on Past so the first HTML is not empty.
+  const [showPast, setShowPast] = useState(
+    () => Boolean(seeded && seeded.length > 0 && !seeded.some((row) => !isPastTournament(row, todayIso()))),
+  );
   const [searchDraft, setSearchDraft] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
   const autoSwitched = useRef(false);
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (seeded) return;
     let cancelled = false;
     (async () => {
       setLoading(true);

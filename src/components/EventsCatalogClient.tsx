@@ -3,6 +3,7 @@
  * Backend-driven event catalog (formerly `/events`).
  * Static FC United "Events List" mirror lives at `/events`.
  */
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -71,7 +72,7 @@ export default function EventsCatalogClient({ embedded = false }: EventsCatalogC
   const [totalCount, setTotalCount] = useState(0);
   const [displayedCount, setDisplayedCount] = useState(0); // Actual count after filtering recurring events
   const [hasMoreEvents, setHasMoreEvents] = useState(false); // Track if there are more events available
-  const [heroImageUrl, setHeroImageUrl] = useState<string>("/images/default_placeholder_hero_image.jpeg");
+  const [heroImageUrl, setHeroImageUrl] = useState<string>(BUNDLED_EMERGENCY_HERO_IMAGE);
   const [fetchError, setFetchError] = useState(false);
   const [showPastEvents, setShowPastEvents] = useState(false);
   const [searchTitle, setSearchTitle] = useState("");
@@ -337,11 +338,11 @@ export default function EventsCatalogClient({ embedded = false }: EventsCatalogC
             return;
           }
         }
-        setHeroImageUrl("/images/default_placeholder_hero_image.jpeg");
+        setHeroImageUrl(BUNDLED_EMERGENCY_HERO_IMAGE);
       } catch (err) {
         setFetchError(true);
         setEvents([]);
-        setHeroImageUrl("/images/default_placeholder_hero_image.jpeg");
+        setHeroImageUrl(BUNDLED_EMERGENCY_HERO_IMAGE);
       } finally {
         setLoading(false);
       }

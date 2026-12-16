@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { format } from 'date-fns';
 import {
@@ -27,8 +28,13 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
   const [isPlaying, setIsPlaying] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(3000); // 3 seconds per slide
+  const [mounted, setMounted] = useState(false);
   const capitalCupCustomThumbnail = '/images/md_strikers_media/gallery_Thumbnail/Capital-Cup-2026.jpg';
   const touchX = useRef<number | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   console.log('EventMediaSlideshow rendered with:', {
     eventTitle: event.title,
@@ -116,32 +122,44 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
     return null;
   }
 
+  if (!mounted) return null;
+
   console.log('Rendering slideshow modal for media:', currentMedia);
 
-  return (
+  return createPortal(
     <div className="md-gallery-viewer fixed inset-0 z-[80] flex items-center justify-center">
-      {/* Close button */}
+      {/* Close — viewport-fixed via body portal */}
       <button
+        type="button"
         onClick={onClose}
-        className="absolute top-20 right-4 z-10 p-2 text-white hover:bg-white hover:bg-opacity-20 rounded-full transition-colors"
+        className="md-gallery-viewer__close fixed top-4 right-4 z-[90] inline-flex items-center gap-2 rounded-full px-3 py-2 transition-colors"
+        title="Close gallery"
+        aria-label="Close gallery"
       >
-        <X className="w-6 h-6" />
+        <X className="w-6 h-6 shrink-0" aria-hidden="true" />
+        <span className="hidden sm:inline text-sm font-semibold">Close</span>
       </button>
 
       {/* Navigation arrows */}
       {media.length > 1 && (
         <>
           <button
+            type="button"
             onClick={goToPrevious}
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 p-2 text-white hover:bg-white hover:bg-opacity-20 rounded-full transition-colors"
+            className="md-gallery-viewer__nav absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-2 transition-colors"
+            title="Previous"
+            aria-label="Previous"
           >
-            <ChevronLeft className="w-8 h-8" />
+            <ChevronLeft className="w-8 h-8" aria-hidden="true" />
           </button>
           <button
+            type="button"
             onClick={goToNext}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 p-2 text-white hover:bg-white hover:bg-opacity-20 rounded-full transition-colors"
+            className="md-gallery-viewer__nav absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-2 transition-colors"
+            title="Next"
+            aria-label="Next"
           >
-            <ChevronRight className="w-8 h-8" />
+            <ChevronRight className="w-8 h-8" aria-hidden="true" />
           </button>
         </>
       )}
@@ -227,8 +245,8 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
           )}
 
           {/* Controls */}
-          <div className="flex items-center justify-between mt-4">
-            <div className="flex items-center gap-3 flex-wrap">
+          <div className="md-gallery-viewer__controls mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="md-gallery-viewer__actions flex flex-wrap items-center gap-3">
               {!isVideo && media.length > 1 && (
                 <button
                   type="button"
@@ -266,8 +284,8 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
               )}
             </div>
 
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-gray-300">
+            <div className="flex shrink-0 items-center">
+              <span className="text-sm text-gray-300 whitespace-nowrap">
                 {currentIndex + 1} of {media.length}
               </span>
             </div>
@@ -307,6 +325,7 @@ export function EventMediaSlideshow({ event, media, onClose, initialIndex = 0 }:
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

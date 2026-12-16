@@ -2,12 +2,17 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
+/** Text shown in the band under the slide (kept off the flyer so it never covers the artwork). */
+export type HeroSlideCaption = { kicker: string; title: string; meta?: string; href?: string; cta?: string };
+
 export type HeroSlide =
-  | { kind: 'image'; key: string; src: string; alt: string }
+  | { kind: 'image'; key: string; src: string; alt: string; caption?: HeroSlideCaption }
   | {
       kind: 'match';
+      caption?: HeroSlideCaption;
       key: string;
       home: string;
       away: string;
@@ -15,6 +20,14 @@ export type HeroSlide =
       awayName: string;
       date: string;
       league: string;
+      /** "Sat · Dec 19". */
+      dayLabel?: string;
+      /** Big matchday block: "Sat" / "19" / "Dec". */
+      dateParts?: { weekday: string; day: string; month: string };
+      /** "7:30 PM EST" when the match has a kickoff time. */
+      kickoff?: string;
+      /** "In 4 days". */
+      countdown?: string;
     };
 
 const AUTOPLAY_MS = 5000;
@@ -28,13 +41,16 @@ const FALLBACK_SLIDE: HeroSlide = {
   alt: 'Capital Cup 2026 — Maryland Strikers',
 };
 
-function MatchCrest({ logo, name }: { logo: string; name: string }) {
+function MatchSide({ logo, name, side }: { logo: string; name: string; side: 'Home' | 'Away' }) {
   return (
-    <div className="flex min-w-0 flex-col items-center gap-2 text-center sm:gap-3">
-      <div className="relative h-12 w-12 sm:h-24 sm:w-24 lg:h-32 lg:w-32">
-        <Image src={logo} alt={name ? `${name} crest` : ''} fill className="object-contain" sizes="128px" loading="eager" />
+    <div className={cn('md-hm-side', side === 'Home' ? 'md-hm-side--home' : 'md-hm-side--away')}>
+      <div className="md-hm-plate">
+        <div className="md-hm-crest">
+          <Image src={logo} alt={name ? `${name} crest` : ''} fill className="object-contain" sizes="(max-width: 640px) 96px, 220px" loading="eager" />
+        </div>
       </div>
-      {name && <p className="text-xs font-bold leading-snug text-pitch-chalk sm:text-base lg:text-lg">{name}</p>}
+      {name ? <p className="md-hm-name">{name}</p> : null}
+      <p className="md-hm-sidelabel">{side}</p>
     </div>
   );
 }
@@ -42,23 +58,31 @@ function MatchCrest({ logo, name }: { logo: string; name: string }) {
 const controlClass =
   'md-hero-control flex h-11 w-11 items-center justify-center rounded-full border border-pitch-chalk/20 text-pitch-chalk backdrop-blur transition-colors duration-300 hover:border-pitch-lime hover:text-pitch-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pitch-lime motion-reduce:transition-none';
 
+/** Controls show on hover or keyboard focus; always visible on touch screens (no hover there). */
+const hoverReveal =
+  'opacity-0 transition-opacity duration-300 group-hover/hero:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100';
+
 export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) {
   const slides = upcomingSlides.length > 0 ? upcomingSlides : [FALLBACK_SLIDE];
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const count = slides.length;
 
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
 
   // Timeout keyed on index so a manual arrow/dot click also gets a full interval; wraps to loop.
   useEffect(() => {
-    if (count < 2) return;
+    if (count < 2 || paused) return;
     const id = window.setTimeout(() => setIndex((i) => (i + 1) % count), AUTOPLAY_MS);
     return () => window.clearTimeout(id);
-  }, [count, index]);
+  }, [count, index, paused]);
+
+  const caption = slides[index]?.caption;
 
   return (
+    <div className="flex min-h-0 flex-1 flex-col">
     <div
-      className="relative min-h-0 flex-1 overflow-hidden"
+      className="group/hero relative aspect-[4/3] grow overflow-hidden sm:aspect-[16/10]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Upcoming events and matches"
@@ -96,20 +120,37 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
               />
             </>
           ) : (
-            <div className="md-hero-match flex h-full w-full flex-col items-center justify-center px-14 pb-14 pt-4 text-center sm:px-16 sm:pb-16 sm:pt-8">
-              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-pitch-lime">
-                <span className="md-hero-kicker-mark" aria-hidden />
-                Upcoming match
-              </p>
-              <div className="mt-3 grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center gap-3 sm:mt-6 sm:gap-6">
-                <MatchCrest logo={slide.home} name={slide.homeName} />
-                <span className="md-hero-vs text-xl font-extrabold tracking-[-0.02em] text-pitch-chalk sm:text-3xl">VS</span>
-                <MatchCrest logo={slide.away} name={slide.awayName} />
+            <div className="md-hero-match md-hm">
+              <div className="md-hm-beam md-hm-beam--home" aria-hidden />
+              <div className="md-hm-beam md-hm-beam--away" aria-hidden />
+              <div className="md-hm-top">
+                <span className="md-hm-kicker">Matchday</span>
+                {slide.league ? (
+                  <span className="md-hm-league">
+                    <span>{slide.league}</span>
+                  </span>
+                ) : null}
               </div>
-              <p className="md-hero-kickoff mt-3 text-xs font-medium text-pitch-stone sm:mt-6 sm:text-sm">
-                <span className="font-semibold text-pitch-chalk">{slide.date}</span>
-                {slide.league ? ` · ${slide.league}` : ''}
-              </p>
+              <div className="md-hm-grid">
+                <MatchSide logo={slide.home} name={slide.homeName} side="Home" />
+                <div className="md-hm-centre">
+                  {slide.dateParts ? (
+                    <div className="md-hm-date" aria-label={slide.dayLabel}>
+                      <span className="md-hm-date__wk">{slide.dateParts.weekday}</span>
+                      <span className="md-hm-date__day">{slide.dateParts.day}</span>
+                      <span className="md-hm-date__mon">{slide.dateParts.month}</span>
+                    </div>
+                  ) : null}
+                  <span className="md-hm-vs">VS</span>
+                  {slide.kickoff ? (
+                    <span className="md-hm-kick">
+                      Kickoff <strong>{slide.kickoff}</strong>
+                    </span>
+                  ) : null}
+                </div>
+                <MatchSide logo={slide.away} name={slide.awayName} side="Away" />
+              </div>
+              {slide.countdown ? <p className="md-hm-countdown">{slide.countdown}</p> : null}
             </div>
           )}
         </div>
@@ -120,7 +161,7 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
           <button
             type="button"
             onClick={() => go(index - 1)}
-            className={cn(controlClass, 'absolute left-4 top-1/2 z-10 -translate-y-1/2')}
+            className={cn(controlClass, hoverReveal, 'absolute left-4 top-1/2 z-10 -translate-y-1/2')}
             aria-label="Previous slide"
             title="Previous slide"
           >
@@ -131,7 +172,7 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
           <button
             type="button"
             onClick={() => go(index + 1)}
-            className={cn(controlClass, 'absolute right-4 top-1/2 z-10 -translate-y-1/2')}
+            className={cn(controlClass, hoverReveal, 'absolute right-4 top-1/2 z-10 -translate-y-1/2')}
             aria-label="Next slide"
             title="Next slide"
           >
@@ -139,8 +180,48 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className={cn(controlClass, hoverReveal, 'absolute right-4 top-4 z-10', paused && 'opacity-100')}
+            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+            aria-pressed={paused}
+            title={paused ? 'Play slideshow' : 'Pause slideshow'}
+          >
+            {paused ? (
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M8 5.5v13a1 1 0 001.5.86l10.4-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z" />
+              </svg>
+            ) : (
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
+                <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
+              </svg>
+            )}
+          </button>
 
-          <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center px-16">
+        </>
+      )}
+    </div>
+
+      {/* Caption band: what the current slide is, with a link; dots live here so they never cover a flyer. */}
+      <div className="md-hero-band flex flex-col gap-3 px-5 py-4 md:px-7 xl:flex-row xl:items-center xl:justify-between xl:gap-6" aria-live="polite">
+        <div className="min-w-0 xl:flex-1">
+          <p className="md-hero-band__kicker">{caption?.kicker ?? 'Maryland Strikers Sports Club'}</p>
+          <p className="md-hero-band__title truncate">{caption?.title ?? 'Community football in Germantown, Maryland'}</p>
+          {caption?.meta ? <p className="md-hero-band__meta truncate">{caption.meta}</p> : null}
+        </div>
+        <div className="flex shrink-0 items-center justify-between gap-5 xl:justify-end">
+          {caption?.href ? (
+            <Link href={caption.href} className="md-hero-band__cta group">
+              {caption.cta ?? 'Details'}
+              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          ) : null}
+          {count > 1 ? (
+          <div className="md-hero-band__dots shrink-0">
             {count <= MAX_DOTS ? (
               <div className="md-hero-dots flex items-center gap-2">
                 {slides.map((slide, i) => (
@@ -165,8 +246,9 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
               </p>
             )}
           </div>
-        </>
-      )}
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }

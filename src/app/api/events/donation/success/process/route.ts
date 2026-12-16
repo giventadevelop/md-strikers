@@ -1,3 +1,4 @@
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { NextRequest, NextResponse } from 'next/server';
 import { getTenantId, getAppUrl } from '@/lib/env';
 import { fetchWithJwtRetry } from '@/lib/proxyHandler';
@@ -15,7 +16,7 @@ const APP_URL = getAppUrl();
  */
 
 async function getHeroImageUrl(eventId: number) {
-  const defaultHeroImageUrl = `/images/default_placeholder_hero_image.jpeg?v=${Date.now()}`;
+  const defaultHeroImageUrl = `${BUNDLED_EMERGENCY_HERO_IMAGE}?v=${Date.now()}`;
   let imageUrl: string | null = null;
   try {
     const flyerRes = await fetch(`${APP_URL}/api/proxy/event-medias?eventId.equals=${eventId}&eventFlyer.equals=true`, { cache: 'no-store' });

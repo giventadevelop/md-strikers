@@ -9,6 +9,7 @@
  */
 import { eventListFilters, todayInTimezone } from '@adwiise/site-features/events';
 import React, { useEffect, useRef, useState } from 'react';
+import { formatTimeRange } from '@/lib/events/formatClockTime';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { EventDetailsDTO } from '@/types';
@@ -167,9 +168,12 @@ function collapseRecurring(list: EventDetailsDTO[], keepFinished: boolean): Even
 export function FcUnitedEventsCatalogClient({
   initialEvents = [],
   initialTotal = 0,
+  initialShowPast = false,
 }: {
   initialEvents?: CatalogEvent[];
   initialTotal?: number;
+  /** Server found no upcoming events and seeded past ones instead. */
+  initialShowPast?: boolean;
 }) {
   const hasInitial = initialEvents.length > 0;
   const [events, setEvents] = useState<CatalogEvent[]>(initialEvents);
@@ -177,15 +181,15 @@ export function FcUnitedEventsCatalogClient({
   const [fetchError, setFetchError] = useState(false);
   const [page, setPage] = useState(0);
   const [totalCount, setTotalCount] = useState(initialTotal);
-  const [showPastEvents, setShowPastEvents] = useState(false);
+  const [showPastEvents, setShowPastEvents] = useState(initialShowPast);
   const [searchTitle, setSearchTitle] = useState('');
   const [searchDateFrom, setSearchDateFrom] = useState('');
   const [searchDateTo, setSearchDateTo] = useState('');
   const [appliedTitle, setAppliedTitle] = useState('');
   const [appliedFrom, setAppliedFrom] = useState('');
   const [appliedTo, setAppliedTo] = useState('');
-  const [futureCount, setFutureCount] = useState<number | null>(hasInitial ? initialTotal : null);
-  const [pastCount, setPastCount] = useState<number | null>(null);
+  const [futureCount, setFutureCount] = useState<number | null>(hasInitial ? (initialShowPast ? 0 : initialTotal) : null);
+  const [pastCount, setPastCount] = useState<number | null>(hasInitial && initialShowPast ? initialTotal : null);
   const [checkedInitial, setCheckedInitial] = useState(hasInitial);
   const [autoSwitching, setAutoSwitching] = useState(false);
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<number, boolean>>({});
@@ -559,7 +563,7 @@ export function FcUnitedEventsCatalogClient({
                 const inProgress =
                   isEventInProgress(event) && !!startDay && !!endDay && endDay !== startDay;
                 const parts = dateParts(inProgress ? event.endDate || event.startDate : event.startDate);
-                const timeLabel = [event.startTime, event.endTime].filter(Boolean).join(' — ');
+                const timeLabel = formatTimeRange(event.startTime, event.endTime, event.timezone, event.startDate);
                 const dateWhen = parts?.when
                   ? inProgress
                     ? `Through ${parts.when}`

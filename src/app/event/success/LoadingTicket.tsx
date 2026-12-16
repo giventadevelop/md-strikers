@@ -1,4 +1,5 @@
 "use client";
+import { BUNDLED_EMERGENCY_HERO_IMAGE } from '@/lib/hero/defaultHeroImages';
 import { useEffect, useState } from 'react';
 
 interface LoadingTicketProps {
@@ -7,7 +8,7 @@ interface LoadingTicketProps {
 
 export default function LoadingTicket({ sessionId }: LoadingTicketProps) {
   const [mounted, setMounted] = useState(false);
-  const [heroImageUrl, setHeroImageUrl] = useState<string>("/images/default_placeholder_hero_image.jpeg");
+  const [heroImageUrl, setHeroImageUrl] = useState<string>(BUNDLED_EMERGENCY_HERO_IMAGE);
 
   // Mark as mounted to prevent hydration mismatch
   useEffect(() => {
@@ -93,7 +94,7 @@ export default function LoadingTicket({ sessionId }: LoadingTicketProps) {
       {/* Loading content - Always rendered the same on SSR and client */}
       <div className="flex-grow flex flex-col items-center justify-center p-6 animate-pulse" style={{ marginTop: '200px', paddingTop: '60px' }}>
         <img
-          src="/images/selling-tickets-vector-loading-image.jpg"
+          src={BUNDLED_EMERGENCY_HERO_IMAGE}
           alt="Ticket Loading"
           width="180"
           height="180"

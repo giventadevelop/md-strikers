@@ -1,5 +1,3 @@
-'use client';
-
 import { Suspense } from 'react';
 import Image from 'next/image';
 import { PUBLIC_RIBBON_IMAGE } from '@/lib/publicRibbonImage';
@@ -9,9 +7,12 @@ import { FcUnitedFooter } from './FcUnitedFooter';
 import { FcUnitedHeader } from './FcUnitedHeader';
 import { pitchPageInset } from './pitchUi';
 import { GalleryContent } from '@/app/gallery/GalleryContent';
+import { fetchAlbumsForGallery } from '@/app/gallery/ApiServerActions';
 
 
-export default function FcUnitedGalleryPage() {
+/** Server component: loads the first albums page so the albums are in the first HTML. */
+export default async function FcUnitedGalleryPage() {
+  const initialAlbums = await fetchAlbumsForGallery(0, 20, '', undefined, undefined).catch(() => null);
   return (
     <div className={fcPublicShell}>
       <FcUnitedHeader active="gallery" />
@@ -42,7 +43,7 @@ export default function FcUnitedGalleryPage() {
       <main className="md-sport-bg md-gallery-main">
         <div className={pitchPageInset}>
           <Suspense fallback={<p className="md-gallery-loading">Loading gallery…</p>}>
-            <GalleryContent />
+            <GalleryContent initialAlbums={initialAlbums} />
           </Suspense>
         </div>
       </main>

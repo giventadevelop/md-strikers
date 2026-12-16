@@ -36,8 +36,10 @@ interface PageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Pricing - TaskMngr",
-  description: "Choose the right plan for your needs",
+  title: "Member plans",
+  description: "Member plans for signed-in club members.",
+  // Account page reached from the dashboard, not public club content.
+  robots: { index: false, follow: false },
 };
 
 // Force Node.js runtime
