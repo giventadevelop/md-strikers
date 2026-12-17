@@ -1,0 +1,1060 @@
+{
+  "suite": "smoke-public",
+  "startedAt": "2026-12-08T13:43:42.540Z",
+  "finishedAt": "2026-12-08T13:48:42.366Z",
+  "summary": {
+    "pass": 76,
+    "fail": 0,
+    "skip": 15,
+    "todo": 0
+  },
+  "results": [
+    {
+      "path": "/",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 8571,
+      "meta": {
+        "resolved": "/",
+        "http": 200
+      },
+      "at": "2026-12-08T13:43:53.144Z"
+    },
+    {
+      "path": "/about",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2515,
+      "meta": {
+        "resolved": "/about",
+        "http": 200
+      },
+      "at": "2026-12-08T13:43:55.687Z"
+    },
+    {
+      "path": "/auth/callback",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 6560,
+      "meta": {
+        "resolved": "/auth/callback",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:02.247Z"
+    },
+    {
+      "path": "/auth/signout-redirect",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:44:02.247Z"
+    },
+    {
+      "path": "/browse-events",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 6167,
+      "meta": {
+        "resolved": "/browse-events",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:08.451Z"
+    },
+    {
+      "path": "/browse-gallery",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5554,
+      "meta": {
+        "resolved": "/browse-gallery",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:14.005Z"
+    },
+    {
+      "path": "/calendar",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2419,
+      "meta": {
+        "resolved": "/calendar",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:16.449Z"
+    },
+    {
+      "path": "/capital-cup-2025",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 5753,
+      "meta": {
+        "resolved": "/capital-cup-2025",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:22.237Z"
+    },
+    {
+      "path": "/capital-cup-2026",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2749,
+      "meta": {
+        "resolved": "/capital-cup-2026",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:25.031Z"
+    },
+    {
+      "path": "/charity-theme",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:44:25.031Z"
+    },
+    {
+      "path": "/contact",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 6321,
+      "meta": {
+        "resolved": "/contact",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:31.381Z"
+    },
+    {
+      "path": "/contacts",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 3535,
+      "meta": {
+        "resolved": "/contacts",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:34.948Z"
+    },
+    {
+      "path": "/creator-analytics",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5513,
+      "meta": {
+        "resolved": "/creator-analytics",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:40.461Z"
+    },
+    {
+      "path": "/dashboard",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5499,
+      "meta": {
+        "resolved": "/dashboard",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:45.960Z"
+    },
+    {
+      "path": "/donate",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5493,
+      "meta": {
+        "resolved": "/donate",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:51.453Z"
+    },
+    {
+      "path": "/event",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5486,
+      "meta": {
+        "resolved": "/event",
+        "http": 200
+      },
+      "at": "2026-12-08T13:44:56.939Z"
+    },
+    {
+      "path": "/event/[slug]",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5510,
+      "meta": {
+        "resolved": "/event/demo",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:02.450Z"
+    },
+    {
+      "path": "/event/registration",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5531,
+      "meta": {
+        "resolved": "/event/registration",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:07.982Z"
+    },
+    {
+      "path": "/event/success",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2824,
+      "meta": {
+        "resolved": "/event/success",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:10.852Z"
+    },
+    {
+      "path": "/event/ticket-qr",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5484,
+      "meta": {
+        "resolved": "/event/ticket-qr",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:16.336Z"
+    },
+    {
+      "path": "/events",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 5837,
+      "meta": {
+        "resolved": "/events",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:22.201Z"
+    },
+    {
+      "path": "/events/[id]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 4321,
+      "meta": {
+        "resolved": "/events/55",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:26.546Z"
+    },
+    {
+      "path": "/events/[id]/checkout",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2957,
+      "meta": {
+        "resolved": "/events/55/checkout",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:29.543Z"
+    },
+    {
+      "path": "/events/[id]/competitions",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2721,
+      "meta": {
+        "resolved": "/events/55/competitions",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:32.289Z"
+    },
+    {
+      "path": "/events/[id]/competitions/[compId]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2532,
+      "meta": {
+        "resolved": "/events/55/competitions/1",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:34.845Z"
+    },
+    {
+      "path": "/events/[id]/competitions/catalog",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2589,
+      "meta": {
+        "resolved": "/events/55/competitions/catalog",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:37.460Z"
+    },
+    {
+      "path": "/events/[id]/competitions/my-registrations",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 6349,
+      "meta": {
+        "resolved": "/events/55/competitions/my-registrations",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:43.809Z"
+    },
+    {
+      "path": "/events/[id]/competitions/register",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 7092,
+      "meta": {
+        "resolved": "/events/55/competitions/register",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:50.901Z"
+    },
+    {
+      "path": "/events/[id]/competitions/rules",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2692,
+      "meta": {
+        "resolved": "/events/55/competitions/rules",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:53.618Z"
+    },
+    {
+      "path": "/events/[id]/competitions/winners",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2559,
+      "meta": {
+        "resolved": "/events/55/competitions/winners",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:56.206Z"
+    },
+    {
+      "path": "/events/[id]/donation",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2906,
+      "meta": {
+        "resolved": "/events/55/donation",
+        "http": 200
+      },
+      "at": "2026-12-08T13:45:59.135Z"
+    },
+    {
+      "path": "/events/[id]/donation-checkout",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2396,
+      "meta": {
+        "resolved": "/events/55/donation-checkout",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:01.584Z"
+    },
+    {
+      "path": "/events/[id]/donation/success",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2542,
+      "meta": {
+        "resolved": "/events/55/donation/success",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:04.150Z"
+    },
+    {
+      "path": "/events/[id]/eventcube-checkout",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2556,
+      "meta": {
+        "resolved": "/events/55/eventcube-checkout",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:06.729Z"
+    },
+    {
+      "path": "/events/[id]/givebutter-checkout",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2743,
+      "meta": {
+        "resolved": "/events/55/givebutter-checkout",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:09.498Z"
+    },
+    {
+      "path": "/events/[id]/manual-checkout",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 3233,
+      "meta": {
+        "resolved": "/events/55/manual-checkout",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:12.767Z"
+    },
+    {
+      "path": "/events/[id]/manual-checkout/success",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 3420,
+      "meta": {
+        "resolved": "/events/55/manual-checkout/success",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:16.230Z"
+    },
+    {
+      "path": "/events/[id]/offering",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2211,
+      "meta": {
+        "resolved": "/events/55/offering",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:18.487Z"
+    },
+    {
+      "path": "/events/[id]/offering/success",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2537,
+      "meta": {
+        "resolved": "/events/55/offering/success",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:21.046Z"
+    },
+    {
+      "path": "/events/[id]/register",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2795,
+      "meta": {
+        "resolved": "/events/55/register",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:23.865Z"
+    },
+    {
+      "path": "/events/[id]/register/success",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2715,
+      "meta": {
+        "resolved": "/events/55/register/success",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:26.608Z"
+    },
+    {
+      "path": "/events/[id]/tickets",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 6294,
+      "meta": {
+        "resolved": "/events/55/tickets",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:32.941Z"
+    },
+    {
+      "path": "/events/[id]/tickets-stripe-web-client",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 7048,
+      "meta": {
+        "resolved": "/events/55/tickets-stripe-web-client",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:40.014Z"
+    },
+    {
+      "path": "/examples/auth-usage",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5532,
+      "meta": {
+        "resolved": "/examples/auth-usage",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:45.546Z"
+    },
+    {
+      "path": "/executive-team",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2349,
+      "meta": {
+        "resolved": "/executive-team",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:47.920Z"
+    },
+    {
+      "path": "/focus-groups",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2240,
+      "meta": {
+        "resolved": "/focus-groups",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:50.186Z"
+    },
+    {
+      "path": "/focus-groups/[slug]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 3052,
+      "meta": {
+        "resolved": "/focus-groups/demo",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:53.265Z"
+    },
+    {
+      "path": "/gallery",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2660,
+      "meta": {
+        "resolved": "/gallery",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:55.950Z"
+    },
+    {
+      "path": "/home-backup",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:46:55.950Z"
+    },
+    {
+      "path": "/ipartner-test",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:46:55.950Z"
+    },
+    {
+      "path": "/leagues",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2392,
+      "meta": {
+        "resolved": "/leagues",
+        "http": 200
+      },
+      "at": "2026-12-08T13:46:58.365Z"
+    },
+    {
+      "path": "/leagues/[slug]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2435,
+      "meta": {
+        "resolved": "/leagues/demo",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:00.823Z"
+    },
+    {
+      "path": "/matches",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2271,
+      "meta": {
+        "resolved": "/matches",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:03.118Z"
+    },
+    {
+      "path": "/member-portal",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:47:03.119Z"
+    },
+    {
+      "path": "/membership",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5583,
+      "meta": {
+        "resolved": "/membership",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:08.702Z"
+    },
+    {
+      "path": "/membership/manage",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5915,
+      "meta": {
+        "resolved": "/membership/manage",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:14.617Z"
+    },
+    {
+      "path": "/membership/plans",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5498,
+      "meta": {
+        "resolved": "/membership/plans",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:20.116Z"
+    },
+    {
+      "path": "/membership/qr",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 3316,
+      "meta": {
+        "resolved": "/membership/qr",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:23.483Z"
+    },
+    {
+      "path": "/membership/subscribe/[planId]",
+      "status": "skip",
+      "kind": "public",
+      "message": "Missing demo ID for dynamic segment",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:47:23.483Z"
+    },
+    {
+      "path": "/membership/success",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2275,
+      "meta": {
+        "resolved": "/membership/success",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:25.783Z"
+    },
+    {
+      "path": "/news",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2152,
+      "meta": {
+        "resolved": "/news",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:27.965Z"
+    },
+    {
+      "path": "/news/[slug]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2449,
+      "meta": {
+        "resolved": "/news/demo",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:30.438Z"
+    },
+    {
+      "path": "/philanthrop",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:47:30.438Z"
+    },
+    {
+      "path": "/polls",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2394,
+      "meta": {
+        "resolved": "/polls",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:32.857Z"
+    },
+    {
+      "path": "/polls/[id]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2249,
+      "meta": {
+        "resolved": "/polls/55",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:35.155Z"
+    },
+    {
+      "path": "/polls/vote-success",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2115,
+      "meta": {
+        "resolved": "/polls/vote-success",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:37.294Z"
+    },
+    {
+      "path": "/pricing",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2091,
+      "meta": {
+        "resolved": "/pricing",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:39.408Z"
+    },
+    {
+      "path": "/privacy",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2148,
+      "meta": {
+        "resolved": "/privacy",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:41.579Z"
+    },
+    {
+      "path": "/profile",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5513,
+      "meta": {
+        "resolved": "/profile",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:47.092Z"
+    },
+    {
+      "path": "/resubscribe-email",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 6019,
+      "meta": {
+        "resolved": "/resubscribe-email",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:53.112Z"
+    },
+    {
+      "path": "/scrollbar-demo",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:47:53.112Z"
+    },
+    {
+      "path": "/settings",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:47:53.112Z"
+    },
+    {
+      "path": "/sign-in-backend",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:47:53.112Z"
+    },
+    {
+      "path": "/sign-in/[[...sign-in]]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 5536,
+      "meta": {
+        "resolved": "/sign-in",
+        "http": 200
+      },
+      "at": "2026-12-08T13:47:58.678Z"
+    },
+    {
+      "path": "/sign-up-backend",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:47:58.678Z"
+    },
+    {
+      "path": "/sign-up/[[...sign-up]]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 6892,
+      "meta": {
+        "resolved": "/sign-up",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:05.596Z"
+    },
+    {
+      "path": "/sponsors",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2351,
+      "meta": {
+        "resolved": "/sponsors",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:08.005Z"
+    },
+    {
+      "path": "/sponsors/[id]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2681,
+      "meta": {
+        "resolved": "/sponsors/55",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:10.712Z"
+    },
+    {
+      "path": "/sso-callback",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5751,
+      "meta": {
+        "resolved": "/sso-callback",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:16.464Z"
+    },
+    {
+      "path": "/tasks",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:48:16.464Z"
+    },
+    {
+      "path": "/tasks/[id]/edit",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:48:16.464Z"
+    },
+    {
+      "path": "/tasks/new",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:48:16.464Z"
+    },
+    {
+      "path": "/team",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2464,
+      "meta": {
+        "resolved": "/team",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:18.987Z"
+    },
+    {
+      "path": "/team/[id]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2595,
+      "meta": {
+        "resolved": "/team/55",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:21.617Z"
+    },
+    {
+      "path": "/terms",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2199,
+      "meta": {
+        "resolved": "/terms",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:23.844Z"
+    },
+    {
+      "path": "/termsofservice",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2300,
+      "meta": {
+        "resolved": "/termsofservice",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:26.173Z"
+    },
+    {
+      "path": "/test-mobile",
+      "status": "skip",
+      "kind": "public",
+      "message": "Excluded from smoke (redirect / non-content route)",
+      "durationMs": 0,
+      "meta": {},
+      "at": "2026-12-08T13:48:26.174Z"
+    },
+    {
+      "path": "/tournaments",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 2520,
+      "meta": {
+        "resolved": "/tournaments",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:28.723Z"
+    },
+    {
+      "path": "/tournaments/[slug]",
+      "status": "pass",
+      "kind": "public",
+      "message": "OK",
+      "durationMs": 1971,
+      "meta": {
+        "resolved": "/tournaments/demo",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:30.722Z"
+    },
+    {
+      "path": "/unsubscribe-email",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5554,
+      "meta": {
+        "resolved": "/unsubscribe-email",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:36.276Z"
+    },
+    {
+      "path": "/volunteer",
+      "status": "pass",
+      "kind": "public",
+      "message": "auth-gated (redirect to sign-in)",
+      "durationMs": 5948,
+      "meta": {
+        "resolved": "/volunteer",
+        "http": 200
+      },
+      "at": "2026-12-08T13:48:42.225Z"
+    }
+  ]
+}
