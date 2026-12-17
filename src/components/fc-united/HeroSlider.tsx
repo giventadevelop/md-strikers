@@ -55,6 +55,36 @@ function MatchSide({ logo, name, side }: { logo: string; name: string; side: 'Ho
   );
 }
 
+/**
+ * Fill the hero frame edge to edge (no letterbox bars) when the picture's shape is close to the
+ * frame's, which crops at most a thin strip. Very different shapes (e.g. a portrait flyer) stay
+ * fully visible over the blurred backdrop so no text is cut off.
+ */
+const COVER_TOLERANCE = 0.2;
+
+function HeroImage({ src, alt, first }: { src: string; alt: string; first: boolean }) {
+  const [cover, setCover] = useState(true);
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      className={cn('object-center', cover ? 'object-cover' : 'object-contain')}
+      sizes="(max-width: 768px) 100vw, 70vw"
+      priority={first}
+      loading={first ? undefined : 'eager'}
+      onLoad={(e) => {
+        const img = e.currentTarget;
+        const frame = img.parentElement?.getBoundingClientRect();
+        if (!img.naturalWidth || !img.naturalHeight || !frame?.width || !frame.height) return;
+        const imageRatio = img.naturalWidth / img.naturalHeight;
+        const frameRatio = frame.width / frame.height;
+        setCover(Math.abs(Math.log(imageRatio / frameRatio)) <= COVER_TOLERANCE);
+      }}
+    />
+  );
+}
+
 const controlClass =
   'md-hero-control flex h-11 w-11 items-center justify-center rounded-full border border-pitch-chalk/20 text-pitch-chalk backdrop-blur transition-colors duration-300 hover:border-pitch-lime hover:text-pitch-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pitch-lime motion-reduce:transition-none';
 
@@ -82,7 +112,7 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
     <div
-      className="group/hero relative aspect-[4/3] grow overflow-hidden sm:aspect-[16/10]"
+      className="group/hero relative aspect-[16/9] grow overflow-hidden sm:aspect-[16/10]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Upcoming events and matches"
@@ -109,15 +139,7 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
                 sizes="10vw"
                 loading={i === 0 ? undefined : 'eager'}
               />
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                className="object-contain object-center"
-                sizes="(max-width: 768px) 100vw, 70vw"
-                priority={i === 0}
-                loading={i === 0 ? undefined : 'eager'}
-              />
+              <HeroImage src={slide.src} alt={slide.alt} first={i === 0} />
             </>
           ) : (
             <div className="md-hero-match md-hm">
