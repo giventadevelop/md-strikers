@@ -1,23 +1,20 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { PitchArrow, pitchButton } from './pitchUi';
 
-/** Homepage control. A button, so it is not a navigation link. */
+/** Homepage “See All Sponsors” control — real link so right-click offers Open link in new tab. */
 export function ViewAllSponsorsButton({ className }: { className?: string }) {
-  const router = useRouter();
-
   return (
-    <button
-      type="button"
-      onClick={() => router.push('/sponsors')}
+    <Link
+      href="/sponsors"
       className={cn(pitchButton.primaryOnLight, 'group', className)}
       title="See All Sponsors"
       aria-label="See All Sponsors"
     >
       See All Sponsors
       <PitchArrow />
-    </button>
+    </Link>
   );
 }
