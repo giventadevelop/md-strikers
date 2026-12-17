@@ -183,7 +183,7 @@ export function HeroSlider({ slides: upcomingSlides }: { slides: HeroSlide[] }) 
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className={cn(controlClass, hoverReveal, 'absolute right-4 top-4 z-10', paused && 'opacity-100')}
+            className={cn(controlClass, hoverReveal, 'absolute inset-x-0 top-1/2 z-10 mx-auto -translate-y-1/2', paused && 'opacity-100')}
             aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
             aria-pressed={paused}
             title={paused ? 'Play slideshow' : 'Pause slideshow'}

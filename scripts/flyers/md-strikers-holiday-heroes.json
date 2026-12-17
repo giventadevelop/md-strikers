@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Christmas Day Family Celebration",
+    "caption": "Christmas Day with Maryland Strikers",
+    "description": "Family celebration on Christmas Day.",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-25",
+    "promotionStartDate": "2026-12-01",
+    "startTime": "10:00:00",
+    "endTime": "16:00:00",
+    "timezone": "America/New_York",
+    "location": "Maryland Strikers Sports Club, Germantown, MD",
+    "admissionType": "free",
+    "isFeaturedEvent": true,
+    "featuredEventPriorityRanking": 1,
+    "imagePath": "public/images/md_strikers_media/test-hero/christmas-day-2026-1920x1080.jpg"
+  },
+  {
+    "title": "New Year's Eve Celebration",
+    "caption": "New Year's Eve with Maryland Strikers",
+    "description": "Celebrate New Year's Eve with the club.",
+    "startDate": "2026-12-31",
+    "endDate": "2026-12-31",
+    "promotionStartDate": "2026-12-01",
+    "startTime": "18:00:00",
+    "endTime": "23:59:00",
+    "timezone": "America/New_York",
+    "location": "Maryland Strikers Sports Club, Germantown, MD",
+    "admissionType": "free",
+    "isFeaturedEvent": true,
+    "featuredEventPriorityRanking": 2,
+    "imagePath": "public/images/md_strikers_media/test-hero/new-years-eve-2026-1920x1080.jpg"
+  }
+]

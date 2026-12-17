@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E2E Global Consolidated Coverage</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; background: #f5f7fa; color: #1f2937; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    h1 { color: #0066cc; border-bottom: 3px solid #0066cc; padding-bottom: 10px; }
+    h2 { color: #0052a3; margin-top: 28px; border-left: 4px solid #0066cc; padding-left: 10px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+    .card { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-left: 4px solid #0066cc; }
+    .card.pass { border-left-color: #28a745; }
+    .card.fail { border-left-color: #dc3545; }
+    .card.skip { border-left-color: #ff9800; }
+    .card .label { font-size: .8em; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+    .card .value { font-size: 1.6em; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.08); margin: 12px 0 20px; }
+    th, td { border: 1px solid #b8d4e3; padding: 10px 12px; text-align: left; vertical-align: top; font-size: .92em; }
+    th { background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%); color: #fff; }
+    tr:nth-child(even) { background: #f8fbfd; }
+    tr:hover { background: #e3f2fd; }
+    code { background: #e8f4f8; color: #0d3b66; padding: 2px 6px; border-radius: 3px; border: 1px solid #b8d4e3; font-size: .88em; }
+    .pass { color: #166534; font-weight: 600; }
+    .fail { color: #991b1b; font-weight: 600; }
+    .muted { color: #64748b; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .75em; font-weight: 700; text-transform: uppercase; }
+    .badge.pass { background: #dcfce7; color: #166534; }
+    .badge.fail { background: #fee2e2; color: #991b1b; }
+    .badge.skip { background: #ffedd5; color: #9a3412; }
+    .badge.todo { background: #e0e7ff; color: #3730a3; }
+    .meta { background: #e8f4f8; border-left: 4px solid #0066cc; border-radius: 8px; padding: 14px 16px; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>E2E Global Consolidated Report</h1>
+    <div class="meta" style="border-left-color:#28a745;background:#dcfce7">
+      <div style="font-size:1.25em;font-weight:700">OVERALL SUCCESS</div>
+      <div class="muted">Global rollup of 1 suite(s) · fail=0</div>
+    </div>
+    <h2>Suites in this run</h2>
+    <p class="muted">Individual harness modules included in this consolidated report.</p>
+    <table>
+      <thead>
+        <tr><th>Status</th><th>Suite / module</th><th>Pass</th><th>Fail</th><th>Skip</th><th>Duration</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public</code></td>
+      <td class="pass">76</td>
+      <td class="fail">0</td>
+      <td>15</td>
+      <td>5m 48.1s</td>
+      <td><a href="coverage-smoke-public-2026-11-15T21-46-37-677Z.html">module HTML</a></td>
+    </tr>
+      </tbody>
+    </table>
+    <div class="meta">
+      <div><strong>Suite:</strong> <code>global-consolidated</code></div>
+      <div><strong>Timezone:</strong> America/New_York (GMT-05:00) <span class="muted">(machine local)</span></div>
+      <div><strong>Started:</strong> Nov 15, 2026, 4:40:49 PM EST (America/New_York, GMT-05:00)</div>
+      <div><strong>Finished:</strong> Nov 15, 2026, 4:46:37 PM EST (America/New_York, GMT-05:00)</div>
+      <div><strong>Wall clock:</strong> 5m 48.1s · <strong>Sum of step durations:</strong> 5m 42.5s</div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="label">Total</div><div class="value">91</div></div>
+      <div class="card pass"><div class="label">Passed</div><div class="value">76</div></div>
+      <div class="card fail"><div class="label">Failed</div><div class="value">0</div></div>
+      <div class="card skip"><div class="label">Skipped</div><div class="value">15</div></div>
+      <div class="card"><div class="label">Todo</div><div class="value">0</div></div>
+      <div class="card"><div class="label">Duration</div><div class="value" style="font-size:1.2em">5m 48.1s</div></div>
+    </div>
+
+    <h2>Modules / kinds</h2>
+    <p class="muted">Time per component group (public product routes).</p>
+    <table>
+      <thead>
+        <tr><th>Module</th><th>Tests</th><th>Pass</th><th>Fail</th><th>Skip</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+      <td><code>smoke-public/public</code></td>
+      <td>91</td>
+      <td class="pass">76</td>
+      <td class="fail">0</td>
+      <td>15</td>
+      <td>5m 42.5s</td>
+    </tr>
+      </tbody>
+    </table>
+
+    <h2>Failures</h2>
+    <table>
+      <thead>
+        <tr><th>Path</th><th>Module</th><th>Duration</th><th>Message</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="4" class="muted">No failures</td></tr>
+      </tbody>
+    </table>
+
+    <h2>All results</h2>
+    <table>
+      <thead>
+        <tr><th>Status</th><th>Module</th><th>Path</th><th>Duration</th><th>Message</th></tr>
+      </thead>
+      <tbody>
+        <tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/</code></td>
+      <td>4.6s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/about</code></td>
+      <td>3.2s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/auth/callback</code></td>
+      <td>7.1s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/auth/signout-redirect</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/browse-events</code></td>
+      <td>5.9s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/browse-gallery</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/calendar</code></td>
+      <td>2.5s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/capital-cup-2025</code></td>
+      <td>5.8s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/capital-cup-2026</code></td>
+      <td>3.6s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/charity-theme</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/contact</code></td>
+      <td>2.5s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/contacts</code></td>
+      <td>2.6s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/creator-analytics</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/dashboard</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/donate</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/event</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/event/[slug]</code></td>
+      <td>5.5s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/event/registration</code></td>
+      <td>5.3s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/event/success</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/event/ticket-qr</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events</code></td>
+      <td>5.3s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]</code></td>
+      <td>7.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/checkout</code></td>
+      <td>3.7s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/competitions</code></td>
+      <td>3.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/competitions/[compId]</code></td>
+      <td>3.0s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/competitions/catalog</code></td>
+      <td>3.2s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/competitions/my-registrations</code></td>
+      <td>6.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/competitions/register</code></td>
+      <td>6.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/competitions/rules</code></td>
+      <td>3.3s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/competitions/winners</code></td>
+      <td>3.1s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/donation</code></td>
+      <td>3.7s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/donation-checkout</code></td>
+      <td>3.5s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/donation/success</code></td>
+      <td>3.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/eventcube-checkout</code></td>
+      <td>3.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/givebutter-checkout</code></td>
+      <td>3.7s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/manual-checkout</code></td>
+      <td>3.7s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/manual-checkout/success</code></td>
+      <td>4.2s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/offering</code></td>
+      <td>3.3s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/offering/success</code></td>
+      <td>3.2s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/register</code></td>
+      <td>3.3s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/register/success</code></td>
+      <td>3.6s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/tickets</code></td>
+      <td>4.8s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/events/[id]/tickets-stripe-web-client</code></td>
+      <td>3.1s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/examples/auth-usage</code></td>
+      <td>5.5s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/executive-team</code></td>
+      <td>5.7s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/focus-groups</code></td>
+      <td>5.0s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/focus-groups/[slug]</code></td>
+      <td>3.7s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/gallery</code></td>
+      <td>3.7s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/home-backup</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/ipartner-test</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/leagues</code></td>
+      <td>3.3s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/leagues/[slug]</code></td>
+      <td>3.3s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/matches</code></td>
+      <td>3.0s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/member-portal</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/membership</code></td>
+      <td>5.5s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/membership/manage</code></td>
+      <td>5.8s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/membership/plans</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/membership/qr</code></td>
+      <td>3.8s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/membership/subscribe/[planId]</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Missing demo ID for dynamic segment</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/membership/success</code></td>
+      <td>3.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/news</code></td>
+      <td>3.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/news/[slug]</code></td>
+      <td>3.2s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/philanthrop</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/polls</code></td>
+      <td>5.8s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/polls/[id]</code></td>
+      <td>11.1s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/polls/vote-success</code></td>
+      <td>4.5s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/pricing</code></td>
+      <td>4.5s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/privacy</code></td>
+      <td>2.8s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/profile</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/resubscribe-email</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/scrollbar-demo</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/settings</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/sign-in-backend</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/sign-in/[[...sign-in]]</code></td>
+      <td>5.3s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/sign-up-backend</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/sign-up/[[...sign-up]]</code></td>
+      <td>7.6s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/sponsors</code></td>
+      <td>4.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/sponsors/[id]</code></td>
+      <td>7.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/sso-callback</code></td>
+      <td>6.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/tasks</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/tasks/[id]/edit</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/tasks/new</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/team</code></td>
+      <td>4.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/team/[id]</code></td>
+      <td>3.6s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/terms</code></td>
+      <td>2.5s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/termsofservice</code></td>
+      <td>2.4s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-skip">
+      <td><span class="badge skip">skip</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/test-mobile</code></td>
+      <td>0ms</td>
+      <td>[smoke-public] Excluded from smoke (redirect / non-content route)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/tournaments</code></td>
+      <td>3.0s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/tournaments/[slug]</code></td>
+      <td>3.1s</td>
+      <td>[smoke-public] OK</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/unsubscribe-email</code></td>
+      <td>5.4s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+<tr class="status-pass">
+      <td><span class="badge pass">pass</span></td>
+      <td><code>smoke-public/public</code></td>
+      <td><code>/volunteer</code></td>
+      <td>5.3s</td>
+      <td>[smoke-public] auth-gated (redirect to sign-in)</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
