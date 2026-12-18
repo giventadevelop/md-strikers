@@ -73,6 +73,11 @@ export default async function ManualCheckoutPage({ params, tenantId, adapter, op
         : Promise.resolve([] as SfManualPaymentMethodOption[]),
     ]);
 
+    const mergedOptions: ManualCheckoutOptions = {
+      ...options,
+      requirePhone: options?.requirePhone ?? Boolean(event.manualPaymentPhoneRequired),
+    };
+
     return (
       <ManualCheckoutForm
         initialData={checkoutData}
@@ -81,7 +86,7 @@ export default async function ManualCheckoutPage({ params, tenantId, adapter, op
         fetchPaymentMethods={adapter.fetchPaymentMethods}
         methodOptions={methodOptions}
         createPaymentRequest={adapter.createPaymentRequest}
-        options={options}
+        options={mergedOptions}
       />
     );
   } catch (error) {
